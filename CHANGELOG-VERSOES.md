@@ -1,5 +1,23 @@
 # Registro de versões
 
+## v1.1.0 (2026-12-19): APK para Android
+**O que foi feito**
+- `android/`: app Android mínimo (WebView em tela cheia, deitado, tela sempre ligada) que traz o jogo dentro do APK e funciona sem internet; não pede nenhuma permissão
+- `android/build-apk.sh`: gera o APK sem Gradle (aapt2, javac, d8, zipalign, apksigner, build-tools 35)
+- Ícone adaptável do Android com o emblema de bronze
+- `index.html`: dentro do app, esconde o botão "Tela cheia" (o app já abre assim) e não registra o service worker
+- `sw.js`: VERSAO para arena-v1.1.0
+
+**Antes x Depois**
+- Antes: só dava para usar pelo navegador ou instalar como app web (PWA) pelo GitHub Pages.
+- Depois: também tem um APK de 0,8 MB que instala direto no Android, sem depender do GitHub Pages.
+
+**Grau de evolução:** médio. Abre um novo jeito de instalar, sem mudar a cena. APK: 822 KB (medido). O APK não foi testado num celular real nem em emulador; FPS não medido.
+
+**Pendente**
+- Testar o APK num celular real
+- A chave de assinatura (arena.keystore) não vai para o GitHub; se ela se perder, a próxima versão do APK pede para desinstalar a anterior antes
+
 ## v1.0.0 (2026-12-19): primeira versão, arena instalável
 **O que foi feito**
 - `index.html`: cena 3D completa em Three.js r160, com texturas de pedra procedurais, céu com estrelas e lua, montanhas e pagodes em silhueta, rio de lava no abismo, portal com gongo, estátuas, colunas, correntes, estandartes animados, 6 braseiros com fogo em shader (4 com luz), brasas, neblina, chuva e relâmpagos

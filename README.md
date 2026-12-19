@@ -20,6 +20,11 @@ Não usa personagens, símbolos, fases ou arquivos do jogo.
 
 No iPhone (Safari): botão Compartilhar e **Adicionar à Tela de Início**.
 
+## APK para Android
+O APK fica nos lançamentos enviados no chat (arquivo "Arena de Luta 1.0.0.apk").
+Para instalar: abra o arquivo no celular e permita "instalar apps desconhecidos" para o app que abriu o arquivo.
+Para gerar de novo: `android/build-apk.sh` (precisa do Android SDK com platform 34 e build-tools 35, e de uma chave de assinatura).
+
 ## Rodar no computador
 Precisa de um servidor local (módulos JavaScript não abrem direto do arquivo):
 ```

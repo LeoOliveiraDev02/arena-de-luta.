@@ -1,12 +1,14 @@
 ONDE PARAMOS — Arena de Luta (Pátio da Lua de Sangue)
 Atualizado em 2026-12-19
 
-Estado: v1.0.0 pronta. Só o cenário 3D, instalável como app (PWA) e funcionando sem internet.
+Estado: v1.1.0 pronta. Só o cenário 3D, instalável como app web (PWA) ou pelo APK para Android, funcionando sem internet.
 
 Feito:
 - Cena completa (ver README e CHANGELOG-VERSOES.md)
 - PWA: manifest, ícones, service worker, botão Instalar
 - Testado no navegador do computador (modo Leve, Alta, tempestade, câmera cinemática)
+- v1.1.0: APK Android (pasta android/, script build-apk.sh); ainda não testado em celular real
+- Chave de assinatura do APK fica fora do GitHub (android/*.keystore no .gitignore)
 
 Regras do projeto:
 - Arena original: nada de personagens, símbolos, fases ou arquivos de Mortal Kombat; só o clima do MKX como inspiração
@@ -14,5 +16,5 @@ Regras do projeto:
 - Toda mudança: aumentar VERSAO no sw.js, registrar no CHANGELOG-VERSOES.md, commit e push
 
 Próximos passos possíveis:
-- Medir FPS no celular
+- Leonardo testar o APK e o PWA no celular e medir FPS
 - Ideias futuras: mais arenas, lutadores, controles de toque, sons
