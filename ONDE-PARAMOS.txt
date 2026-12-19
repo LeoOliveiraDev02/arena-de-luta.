@@ -1,7 +1,7 @@
 ONDE PARAMOS — Arena de Luta
 Atualizado em 2026-12-19
 
-Estado: v2.0.0. O jogo agora é uma luta 2D em pixel art 16 bits (estilo KOF / Street Fighter Alpha).
+Estado: v2.1.0. 5 lutadores (Rubi, Punk, Kaze, Kage, Tora) com tela de seleção e VS. O jogo agora é uma luta 2D em pixel art 16 bits (estilo KOF / Street Fighter Alpha).
 Decisão do Leonardo: "vai ser esse gráfico, tudo desse jeito". A versão 3D antiga ficou em legado/arena-3d/.
 
 Feito:
@@ -15,5 +15,7 @@ Regras do projeto:
 - APK: android/build-apk.sh (build-tools 35); a chave arena.keystore fica fora do GitHub
 
 Próximos passos (ordem do Leonardo):
-1. Mais personagens (procurar pacotes CC0 que combinem com o estilo)
-2. HUD mais bonito e controles melhores
+1. HUD mais bonito e controles melhores ("só o HUDzinho que tá feio")
+2. Mais personagens se aparecerem pacotes CC0 bons (Puffolotti no OpenGameArt tem lutadores CC0 com muitos quadros, ex.: Ava Lee)
+
+Como adicionar lutador: copiar sprites para assets/sprites/<id>/, criar a entrada em LUTADORES e em ORDEM no index.html, incluir os PNGs no sw.js, registrar em CREDITOS.md.

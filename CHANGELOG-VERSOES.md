@@ -1,5 +1,28 @@
 # Registro de versões
 
+## v2.1.0 (2026-12-19): 5 lutadores e tela de seleção
+**O que foi feito**
+- 3 lutadores novos com espada, do pacote gratuito Martial Hero 1, 2 e 3 (LuizMelo, CC0): **Kaze** (samurai), **Kage** (ninja de máscara vermelha) e **Tora** (espadachim)
+- Motor de luta reescrito para ser guiado por dados (`LUTADORES` no `index.html`): cada lutador tem as suas animações, golpes, alcance, dano, velocidade e especial
+- Tela de seleção estilo KOF (retratos, lutador em destaque, nome, estilo, velocidade e dano do especial) e tela de VS
+- Golpes de espada com som de lâmina e faísca em risco diagonal; especiais com arranque (dash) para Punk e samurais
+- IA genérica: usa soco, combo, chute e especial de qualquer lutador, pula às vezes e defende
+- Correção da fonte pixel (letras A, J e dois-pontos estavam erradas)
+- `ferramentas/empacotar.py`: gera um HTML único com as imagens embutidas
+- sw.js v2.1.0 e APK 2.1.0
+
+**Antes x Depois**
+- Antes: 1 lutador jogável (Rubi) contra 1 rival fixo (Punk).
+- Depois: 5 lutadores, todos jogáveis, escolha na tela de seleção e rival sorteado.
+
+**Grau de evolução:** grande. O jogo passou de uma luta fixa para um elenco com seleção. APK: 243 KB (medido). Testado no navegador do computador (seleção, VS, luta Tora x Kage, Kaze x Rubi); FPS no celular não medido.
+
+**Pendente**
+- HUD mais bonito e controles melhores (próximo passo combinado)
+- Os samurais não têm animação de defesa própria (usa o 1º quadro de dano)
+- O Punk não tem pulo nem chute próprios no pacote (usa soco)
+- O Tora é menor que os outros (39 px de altura no pacote original)
+
 ## v2.0.0 (2026-12-19): nova base, luta 2D em pixel art 16 bits
 **O que foi feito**
 - `index.html`: jogo de luta 2D completo no lugar da arena 3D: Rubi (jogador) contra Punk (computador) numa rua da cidade

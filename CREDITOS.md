@@ -3,8 +3,11 @@
 | Arte | Autor | Licença | Onde |
 |---|---|---|---|
 | Streets of Fight (lutadora, punk, rua, sombra) | Luis Zuno (ansimuz), https://ansimuz.itch.io/streets-of-fight | CC0 (domínio público, uso comercial livre, crédito não obrigatório) | `assets/sprites/rubi`, `assets/sprites/punk`, `assets/cenarios/rua.png` |
+| Martial Hero (Kaze) | LuizMelo, https://luizmelo.itch.io/martial-hero | CC0 | `assets/sprites/kaze` |
+| Martial Hero 2 (Kage) | LuizMelo, https://luizmelo.itch.io/martial-hero-2 | CC0 | `assets/sprites/kage` |
+| Martial Hero 3 (Tora) | LuizMelo, https://luizmelo.itch.io/martial-hero-3 | CC0 | `assets/sprites/tora` |
 | Fonte Silkscreen | Jason Kottke | SIL Open Font License | `fonts/` |
 | Three.js (só na versão legada 3D) | Autores do three.js | MIT | `legado/arena-3d/lib` |
 
 Mudança feita na arte: os dois lutadores que vinham desenhados na imagem de prévia da rua foram apagados (preenchidos com o piso ao lado) para a rua virar cenário vazio.
-Os nomes "Rubi" e "Punk" foram dados por nós.
+Os nomes "Rubi", "Punk", "Kaze", "Kage" e "Tora" foram dados por nós. Os arquivos dos samurais foram renomeados para minúsculas sem espaço.
