@@ -1,20 +1,32 @@
 // Service worker: guarda todos os arquivos para o app abrir sem internet.
 // Ao mudar qualquer arquivo do jogo, aumente a VERSAO para os celulares baixarem a nova.
-const VERSAO = 'arena-v1.1.0';
+const VERSAO = 'arena-v2.0.0';
 const ARQUIVOS = [
-  './', './index.html', './manifest.webmanifest',
-  './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png',
+  './',
+  './index.html',
+  './manifest.webmanifest',
   './fonts/fonts.css',
-  './fonts/cinzel-latin-600-normal.woff2', './fonts/cinzel-latin-800-normal.woff2',
-  './fonts/ibm-plex-sans-condensed-latin-500-normal.woff2', './fonts/ibm-plex-sans-condensed-latin-600-normal.woff2',
-  './lib/three/three.module.js',
-  './lib/three/addons/controls/OrbitControls.js',
-  './lib/three/addons/postprocessing/EffectComposer.js', './lib/three/addons/postprocessing/RenderPass.js',
-  './lib/three/addons/postprocessing/UnrealBloomPass.js', './lib/three/addons/postprocessing/OutputPass.js',
-  './lib/three/addons/postprocessing/ShaderPass.js', './lib/three/addons/postprocessing/MaskPass.js',
-  './lib/three/addons/postprocessing/Pass.js',
-  './lib/three/addons/shaders/CopyShader.js', './lib/three/addons/shaders/LuminosityHighPassShader.js',
-  './lib/three/addons/shaders/OutputShader.js'
+  './fonts/silkscreen-latin-400-normal.woff2',
+  './fonts/silkscreen-latin-700-normal.woff2',
+  './icons/apple-touch-icon.png',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/icon-maskable-512.png',
+  './assets/sprites/rubi/dive_kick.png',
+  './assets/sprites/rubi/hurt.png',
+  './assets/sprites/rubi/idle.png',
+  './assets/sprites/rubi/jab.png',
+  './assets/sprites/rubi/jump.png',
+  './assets/sprites/rubi/jump_kick.png',
+  './assets/sprites/rubi/kick.png',
+  './assets/sprites/rubi/punch.png',
+  './assets/sprites/rubi/walk.png',
+  './assets/sprites/punk/hurt.png',
+  './assets/sprites/punk/idle.png',
+  './assets/sprites/punk/punch.png',
+  './assets/sprites/punk/walk.png',
+  './assets/cenarios/rua.png',
+  './assets/sprites/sombra.png'
 ];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSAO).then(c => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));

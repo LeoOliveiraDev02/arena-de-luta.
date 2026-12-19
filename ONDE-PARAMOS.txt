@@ -1,20 +1,19 @@
-ONDE PARAMOS — Arena de Luta (Pátio da Lua de Sangue)
+ONDE PARAMOS — Arena de Luta
 Atualizado em 2026-12-19
 
-Estado: v1.1.0 pronta. Só o cenário 3D, instalável como app web (PWA) ou pelo APK para Android, funcionando sem internet.
+Estado: v2.0.0. O jogo agora é uma luta 2D em pixel art 16 bits (estilo KOF / Street Fighter Alpha).
+Decisão do Leonardo: "vai ser esse gráfico, tudo desse jeito". A versão 3D antiga ficou em legado/arena-3d/.
 
 Feito:
-- Cena completa (ver README e CHANGELOG-VERSOES.md)
-- PWA: manifest, ícones, service worker, botão Instalar
-- Testado no navegador do computador (modo Leve, Alta, tempestade, câmera cinemática)
-- v1.1.0: APK Android (pasta android/, script build-apk.sh); ainda não testado em celular real
-- Chave de assinatura do APK fica fora do GitHub (android/*.keystore no .gitignore)
+- Rubi x Punk (CPU) na rua, melhor de 3, combos, defesa, especial, K.O., som por código
+- PWA + APK 2.0.0
 
 Regras do projeto:
-- Arena original: nada de personagens, símbolos, fases ou arquivos de Mortal Kombat; só o clima do MKX como inspiração
-- Estilo: breu avermelhado, sangue, brasa, bronze, osso; Cinzel + IBM Plex Sans Condensed; cantos retos
+- Arte de terceiros só com licença grátis de verdade (de preferência CC0); registrar em CREDITOS.md e guardar a licença em assets/licencas/
+- Não usar personagens de jogos comerciais (Capcom, SNK etc.)
 - Toda mudança: aumentar VERSAO no sw.js, registrar no CHANGELOG-VERSOES.md, commit e push
+- APK: android/build-apk.sh (build-tools 35); a chave arena.keystore fica fora do GitHub
 
-Próximos passos possíveis:
-- Leonardo testar o APK e o PWA no celular e medir FPS
-- Ideias futuras: mais arenas, lutadores, controles de toque, sons
+Próximos passos (ordem do Leonardo):
+1. Mais personagens (procurar pacotes CC0 que combinem com o estilo)
+2. HUD mais bonito e controles melhores

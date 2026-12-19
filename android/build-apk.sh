@@ -8,7 +8,8 @@ SDK=${ANDROID_SDK:-/opt/android}; BT=$SDK/build-tools/35.0.0; JAR=$SDK/platforms
 VERSAO=$(sed -n 's/.*versionName="\([^"]*\)".*/\1/p' AndroidManifest.xml)
 rm -rf build && mkdir -p build/res build/classes build/assets/www
 # jogo dentro do APK (sem service worker, que não é usado no app)
-cp -r ../index.html ../manifest.webmanifest ../icons ../fonts ../lib build/assets/www/
+cp -r ../index.html ../manifest.webmanifest ../icons ../fonts ../assets build/assets/www/
+rm -f build/assets/www/assets/licencas/*.pdf
 $BT/aapt2 compile --dir res -o build/res.zip
 $BT/aapt2 link -o build/base.apk -I "$JAR" --manifest AndroidManifest.xml \
   --min-sdk-version 24 --target-sdk-version 34 -A build/assets build/res.zip --java build/gen

@@ -1,44 +1,37 @@
-# Arena de Luta: Pátio da Lua de Sangue
+# Arena de Luta: Briga de Rua
 
-Cenário 3D de jogo de luta que roda no navegador do celular e pode ser instalado como app (PWA).
-Arena original, criada do zero, com o clima sombrio de Mortal Kombat X como inspiração.
-Não usa personagens, símbolos, fases ou arquivos do jogo.
+Jogo de luta 2D em pixel art de 16 bits, no estilo arcade dos anos 90 (KOF, Street Fighter Alpha), para celular.
+Roda no navegador, instala como app (PWA) e tem APK para Android. Funciona sem internet.
 
-## O que tem
-- Pátio de templo em ruínas, lua de sangue, montanhas em camadas e pagodes ao longe
-- Portal de pedra com gongo, duas estátuas guardiãs, colunas (uma quebrada), correntes e estandartes ao vento
-- Braseiros com fogo animado, brasas subindo, neblina rasteira e emblema no chão que pulsa
-- Tempestade: chuva, relâmpagos e chão molhado com reflexos
-- Câmeras: Luta (vista lateral), Cinemática (giro lento) e Livre (arrastar e pinça)
-- Prévia de HUD com barras de vida e relógio de 99
-- Qualidade Alta (sombras e brilho) ou Leve (para celulares mais fracos)
+## Como jogar
+- **◀ ▶** andam. Segurar para trás **defende**.
+- **SOC**: soco (dois toques fazem jab e direto).
+- **CHT**: chute (no ar vira chute aéreo).
+- **ESP**: voadora especial (gasta meia barra de poder).
+- **▲**: pula.
+- Teclado: setas, Z (soco), X (chute), C (especial), espaço (pulo).
 
-## Como instalar no celular (Android, Chrome)
-1. Abra o endereço do GitHub Pages do repositório no Chrome.
-2. Toque em **Instalar app** na barra de botões, ou nos três pontinhos e em **Instalar app / Adicionar à tela inicial**.
-3. Depois da primeira abertura, o app funciona sem internet.
+Luta em melhor de 3 rounds contra o computador, com relógio de 60, combos ("2 HITS"), barra de poder, K.O. e som feito por código.
 
-No iPhone (Safari): botão Compartilhar e **Adicionar à Tela de Início**.
-
-## APK para Android
-O APK fica nos lançamentos enviados no chat (arquivo "Arena de Luta 1.0.0.apk").
-Para instalar: abra o arquivo no celular e permita "instalar apps desconhecidos" para o app que abriu o arquivo.
-Para gerar de novo: `android/build-apk.sh` (precisa do Android SDK com platform 34 e build-tools 35, e de uma chave de assinatura).
+## Instalar
+- **Android (APK):** abra o arquivo `Arena de Luta 2.0.0.apk` e permita instalar apps desta fonte.
+- **App web (PWA):** abra o GitHub Pages do repositório no Chrome e toque em "Instalar app".
 
 ## Rodar no computador
-Precisa de um servidor local (módulos JavaScript não abrem direto do arquivo):
 ```
 python3 -m http.server 8000
 ```
 e abra http://localhost:8000
 
 ## Estrutura
-- `index.html`: a cena inteira (Three.js, texturas geradas por código, shaders de fogo, céu e lava)
-- `sw.js`: guarda os arquivos para funcionar sem internet (aumente `VERSAO` a cada mudança)
-- `manifest.webmanifest` e `icons/`: dados de instalação do app
-- `lib/three/`: Three.js r160 (licença MIT, ver `lib/three/LICENSE`)
-- `fonts/`: Cinzel e IBM Plex Sans Condensed (licença SIL OFL)
+- `index.html`: o jogo inteiro (lutadores, IA, HUD, efeitos, som)
+- `assets/sprites/`: folhas de sprites dos lutadores (quadros de 96x63)
+- `assets/cenarios/`: cenários
+- `assets/licencas/`: licenças das artes de terceiros
+- `fonts/`: fonte Silkscreen (SIL OFL)
+- `sw.js`: modo sem internet (aumente `VERSAO` a cada mudança)
+- `android/`: app Android e `build-apk.sh`
+- `legado/arena-3d/`: versão antiga em 3D (Pátio da Lua de Sangue), guardada como histórico
 
-## Direção de estilo
-Breu avermelhado, sangue (#8c1c10), brasa (#e0602a), bronze (#b08a3a) e osso (#ecdfc6).
-Títulos em Cinzel (letra de pedra entalhada), botões em IBM Plex Sans Condensed, cantos retos.
+## Créditos
+Veja `CREDITOS.md`.

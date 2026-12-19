@@ -1,5 +1,28 @@
 # Registro de versões
 
+## v2.0.0 (2026-12-19): nova base, luta 2D em pixel art 16 bits
+**O que foi feito**
+- `index.html`: jogo de luta 2D completo no lugar da arena 3D: Rubi (jogador) contra Punk (computador) numa rua da cidade
+- Lutadores com sprites do pacote gratuito Streets of Fight (CC0): andar, jab, direto, chute, pulo, chute aéreo, voadora especial, dano e K.O.
+- Luta: defesa segurando para trás, combos com contador de hits, empurrão, barra de poder com estoque, congelada no impacto, tela tremendo, câmera lenta no K.O.
+- IA do Punk: aproxima, recua, soca com intervalo e às vezes defende
+- HUD estilo KOF: retratos, barras de vida com rastro de dano, relógio de 60, rounds (melhor de 3), textos ROUND / FIGHT! / K.O. / VITÓRIA com fonte pixel própria
+- Som de golpes sintetizado por código (sem arquivos)
+- Controles de toque na tela e teclado
+- PWA atualizado (sw.js v2.0.0, ícone novo com a Rubi), APK 2.0.0
+- Versão 3D antiga movida para `legado/arena-3d/`
+
+**Antes x Depois**
+- Antes: arena 3D sem luta (só cenário e câmeras).
+- Depois: jogo de luta jogável de verdade, com dois lutadores, IA, rounds, HUD e efeitos, no visual 16 bits que o Leonardo escolheu.
+
+**Grau de evolução:** grande. Troca de direção visual e primeira versão jogável. APK: 134 KB (medido). Testado no navegador do computador (combo, K.O., troca de round); FPS no celular não medido.
+
+**Pendente**
+- HUD mais bonito (pedido do Leonardo: "só o HUDzinho que tá feio") e controles melhores
+- Mais personagens e tela de seleção
+- Testar no celular real
+
 ## v1.1.0 (2026-12-19): APK para Android
 **O que foi feito**
 - `android/`: app Android mínimo (WebView em tela cheia, deitado, tela sempre ligada) que traz o jogo dentro do APK e funciona sem internet; não pede nenhuma permissão
