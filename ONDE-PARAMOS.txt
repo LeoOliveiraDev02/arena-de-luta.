@@ -1,7 +1,7 @@
 ONDE PARAMOS — Arena de Luta
 Atualizado em 2026-12-20
 
-Estado: v3.0.1 (correções do teste no celular: teste pela pausa, ficha cortada, laço à prova de erro). Jogo de luta 2D pixel art 16 bits com menus, 3 modos, controles configuráveis e 5 lutadores com personalidade.
+Estado: v4.0.0. 25 lutadores (5 com arte CC0 + 20 desenhados por código em js/boneco.js), 6 arenas com tela de escolha, golpes por direção, combos, guarda, parry, derrubadas e agarrões animados.
 Decisão do Leonardo: o visual é este (sprites 16 bits). A versão 3D antiga está em legado/arena-3d/.
 
 Feito na v3.0.0 (fase 1 — menus e controles):
@@ -15,6 +15,8 @@ Respostas do Leonardo (2026-12-20):
 - Ordem: 1) menus e controles (feito), 2) personagens, 3) arenas
 
 Próximos passos:
+0. Ouvir o retorno do Leonardo sobre a v4 (ele pediu os novos com a mesma qualidade dos 5 primeiros: refinar js/boneco.js com calma)
+   Regras do desenhista: corpo ~48 px, três quartos, 3 tons por material (sombra roxa, luz amarela), borda do próprio material, punhos e botas grandes.
 1. Lista dos 20 personagens proposta no documento "Arena de Luta: os 20 novos lutadores"
    (https://claude.ai/artifact/W8wTSoicFKYJ1rYzd3cJbX). Esperando a aprovação do Leonardo e a escolha dos 5 primeiros.
    Diálogos antes da luta podem ser sérios ou bem safados (público adulto, sem conteúdo explícito).

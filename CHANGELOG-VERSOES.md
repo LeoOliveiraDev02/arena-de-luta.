@@ -1,5 +1,30 @@
 # Registro de versões
 
+## v4.0.0 (2026-12-20): 20 lutadores novos, 5 arenas e sistema de luta completo
+**O que foi feito**
+- **20 lutadores novos** (total 25), desenhados por código em pixel art (`js/boneco.js` + `js/novos.js`): Lili Corvo, Chef Bartô, Durango Reis, Valentina Vênus, Sargento Muralha, Padre Ernesto / Fray Trovão, Bongo, K-1NA, Dr. Otávio, Zorginho, Dona Dita, Mestre Jaguar, MC Paredão, Dino, Madame Lua, Tenente Brasa, Capitã Maré, Bella Shape, Conde Vlad e Dra. Faísca. Cada um tem ficha, história, falas, especial comum, especial final, passiva, agarrão temático e segunda roupa
+- O desenhista monta um esqueleto em três quartos e pinta cada parte com 3 tons (sombra puxada para o roxo, luz para o amarelo) e borda do próprio material, no mesmo tamanho e postura da Rubi e do Punk. São 26 animações por lutador
+- **Troca de roupa**: na 2ª chance (2º round); a Lili vira gótica com metade da vida; o Padre chega de batina e arranca antes do FIGHT; a Valentina vira súcubo; a fantasia do Dino rasga e por baixo tem uma de frango
+- **Passivas novas**: Modo Rock (notas por missões, arena vira show), Súcubo (corações), Seis Balas, Mise en Place, Ordem Unida, Fé Inabalável, Banana Power, Aprendizado de Máquina, Objeção, Tentáculos, Cafuné, Axé, Batida Perfeita, Fantasia Acolchoada, Previsão, Adrenalina, Saque, Engajamento, Sede Noturna, Invenção
+- **Especiais com projéteis** (grito, beijo, laço que puxa, granada, laser, papéis, raio abdutor, chinelo que volta, onda de som, bola de cristal, jato de água, âncora, flash, morcegos, poção), que se anulam quando se cruzam
+- **5 arenas novas desenhadas por código** (`js/arenas.js`): Show de Rock, Cantina do Bartô, Quermesse da Paróquia (com ringue), Pelourinho ao Entardecer e Laboratório da Dra. Faísca, com efeitos (luzes, fumaça, fogo, fogos de artifício, bolhas, faíscas). **Tela de escolha de arena** antes da luta, com miniaturas e opção aleatória
+- **Sistema de luta**: golpes por direção (baixo = soco baixo e rasteira que derruba, cima = gancho e chute alto que jogam para o alto, frente = golpe forte com avanço); **combos** alternando soco e chute, com rota que muda o golpe e um finalizador com nome no 4º acerto; cancelamento ao acertar; dano diminui no combo longo; **agachar**; **defesa** que segura com dano mínimo e gasta a **barra de guarda** (quebra e deixa tonto); defesa alta e baixa; **botão PARRY** (acerto: sai do combo e atordoa o rival; erro: próximo golpe é CRÍTICO); **derrubadas** com levantar; malabarismo no ar
+- **Punk só de socos**: o botão vira DIRETO, com Cruzado, Ombrada, Soco no Estômago, Martelada e Pancada do Viaduto
+- **Agarrão animado**: puxa, 3 golpes de verdade com o rival recuando, arremesso por cima do ombro com giro e pancada no chão, com objeto temático de cada lutador (bolo na cara, cruz gigante, laço, beijos, choque, contrato, papagaio, fone gigante...)
+- **Conversas antes da luta** com 20 pares novos (sérias ou bem safadas) e **reações** (nariz sangrando, braveza, vergonha, corações, suor); balões com quebra de linha
+- Seleção em grade com os 25; rival da CPU usa direções, combos, defesa baixa, parry e especiais de longe; arcade com 8 lutas
+- sw.js arena-v4.0.0; APK 4.0.0 (versionCode 6)
+
+**Antes x Depois**
+- Antes: 5 lutadores, 1 arena, soco/chute fixos, defesa absoluta, agarrão com o rival parado e só faíscas.
+- Depois: 25 lutadores, 6 arenas com escolha, golpes por direção, combos com rota, guarda que quebra, parry com crítico, derrubadas e agarrões animados.
+
+**Grau de evolução: grande.** O jogo passou de 5 para 25 lutadores e de 1 para 6 arenas, e o sistema de luta ganhou profundidade. Teste automático: os 25 lutadores usaram todos os golpes, especial, agarrão, provocação, parry e final contra a CPU sem erro (depois de corrigir um travamento em 6 deles). Medido no navegador: a geração de cada lutador leva de 20 a 60 ms. FPS no celular não foi medido.
+
+**Pendente**
+- Os 20 novos são desenhados por código: estão no mesmo tamanho, paleta e postura dos originais, mas com menos detalhe do que a arte feita à mão. Seguir refinando com o retorno do Leonardo
+- Modos História e Desafios
+
 ## v3.0.1 (2026-12-20): correções do teste no celular
 **O que foi feito**
 - Testar controles pelo menu de pausa (no meio de uma luta, em Configurações, Testar) deixava o jogo congelado e os botões não respondiam. Agora o teste sempre despausa (`js/interface.js`)

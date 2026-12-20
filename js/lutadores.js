@@ -74,6 +74,38 @@ const LUTADORES={
     final:{nome:'GARRA DO TIGRE', cor:'#ffc81a'},
     passiva:{id:'sangue', nome:'Sangue Quente', desc:'Cada golpe recebido aumenta o dano dele em 6% (até +48%) até o fim do round.'}}
 };
+
+// ---------- golpes por direção e combos dos 5 lutadores originais
+// pose: agacha (abaixa o corpo), estica (sobe no gancho), avanco (inclina para a frente)
+// nivel: baixo (só defende agachado), alto (só defende em pé); efeito: lanca, derruba, dobra
+const variar=(b,o)=>Object.assign({},b,o);
+function golpesDirecionais(id,o){ const g=LUTADORES[id].golpe;
+  g.soco_frente=variar(g.soco2,{arranque:160,pose:'avanco',arco:'reto',dano:g.soco2.dano+1,emp:120,forte:1});
+  g.soco_baixo=variar(g.soco,{pose:'agacha',nivel:'baixo',arco:'baixo',dano:g.soco.dano-1,alc:g.soco.alc-2});
+  g.soco_cima=variar(g.soco2,{pose:'estica',arco:'alto',efeito:'lanca',dano:g.soco2.dano,ar:1,atord:.5});
+  g.chute2=variar(g.chute,{pose:'estica',arco:'alto',dano:g.chute.dano-1});
+  g.chute_frente=variar(g.chute,{arranque:170,pose:'avanco',arco:'reto',dano:g.chute.dano+1,emp:140});
+  g.chute_baixo=variar(g.chute,{pose:'agacha',nivel:'baixo',arco:'baixo',efeito:'derruba',dano:g.chute.dano-2});
+  g.chute_cima=variar(g.chute,{pose:'estica',arco:'alto',efeito:'lanca',ar:1,dano:g.chute.dano});
+  g.fim=variar(g.soco2,{pose:'avanco',arco:'giro',efeito:'derruba',dano:g.soco2.dano+5,arranque:120,forte:1,fim:1});
+  for(const k in o) g[k]=variar(g[k]||g.soco,o[k]);
+}
+golpesDirecionais('rubi',{chute_frente:{anim:['jump_kick',3,10],ativo:[1,3],salto:[140,-120],ar:1,pose:null,arranque:0},
+  fim:{anim:['dive_kick',5,11],ativo:[3,5],salto:[160,-150],ar:1,pose:null,arranque:0,dano:13,nome:'VOADORA RUIVA'}});
+// Punk só bate com as mãos: o botão CHUTE vira outros socos
+golpesDirecionais('punk',{
+  chute:{anim:['punch',3,8],ativo:[2,3],alc:44,dano:10,atord:.45,emp:110,forte:1,pose:'avanco',arco:'reto',nome:'DIRETO'},
+  chute2:{anim:['punch',3,10],ativo:[2,3],alc:40,dano:9,atord:.42,emp:90,arco:'giro',pose:'gira',nome:'CRUZADO'},
+  chute_frente:{anim:['walk',4,14],ativo:[1,4],alc:30,dano:9,atord:.5,emp:150,arranque:240,pose:'avanco',efeito:'derruba',nome:'OMBRADA'},
+  chute_baixo:{anim:['punch',3,9],ativo:[2,3],alc:36,dano:9,atord:.7,emp:60,pose:'agacha',efeito:'dobra',nome:'SOCO NO ESTOMAGO'},
+  chute_cima:{anim:['punch',3,7],ativo:[2,3],alc:38,dano:11,atord:.6,emp:80,pose:'estica',nivel:'alto',efeito:'derruba',arco:'alto',nome:'MARTELADA'},
+  fim:{anim:['punch',3,6],ativo:[2,3],alc:44,dano:14,atord:.8,emp:200,pose:'avanco',efeito:'derruba',arco:'giro',forte:1,arranque:150,nome:'PANCADA DO VIADUTO'}});
+LUTADORES.punk.semChute=1; LUTADORES.punk.rotuloChute='DIRETO';
+golpesDirecionais('kaze',{chute_cima:{anim:['attack2',6,14],ativo:[3,6]}, fim:{anim:['attack2',6,12],ativo:[3,6],dano:14,nome:'CORTE DO VENTO'}});
+golpesDirecionais('kage',{fim:{anim:['attack2',4,10],ativo:[1,4],dano:13,arranque:220,nome:'SOMBRA CORTANTE'}});
+golpesDirecionais('tora',{chute_cima:{anim:['attack3',9,18],ativo:[5,8],efeito:'lanca',ar:1}, fim:{anim:['attack3',9,16],ativo:[5,8],dano:15,nome:'TIGRE GIRATORIO'}});
+for(const id of ['rubi','punk','kaze','kage','tora']) LUTADORES[id].agarrao='socos';
+
 const ORDEM=['rubi','punk','kaze','kage','tora'];
 // conversas antes da luta (quem fala primeiro, fala)
 const CONVERSAS={

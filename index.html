@@ -61,7 +61,7 @@ button{font-family:'Silkscreen',monospace;color:inherit;cursor:pointer}
 </div></section>
 
 <!-- seleção (o canvas desenha os retratos) -->
-<section class="tela" id="mSelecao" style="pointer-events:none"><button class="voltar" data-ir="mJogar" style="pointer-events:auto">◀ Voltar</button><button class="op" id="selOk" style="pointer-events:auto;position:fixed;right:calc(12px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));min-width:130px;justify-content:center;border-color:var(--ouro);color:var(--ouro)">Escolher ▶</button></section>
+<section class="tela" id="mSelecao" style="pointer-events:none"><button class="voltar" data-ir="mJogar" style="pointer-events:auto">◀ Voltar</button><button class="op" id="selOk" style="pointer-events:auto;position:fixed;right:calc(12px + env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));min-width:130px;justify-content:center;border-color:var(--ouro);color:var(--ouro)">Escolher ▶</button></section>
 
 <style>
 #mEscolha .cartas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:auto;width:min(620px,94vw)}
@@ -91,6 +91,20 @@ button{font-family:'Silkscreen',monospace;color:inherit;cursor:pointer}
 #gNav{position:fixed;left:calc(10px + env(safe-area-inset-left));bottom:calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px}
 #gNav button{font:700 18px 'Silkscreen',monospace;background:var(--painel);border:2px solid var(--borda);width:52px;height:44px}
 </style>
+
+<style>
+#mArena .grade{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(860px,96vw);margin:auto;max-height:78vh;overflow-y:auto;padding:2px}
+.cartaArena{background:rgba(13,11,22,.95);border:3px solid var(--borda);box-shadow:4px 4px 0 #000;padding:6px;text-align:left;display:flex;flex-direction:column;gap:3px}
+.cartaArena:hover,.cartaArena:focus-visible{border-color:var(--ouro);outline:none}
+.cartaArena img,.cartaArena .interrog{width:100%;aspect-ratio:2/1;image-rendering:pixelated;display:block;border:2px solid #0a0610;background:#14182c}
+.cartaArena .interrog{display:flex;align-items:center;justify-content:center;font:700 34px 'Silkscreen',monospace;color:var(--ouro)}
+.cartaArena strong{font:700 11px 'Silkscreen',monospace;color:var(--ouro);line-height:1.15}
+.cartaArena span{font:16px/1.05 'VT323',monospace;color:#d8d0e4}
+#mArena .cab{position:fixed;left:0;right:0;top:calc(10px + env(safe-area-inset-top));text-align:center;font:700 16px 'Silkscreen',monospace;color:var(--ouro);text-shadow:2px 2px 0 #0a0610}
+@media (max-height:420px){ #mArena .grade{margin-top:44px} }
+</style>
+<section class="tela" id="mArena"><button class="voltar" data-voltar-escolha>◀ Voltar</button><div class="cab">Escolha a arena</div>
+  <div class="grade" id="arenasLista"></div></section>
 <section class="tela" id="mGaleria"><button class="voltar" data-ir="mMenu">◀ Voltar</button>
   <div class="painel"><div id="gNome">-</div><div id="gTitulo">-</div><dl id="gFicha"></dl><p id="gHist"></p>
     <div class="tag" id="gFinal"></div><div class="tag p" id="gPass"></div><p id="gPassDesc" style="font-size:clamp(13px,3.7vh,18px);color:var(--cinza);margin:0"></p></div>
@@ -136,11 +150,12 @@ button{font-family:'Silkscreen',monospace;color:inherit;cursor:pointer}
 <section class="tela" id="mComandos"><div class="coluna painel" style="padding:14px;width:min(540px,94vw)">
   <div class="titulo">Comandos</div>
   <p style="font-size:19px;color:#e0d8ec">
-  <b style="color:var(--ouro)">Bolinha:</b> anda. Para cima pula. Segurar para trás defende.<br>
-  <b style="color:var(--ouro)">SOCO:</b> dois toques fazem combo. <b style="color:var(--ouro)">CHUTE:</b> mais forte; no ar vira chute aéreo.<br>
-  <b style="color:var(--ouro)">ESP:</b> especial comum, gasta 1 nível da barra (verde).<br>
-  <b style="color:var(--ouro)">FINAL:</b> especial final com a barra no nível 3 (roxo). Quem escolheu passiva não tem.<br>
-  <b style="color:var(--ouro)">PEGA:</b> agarrão de perto: golpes e arremesso com o jeito do lutador.<br>
+  <b style="color:var(--ouro)">Bolinha:</b> anda. Para cima pula, para baixo agacha. Para trás sem bater defende (para trás + baixo defende golpe baixo).<br>
+  <b style="color:var(--ouro)">SOCO e CHUTE:</b> mudam com a direção: baixo = soco baixo e rasteira, cima = gancho e chute alto (jogam o rival para cima), frente = golpe forte com avanço. Alternando soco e chute o combo vai mudando e o 4º golpe derruba. O Punk só bate com as mãos: o botão dele vira DIRETO.<br>
+  <b style="color:var(--ouro)">ESP:</b> especial comum, gasta 1 nível da barra (verde). <b style="color:var(--ouro)">FINAL:</b> especial final com a barra no nível 3 (roxo).<br>
+  <b style="color:var(--ouro)">PEGA:</b> agarrão de perto, com o jeito de cada lutador; agarrão passa pela defesa.<br>
+  <b style="color:var(--ouro)">PARRY:</b> aperte no instante em que o golpe ia acertar: você sai do combo e o rival fica tonto. Se errar o tempo, o próximo golpe que você levar é CRÍTICO.<br>
+  <b style="color:var(--ouro)">Defesa:</b> segura quase tudo, mas ainda tira um pouquinho de vida e gasta a barra azul de guarda. Se ela acabar, a guarda quebra e você fica tonto.<br>
   <b style="color:var(--ouro)">PROV:</b> provocação; se ninguém te acertar, enche um pouco a barra.</p>
   <button class="op" id="cmdVoltar">Voltar</button>
 </div></section>
@@ -172,6 +187,7 @@ button{font-family:'Silkscreen',monospace;color:inherit;cursor:pointer}
 .estilo-fantasma .bt{border-radius:50%;color:#ffffffcc;background:transparent;border:2px solid #ffffff88}
 .estilo-fantasma .bt.press{background:#ffffff33}
 .estilo-fantasma #joy .bola{background:#ffffff22}
+#bParry{--c:#2ab8c8;font-size:10px}#bParry.off{filter:grayscale(.8);opacity:.35}#bParry.pronto{box-shadow:0 0 0 3px #fff,0 0 12px 3px #9af0ff}
 #bSoco{--c:#e8601e}#bChute{--c:#1e8ae8}#bEsp{--c:#d8a010}#bFinal{--c:#8a3ae8}#bPega{--c:#2aa860}#bProv{--c:#d84a9a}#bPausa{--c:#4a4460}
 #bFinal.off{filter:grayscale(1);opacity:.3}
 #bFinal.pronto{animation:brilha .4s steps(2) infinite}
@@ -187,6 +203,7 @@ button{font-family:'Silkscreen',monospace;color:inherit;cursor:pointer}
   <button class="ctl bt" id="bFinal" data-id="final">FINAL</button>
   <button class="ctl bt" id="bPega" data-id="pega">PEGA</button>
   <button class="ctl bt" id="bProv" data-id="prov">PROV</button>
+  <button class="ctl bt" id="bParry" data-id="parry">PARRY</button>
   <button class="ctl bt" id="bPausa" data-id="pausa" aria-label="Pausa">II</button>
 </div>
 <div id="gire" hidden>Gire o celular para jogar deitado</div>
@@ -195,7 +212,10 @@ button{font-family:'Silkscreen',monospace;color:inherit;cursor:pointer}
 // app instalável: modo sem internet (fora do APK)
 if(!/ArenaApp/.test(navigator.userAgent) && 'serviceWorker' in navigator && location.protocol==='https:') addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
+<script src="js/boneco.js"></script>
 <script src="js/lutadores.js"></script>
+<script src="js/novos.js"></script>
+<script src="js/arenas.js"></script>
 <script src="js/motor.js"></script>
 <script src="js/interface.js"></script>
 </body>

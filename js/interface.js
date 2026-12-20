@@ -1,12 +1,12 @@
 // ================= INTERFACE: menus, configurações, pausa, galeria e controles de toque =================
 'use strict';
 const $=s=>document.querySelector(s);
-const SECOES={menu:'mMenu',jogar:'mJogar',selecao:'mSelecao',escolha:'mEscolha',galeria:'mGaleria',config:'mConfig',editar:'mEditar',pausa:'mPausa',comandos:'mComandos',fim:'mFim',luta:null};
+const SECOES={menu:'mMenu',jogar:'mJogar',selecao:'mSelecao',escolha:'mEscolha',arena:'mArena',galeria:'mGaleria',config:'mConfig',editar:'mEditar',pausa:'mPausa',comandos:'mComandos',fim:'mFim',luta:null};
 let ui='menu', modoEscolhido='arcade', configDe='menu', posBackup=null;
 const controles=$('#controles');
 
 // ---------- configuração salva no aparelho
-const POS_PADRAO={joy:[.14,.74], soco:[.73,.87], chute:[.835,.87], esp:[.94,.87], pega:[.73,.645], prov:[.835,.645], final:[.94,.645], pausa:[.5,.93]};
+const POS_PADRAO={joy:[.14,.74], soco:[.73,.87], chute:[.835,.87], esp:[.94,.87], pega:[.73,.645], prov:[.835,.645], final:[.94,.645], parry:[.62,.87], pausa:[.5,.93]};
 function carregarConfig(){ try{ const c=JSON.parse(localStorage.getItem('arena.config')||'null'); if(c) Object.assign(CONFIG,c); }catch(e){} if(!CONFIG.pos) CONFIG.pos=JSON.parse(JSON.stringify(POS_PADRAO)); for(const k in POS_PADRAO) if(!CONFIG.pos[k]) CONFIG.pos[k]=POS_PADRAO[k].slice(); }
 function salvarConfig(){ try{ localStorage.setItem('arena.config',JSON.stringify(CONFIG)); }catch(e){} }
 function aplicarConfig(){
@@ -22,10 +22,12 @@ function aplicarConfig(){
 function irPara(novo){
   ui=novo;
   for(const [k,id] of Object.entries(SECOES)) if(id) document.getElementById(id).classList.toggle('ativa',k===novo);
-  const mostra = novo==='luta'||novo==='editar'||novo==='selecao';
+  const mostra = novo==='luta'||novo==='editar';
   controles.classList.toggle('ativo',mostra); controles.classList.toggle('editando',novo==='editar');
   for(const el of controles.querySelectorAll('.ctl')) el.hidden = novo==='selecao' && el.dataset.id!=='joy';
   if(novo==='jogar') $('#recordeTxt').textContent='recorde: '+JOGO.recorde;
+  if(novo==='luta'&&P1){ $('#bChute').textContent=P1.def.rotuloChute||'CHUTE'; }
+  if(novo==='arena') montarArenas();
 }
 for(const b of document.querySelectorAll('[data-ir]')) b.addEventListener('click',()=>{ audio(); bip('cursor'); const alvo=b.dataset.ir;
   if(alvo==='mGaleria'){ estado='galeria'; galeriaT=0; preencherGaleria(); irPara('galeria'); return; }
@@ -38,7 +40,17 @@ for(const b of document.querySelectorAll('[data-modo]')) b.addEventListener('cli
 function confirmarSelecao(){ const d=LUTADORES[ORDEM[cursor]]; bip('escolhe'); estado='escolha';
   $('#escolhaCab').textContent=d.nomeCompleto+': escolha o estilo'; $('#cFinalNome').textContent=d.final.nome;
   $('#cPassNome').textContent=d.passiva.nome; $('#cPassDesc').textContent=d.passiva.desc; irPara('escolha'); }
-for(const c of document.querySelectorAll('[data-escolha]')) c.addEventListener('click',()=>{ audio(); comecarSessao(modoEscolhido,ORDEM[cursor],c.dataset.escolha); irPara('luta'); });
+let escolhaFeita='final';
+for(const c of document.querySelectorAll('[data-escolha]')) c.addEventListener('click',()=>{ audio(); bip('escolhe'); escolhaFeita=c.dataset.escolha; estado='arena'; irPara('arena'); });
+function montarArenas(){ const box=$('#arenasLista'); if(box.dataset.pronto) return; box.dataset.pronto=1;
+  const todas=[...ARENAS.lista,{id:'aleatoria',nome:'ALEATORIA',desc:'Sorteia uma arena a cada luta.'}];
+  for(const a of todas){ const b=document.createElement('button'); b.className='cartaArena'; b.dataset.arena=a.id;
+    let mini=null; try{ mini=a.id==='aleatoria'?null:ARENAS.miniatura(a.id,160,80); }catch(e){}
+    if(mini){ const i=document.createElement('img'); try{ i.src=mini.toDataURL(); }catch(e){} i.alt=''; b.append(i); } else { const q=document.createElement('div'); q.className='interrog'; q.textContent='?'; b.append(q); }
+    const n=document.createElement('strong'); n.textContent=a.nome.charAt(0)+a.nome.slice(1).toLowerCase(); const d=document.createElement('span'); d.textContent=a.desc; b.append(n,d);
+    b.onclick=()=>{ audio(); bip('escolhe'); JOGO.arenaEscolhida=a.id; comecarSessao(modoEscolhido,ORDEM[cursor],escolhaFeita); irPara('luta'); };
+    box.append(b); } }
+$('[data-voltar-escolha]').addEventListener('click',()=>{ estado='escolha'; irPara('escolha'); });
 $('#selOk').addEventListener('click',()=>{ audio(); confirmarSelecao(); });
 $('[data-voltar-selecao]').addEventListener('click',()=>{ estado='selecao'; irPara('selecao'); });
 cv.addEventListener('pointerdown',e=>{ audio(); if(estado!=='selecao') return;
@@ -46,6 +58,7 @@ cv.addEventListener('pointerdown',e=>{ audio(); if(estado!=='selecao') return;
   const i=ORDEM.findIndex((_,k)=>{ const [bx,by]=posRetrato(k); return x>=bx&&x<bx+30&&y>=by&&y<by+30; });
   if(i>=0){ if(i===cursor) confirmarSelecao(); else { cursor=i; bip('cursor'); } } });
 function moverCursor(d){ if(estado==='selecao'){ cursor=(cursor+d+ORDEM.length)%ORDEM.length; bip('cursor'); } }
+function moverLinha(d){ if(estado==='selecao'){ const n=cursor+d*COLS; if(n>=0&&n<ORDEM.length){ cursor=n; bip('cursor'); } } }
 
 // ---------- galeria de personagens
 function preencherGaleria(){ const id=ORDEM[galeriaIdx], d=LUTADORES[id];
@@ -100,22 +113,23 @@ const joy=$('#joy'), bola=$('#bola'); let joyId=null, joyFlick=0;
 function lerJoy(e){ const r=joy.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2, raio=r.width*0.36;
   let dx=e.clientX-cx, dy=e.clientY-cy; const d=Math.hypot(dx,dy); if(d>raio){ dx*=raio/d; dy*=raio/d; }
   entrada.x=dx/raio; entrada.y=dy/raio; const s=CONFIG.tamanho; bola.style.transform=`translate(${dx/s}px,${dy/s}px)`;
-  if(estado==='selecao'){ const f=Math.abs(entrada.x)>0.6?Math.sign(entrada.x):0; if(f&&f!==joyFlick) moverCursor(f); joyFlick=f; } }
+  if(estado==='selecao'){ const f=Math.abs(entrada.x)>0.6?Math.sign(entrada.x):0, v=Math.abs(entrada.y)>0.6?Math.sign(entrada.y)*10:0, k=f||v; if(k&&k!==joyFlick){ if(f) moverCursor(f); else moverLinha(Math.sign(v)); } joyFlick=k; } }
 joy.addEventListener('pointerdown',e=>{ e.preventDefault(); audio(); if(ui==='editar') return arrastar(e,joy); joyId=e.pointerId; joy.setPointerCapture(e.pointerId); lerJoy(e); });
 joy.addEventListener('pointermove',e=>{ if(e.pointerId===joyId) lerJoy(e); });
 for(const ev of ['pointerup','pointercancel','lostpointercapture']) joy.addEventListener(ev,e=>{ if(e.pointerId!==joyId) return; joyId=null; entrada.x=0; entrada.y=0; joyFlick=0; bola.style.transform=''; });
 
 // ---------- botões de ação
 const ACOES={
-  soco:()=>{ if(estado==='selecao') return confirmarSelecao(); if(!P1) return; if(P1.est==='golpe'&&P1.golpe==='soco'&&P1.t>0.06){ P1.fila='soco2'; return; } atacar(P1,'soco'); },
-  chute:()=>{ if(P1) atacar(P1,'chute'); },
-  esp:()=>{ if(P1) atacar(P1,'esp'); },
+  soco:()=>{ if(estado==='selecao') return confirmarSelecao(); if(P1) golpear(P1,'soco',dirP1()); },
+  chute:()=>{ if(P1) golpear(P1,'chute',dirP1()); },
+  esp:()=>{ if(P1) especial(P1); },
+  parry:()=>{ if(P1) aparar(P1); },
   final:()=>{ if(P1) especialFinal(P1); },
   pega:()=>{ if(P1) agarrar(P1); },
   prov:()=>{ if(P1) provocar(P1); },
   pausa:()=>pausar()
 };
-const ROTULO={soco:'SOCO!',chute:'CHUTE!',esp:'ESPECIAL!',final:'FINAL!',pega:'AGARRAO!',prov:'PROVOCA!',pausa:'PAUSA'};
+const ROTULO={soco:'SOCO!',chute:'CHUTE!',esp:'ESPECIAL!',final:'FINAL!',pega:'AGARRAO!',prov:'PROVOCA!',parry:'PARRY!',pausa:'PAUSA'};
 for(const el of controles.querySelectorAll('.bt')){
   el.addEventListener('pointerdown',e=>{ e.preventDefault(); audio(); if(ui==='editar') return arrastar(e,el);
     el.setPointerCapture(e.pointerId); el.classList.add('press'); const id=el.dataset.id; JOGO.ultimoBotao=ROTULO[id]; JOGO.ultimoBotaoT=0.7; ACOES[id](); });
@@ -128,7 +142,8 @@ function arrastar(e,el){ el.setPointerCapture(e.pointerId); const id=el.dataset.
   el.addEventListener('pointermove',mover); el.addEventListener('pointerup',soltar); el.addEventListener('pointercancel',soltar); }
 
 // botão FINAL apagado (passiva) ou brilhando (barra no nível 3)
-setInterval(()=>{ const b=$('#bFinal'); const temFinal=P1&&P1.escolha==='final';
+setInterval(()=>{ const bp=$('#bParry'); bp.classList.toggle('off',!!(P1&&P1.parryCd>0)); bp.classList.toggle('pronto',!!(P1&&P1.parryT>0));
+  const b=$('#bFinal'); const temFinal=P1&&P1.escolha==='final';
   b.classList.toggle('off',!!P1&&!temFinal); b.classList.toggle('pronto',!!(temFinal&&P1.poder>=PODER_MAX&&estado==='luta')); },120);
 
 // ---------- teclado
@@ -136,10 +151,10 @@ addEventListener('keydown',e=>{ if(e.repeat) return; audio(); const k=e.key.toLo
   if(k==='escape'||k==='p'){ if(ui==='luta') pausar(); else if(ui==='pausa'){ JOGO.pausado=false; irPara('luta'); } return; }
   if(ui!=='luta'&&ui!=='selecao') return;
   if(k==='arrowleft'||k==='a'){ tec.esq=true; moverCursor(-1); } if(k==='arrowright'||k==='d'){ tec.dir=true; moverCursor(1); }
-  if((k==='arrowup'||k==='w'||k===' ')&&P1&&ui==='luta') pular(P1,(tec.dir?1:0)-(tec.esq?1:0));
-  const mapa={z:'soco',j:'soco',enter:'soco',x:'chute',k:'chute',c:'esp',l:'esp',v:'final',f:'pega',g:'prov'};
+  if(k==='arrowup'||k==='w'||k===' '){ tec.cima=true; moverLinha(-1); } if(k==='arrowdown'||k==='s'){ tec.baixo=true; moverLinha(1); }
+  const mapa={z:'soco',j:'soco',enter:'soco',x:'chute',k:'chute',c:'esp',l:'esp',v:'final',f:'pega',g:'prov',h:'parry',e:'parry'};
   if(mapa[k]){ JOGO.ultimoBotao=ROTULO[mapa[k]]; JOGO.ultimoBotaoT=0.7; ACOES[mapa[k]](); } });
-addEventListener('keyup',e=>{ const k=e.key.toLowerCase(); if(k==='arrowleft'||k==='a') tec.esq=false; if(k==='arrowright'||k==='d') tec.dir=false; });
+addEventListener('keyup',e=>{ const k=e.key.toLowerCase(); if(k==='arrowleft'||k==='a') tec.esq=false; if(k==='arrowright'||k==='d') tec.dir=false; if(k==='arrowup'||k==='w'||k===' ') tec.cima=false; if(k==='arrowdown'||k==='s') tec.baixo=false; });
 
 // ---------- início
 window.aoRedimensionar=()=>{ $('#gire').hidden = innerWidth>=innerHeight; };

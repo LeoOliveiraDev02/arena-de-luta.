@@ -12,3 +12,6 @@
 
 Mudança feita na arte: os dois lutadores que vinham desenhados na imagem de prévia da rua foram apagados (preenchidos com o piso ao lado) para a rua virar cenário vazio.
 Os nomes "Rubi", "Punk", "Kaze", "Kage" e "Tora" foram dados por nós. Os arquivos dos samurais foram renomeados para minúsculas sem espaço.
+
+## Lutadores novos e arenas temáticas (v4.0.0)
+Os 20 lutadores novos (Lili, Bartô, Durango, Valentina, Muralha, Padre, Bongo, K-1NA, Otávio, Zorginho, Dona Dita, Jaguar, MC Paredão, Dino, Madame Lua, Brasa, Maré, Bella, Vlad e Dra. Faísca) e as arenas Show de Rock, Cantina do Bartô, Quermesse da Paróquia, Pelourinho ao Entardecer e Laboratório da Dra. Faísca são desenhados por código dentro do próprio jogo (`js/boneco.js` e `js/arenas.js`), sem arte de terceiros.
