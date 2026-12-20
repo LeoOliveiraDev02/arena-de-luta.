@@ -7,6 +7,7 @@
 | Martial Hero 2 (Kage) | LuizMelo, https://luizmelo.itch.io/martial-hero-2 | CC0 | `assets/sprites/kage` |
 | Martial Hero 3 (Tora) | LuizMelo, https://luizmelo.itch.io/martial-hero-3 | CC0 | `assets/sprites/tora` |
 | Fonte Silkscreen | Jason Kottke | SIL Open Font License | `fonts/` |
+| Fonte VT323 | Peter Hull | SIL Open Font License | `fonts/` |
 | Three.js (só na versão legada 3D) | Autores do three.js | MIT | `legado/arena-3d/lib` |
 
 Mudança feita na arte: os dois lutadores que vinham desenhados na imagem de prévia da rua foram apagados (preenchidos com o piso ao lado) para a rua virar cenário vazio.

@@ -4,17 +4,18 @@ Jogo de luta 2D em pixel art de 16 bits, no estilo arcade dos anos 90 (KOF, Stre
 Roda no navegador, instala como app (PWA) e tem APK para Android. Funciona sem internet.
 
 ## Como jogar
-- **◀ ▶** andam. Segurar para trás **defende**.
-- **SOC**: soco (dois toques fazem jab e direto).
-- **CHT**: chute (no ar vira chute aéreo).
-- **ESP**: voadora especial (gasta meia barra de poder).
-- **▲**: pula.
-- Teclado: setas, Z (soco), X (chute), C (especial), espaço (pulo).
+Menu: **Jogar** (Arcade, Lutas infinitas, Treino), **Personagens** (história e ficha) e **Configurações**.
+- **Bolinha (joystick):** anda; para cima pula; para trás defende.
+- **SOCO** (dois toques = combo), **CHUTE** (no ar vira chute aéreo), **ESP** (especial comum, 1 nível da barra).
+- **FINAL:** especial final com a barra no nível 3 (roxo). Na seleção você escolhe entre especial final e passiva.
+- **PEGA:** agarrão de perto. **PROV:** provocação (enche a barra se não for interrompida).
+- **II:** pausa.
+- Teclado: setas/WASD, espaço (pulo), Z soco, X chute, C especial, V final, F agarrão, G provocação, Esc pausa.
 
-Escolha um de 5 lutadores (Rubi, Punk, Kaze, Kage, Tora) na tela de seleção e lute em melhor de 3 rounds contra o computador, com relógio de 60, combos ("2 HITS"), barra de poder, K.O. e som feito por código.
+Os botões podem ter o estilo, o tamanho, a transparência e a posição trocados em Configurações (com modo de teste).
 
 ## Instalar
-- **Android (APK):** abra o arquivo `Arena de Luta 2.1.0.apk` e permita instalar apps desta fonte.
+- **Android (APK):** abra o arquivo `Arena de Luta 3.0.0.apk` e permita instalar apps desta fonte.
 - **App web (PWA):** abra o GitHub Pages do repositório no Chrome e toque em "Instalar app".
 
 ## Rodar no computador
@@ -24,7 +25,10 @@ python3 -m http.server 8000
 e abra http://localhost:8000
 
 ## Estrutura
-- `index.html`: o jogo inteiro. Para criar ou ajustar um lutador, edite o objeto `LUTADORES` (animações, golpes, alcance, dano, velocidade)
+- `index.html`: telas, menus e estilos
+- `js/lutadores.js`: lutadores (animações, golpes, história, ficha, falas, especial final, passiva) e conversas antes da luta
+- `js/motor.js`: luta, IA, efeitos, HUD e desenho
+- `js/interface.js`: menus, configurações, pausa, galeria, joystick e botões
 - `assets/sprites/`: folhas de sprites dos lutadores (quadros de 96x63)
 - `assets/cenarios/`: cenários
 - `assets/licencas/`: licenças das artes de terceiros

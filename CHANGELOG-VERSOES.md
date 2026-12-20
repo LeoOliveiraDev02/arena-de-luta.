@@ -1,5 +1,33 @@
 # Registro de versões
 
+## v3.0.0 (2026-12-20): menus, controles novos, personalidade e sistemas de luta
+**O que foi feito**
+- Código dividido em `js/lutadores.js` (dados e histórias), `js/motor.js` (luta e desenho) e `js/interface.js` (menus e controles)
+- **Menu principal**: Jogar, Personagens, Configurações. **Jogar**: Arcade (vence todos em sequência), Lutas infinitas (sequência e recorde salvo), Treino (rival parado, barra infinita, sem relógio); História e Desafios marcados "em breve"
+- **Pausa**: continuar, recomeçar, comandos, configurações, sair
+- **Configurações** salvas no aparelho: som, volume, estilo dos botões (Arcade, Pixel, Fantasma), tamanho, transparência, mudar posição arrastando, testar controles (arena sem inimigo mostrando o botão apertado), restaurar padrão
+- **Controles**: joystick virtual (para cima pula, para trás defende) e 6 botões: Soco, Chute, Especial comum, Especial final, Pega (agarrão), Provocação
+- **Barra de especial em 3 níveis** (verde, azul, roxo); especial comum gasta 1 nível; especial final precisa do nível 3
+- **Escolha na seleção**: especial final OU passiva
+- **Especiais finais** com cena (tela escurece, retrato e nome do golpe, investida com rastro e 6 golpes): Tempestade Ruiva, Pancadaria Total, Vento Divino, Mil Sombras, Garra do Tigre
+- **Passivas**: Fúria Ruiva (Rubi), Casca Grossa (Punk), Vento Cortante com lâmina voadora (Kaze), Passo das Sombras com esquiva em fumaça (Kage), Sangue Quente (Tora)
+- **Agarrão** (golpes + arremesso com fala do lutador) e **provocação** (fala da personalidade; enche a barra se não for interrompida)
+- **Personalidade**: história, ficha (idade, altura, origem, gosta, odeia, segredo), falas de entrada, provocação, vitória e agarrão para os 5; **conversas antes da luta** entre pares (10 conversas)
+- **Galeria de Personagens**: ficha e história com o lutador fazendo poses
+- Fonte VT323 (OFL) para os textos longos; sw.js v3.0.0; APK 3.0.0; empacotador junta os scripts num HTML único
+
+**Antes x Depois**
+- Antes: a seleção levava direto à luta; botões fixos (◀ ▶ ▲ SOC CHT ESP); sem menu, pausa nem configurações; lutadores sem personalidade.
+- Depois: jogo com menus completos, 3 modos, controles configuráveis, especial final ou passiva, agarrão, provocação, falas e histórias.
+
+**Grau de evolução:** grande. É a maior versão até agora em sistemas. APK: 280 KB (medido). Testado no navegador do computador (menu, seleção, escolha, conversa, agarrão, provocação, especial final, pausa, galeria, configurações, edição de botões); FPS no celular não medido.
+
+**Pendente (próximas fases)**
+- 20 personagens novos (desenho em pixel por código) com agarrões temáticos, troca de roupa na 2ª chance e passivas próprias (roqueira com notas, súcubo com corações etc.)
+- 5 arenas novas (inclusive o palco de show de rock da passiva da roqueira)
+- Objetos da arena para pegar e arremessar
+- Modos História e Desafios
+
 ## v2.1.0 (2026-12-19): 5 lutadores e tela de seleção
 **O que foi feito**
 - 3 lutadores novos com espada, do pacote gratuito Martial Hero 1, 2 e 3 (LuizMelo, CC0): **Kaze** (samurai), **Kage** (ninja de máscara vermelha) e **Tora** (espadachim)

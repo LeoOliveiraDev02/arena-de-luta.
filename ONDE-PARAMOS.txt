@@ -1,21 +1,37 @@
 ONDE PARAMOS — Arena de Luta
-Atualizado em 2026-12-19
+Atualizado em 2026-12-20
 
-Estado: v2.1.0. 5 lutadores (Rubi, Punk, Kaze, Kage, Tora) com tela de seleção e VS. O jogo agora é uma luta 2D em pixel art 16 bits (estilo KOF / Street Fighter Alpha).
-Decisão do Leonardo: "vai ser esse gráfico, tudo desse jeito". A versão 3D antiga ficou em legado/arena-3d/.
+Estado: v3.0.0. Jogo de luta 2D pixel art 16 bits com menus, 3 modos, controles configuráveis e 5 lutadores com personalidade.
+Decisão do Leonardo: o visual é este (sprites 16 bits). A versão 3D antiga está em legado/arena-3d/.
 
-Feito:
-- Rubi x Punk (CPU) na rua, melhor de 3, combos, defesa, especial, K.O., som por código
-- PWA + APK 2.0.0
+Feito na v3.0.0 (fase 1 — menus e controles):
+- Menu (Jogar: Arcade, Lutas infinitas, Treino; História e Desafios em breve), Personagens (galeria), Configurações
+- Pausa, joystick + 6 botões (soco, chute, esp, final, pega, prov), estilos/tamanho/posição/teste dos botões
+- Barra 3 níveis (verde/azul/roxo), especial final x passiva, agarrão, provocação, falas e conversas antes da luta
+
+Respostas do Leonardo (2026-12-20):
+- Arte dos personagens novos: desenho em pixel por código (pode ser maluco, sério, fofo, provocante)
+- 20 personagens novos (total 25). Os 5 atuais ficam e ganharam história.
+- Ordem: 1) menus e controles (feito), 2) personagens, 3) arenas
+
+Próximos passos:
+1. Propor ao Leonardo a lista dos 20 personagens (nome, personalidade, especial, passiva, agarrão, troca de roupa) antes de desenhar
+   Ideias dele: garotinha fofa que vira roqueira gótica no meio da vida (fazer adulta, baixinha, nada sensual), chef de cozinha com frigideira
+   (agarrão: bolo na cara), cowboy de pistola e laço, mulher sexy (vira súcubo com 3 corações; flerta antes da luta; nariz sangrando),
+   militar, padre que vira lutador de luta livre (agarrão: cruz gigante + gesto de fé; repreende a sexy), gorila, androide sexy (deixa a
+   sexy brava), advogado perdido, alienígena com tentáculos
+   Passivas citadas: roqueira (5 notas por missões -> modo rock, arena vira show, buff de dano que dura conforme acerta);
+   sexy (3 corações -> súcubo mais rápida, ataques a distância, agarrões mais provocantes, faz sangrar, até o fim do round)
+   Troca de roupa na 2ª chance (2º round) ou no meio da vida
+2. 5 arenas novas (uma delas o show de rock); objetos para pegar e arremessar
+3. Modos História e Desafios (o Leonardo ainda vai pensar)
 
 Regras do projeto:
-- Arte de terceiros só com licença grátis de verdade (de preferência CC0); registrar em CREDITOS.md e guardar a licença em assets/licencas/
-- Não usar personagens de jogos comerciais (Capcom, SNK etc.)
+- Arte de terceiros só com licença grátis de verdade (CC0); registrar em CREDITOS.md e guardar a licença em assets/licencas/
+- Não usar personagens de jogos comerciais
+- Falas em balão: MAIÚSCULAS sem acento (fonte pixel própria)
 - Toda mudança: aumentar VERSAO no sw.js, registrar no CHANGELOG-VERSOES.md, commit e push
-- APK: android/build-apk.sh (build-tools 35); a chave arena.keystore fica fora do GitHub
+- APK: android/build-apk.sh (build-tools 35); chave arena.keystore fora do GitHub
+- HTML único para artefato: python3 ferramentas/empacotar.py
 
-Próximos passos (ordem do Leonardo):
-1. HUD mais bonito e controles melhores ("só o HUDzinho que tá feio")
-2. Mais personagens se aparecerem pacotes CC0 bons (Puffolotti no OpenGameArt tem lutadores CC0 com muitos quadros, ex.: Ava Lee)
-
-Como adicionar lutador: copiar sprites para assets/sprites/<id>/, criar a entrada em LUTADORES e em ORDEM no index.html, incluir os PNGs no sw.js, registrar em CREDITOS.md.
+Como adicionar lutador: sprites em assets/sprites/<id>/, entrada em LUTADORES e ORDEM (js/lutadores.js), conversas em CONVERSAS, PNGs no sw.js, CREDITOS.md.
