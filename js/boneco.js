@@ -141,7 +141,17 @@ function quadro(ap,p,ex){
   detalheTronco(S,J,ap,local,rTor);
   if(ap.calca==='saia'||ap.calca==='vestido'){ const comp=ap.calca==='vestido'?L.cox*1.05:L.cox*0.55, larg=rTor*1.5, b=J.P, ab=cima(J.lean+180);
     const p1=[b[0]-rTor*0.9,b[1]-1], p2=[b[0]+rTor*0.9,b[1]-1], p3=[b[0]+larg+(p.saia||0)+ab[0]*comp*0.2,b[1]+comp], p4=[b[0]-larg+(p.saia||0)-2,b[1]+comp];
-    S.poligono([p1,p2,p3,p4],c.saia||c.calca); if(ap.babados) for(let i=0;i<=6;i++) S.bola([p4[0]+(p3[0]-p4[0])*i/6,p4[1]],1.2,ap.babados,0,true); }
+    S.poligono([p1,p2,p3,p4],c.saia||c.calca);
+    if(ap.babados) for(let i=0;i<=8;i++){ const x=p4[0]+(p3[0]-p4[0])*i/8, y=p4[1]-(i%2?0.7:0); S.bola([x,y],1.25,ap.babados,0,true); if(i<8) S.linha([x,y-1],[x+0.5,y-2], '#fff0fa',1); }
+    if(ap.id==='lili'){
+      // Painel frontal e pequenos brilhos no vestido, legíveis mesmo em escala baixa.
+      const mid=[(p1[0]+p2[0])*0.5,(p1[1]+p2[1])*0.5];
+      S.linha([mid[0]-1,p1[1]+2],[mid[0]-2,p4[1]-2],'#ffe8f5',1);
+      S.linha([mid[0]+1,p1[1]+2],[mid[0]+2,p3[1]-2],'#d84a91',1);
+      for(let i=0;i<3;i++) S.ponto([mid[0],p1[1]+4+i*3], '#fff4fb');
+      const la=[mid[0]+2,p1[1]+4]; S.bola([la[0]-1,la[1]],1.1,'#fff4fb',0,true); S.bola([la[0]+1,la[1]],1.1,'#fff4fb',0,true); S.ponto([la[0],la[1]+1],'#c81e5a');
+    }
+  }
   if(ap.cinto) S.cap(local(J.P,-rTor*0.9,2.5),local(J.P,rTor*0.9,2.5),1.2,1.2,ap.cinto,0);
   // perna da frente
   desenhaPerna(J.K1,J.A1,J.H1,J.an1,0);
@@ -150,7 +160,19 @@ function quadro(ap,p,ex){
     S.poligono([[t[0]-rTor,t[1]+1],[t[0]+rTor*0.7,t[1]+1],b2,b1],ap.casaco); }
   // cabeça
   const pmc=pixmapCab(ap,!!ex.dor);
-  if(pmc){ const u2=cima(J.lean), N=[J.T[0]+u2[0]*1.5,J.T[1]+u2[1]*1.5]; S.cap([N[0]-u2[0]*2,N[1]-u2[1]*2],N,r*0.42,r*0.42,ap.pele,0.1); S.carimbo(pmc,N[0],N[1],J.hang,(ap.cabecaId||ap.id)+(ex.dor?'d':'')+JSON.stringify(ap.cores)+ap.pele+ap.cabeloCor); if(ex.sangue){ const n=local(J.Hc,r*0.85,-r*0.15); S.ponto(n,'#e8101e'); } }
+  if(pmc){ const u2=cima(J.lean), N=[J.T[0]+u2[0]*1.5,J.T[1]+u2[1]*1.5];
+    S.cap([N[0]-u2[0]*2,N[1]-u2[1]*2],N,r*0.42,r*0.42,ap.pele,0.1);
+    if(ap.id==='lili'){
+      // Mechas traseiras animadas: dão leitura de movimento ao cabelo sem deformar o rosto pixelado.
+      const vento=p.cabeloVento||0, H=J.Hc, base=local(H,-r*0.38,r*0.42), c1=local(H,-r*1.0,r*0.55+vento*0.18), fim1=local(H,-r*(1.85+vento*0.05),r*0.1+vento*0.28);
+      const base2=local(H,-r*0.28,-r*0.05), c2=local(H,-r*0.95,-r*0.15-vento*0.12), fim2=local(H,-r*(1.55+vento*0.04),-r*0.65+vento*0.22);
+      S.cap(base,c1,r*0.36,r*0.31,ap.cabeloCor,0.08); S.cap(c1,fim1,r*0.31,r*0.12,ap.cabeloCor,0.08);
+      S.cap(base2,c2,r*0.29,r*0.25,ap.cabeloCor,0.04); S.cap(c2,fim2,r*0.25,r*0.1,ap.cabeloCor,0.04);
+      const brilho=paleta(ap.cabeloCor)[3]; S.px(c1[0],c1[1]-1,brilho); S.px(c2[0],c2[1]-1,brilho);
+    }
+    S.carimbo(pmc,N[0],N[1],J.hang,(ap.cabecaId||ap.id)+(ex.dor?'d':'')+JSON.stringify(ap.cores)+ap.pele+ap.cabeloCor);
+    if(ex.sangue){ const n=local(J.Hc,r*0.85,-r*0.15); S.ponto(n,'#e8101e'); }
+  }
   else desenhaCabeca(S,J,ap,p,ex,local,r);
   // braço da frente e arma
   if(ex.itemCorpo) desenhaItem(S,ex.itemCorpo,J.M1,J.fa1,0,p,J);
@@ -175,6 +197,23 @@ function detalheTronco(S,J,ap,local,rT){
   if(d.includes('ziper')) S.linha(pt(rT*0.8,Lt*0.95),pt(rT*0.8,Lt*0.2),'#c8c8d8');
   if(d.includes('suspensorio')) { S.linha(pt(rT*0.6,Lt*0.98),pt(rT*0.5,Lt*0.05),'#c81e2a'); S.linha(pt(-rT*0.5,Lt*0.98),pt(-rT*0.4,Lt*0.05),'#a01416'); }
   if(d.includes('faixa')) S.cap(pt(-rT,Lt*0.9),pt(rT,Lt*0.3),1.1,1.1,ap.cores.faixa||'#ffd21a');
+  if(d.includes('lili')){
+    // Gola escura, corpete com costura, laço e pequenos botões perolados.
+    const gola=ap.cores.gola||'#7a2456', linha='#fff0fa', sombra='#a83270';
+    S.cap(pt(-rT*0.52,Lt*0.96),pt(rT*0.48,Lt*0.96),1.25,1.25,gola,0,true);
+    S.ponto(pt(rT*0.03,Lt*0.92),'#ffffff');
+    S.linha(pt(-rT*0.58,Lt*0.78),pt(-rT*0.28,Lt*0.18),sombra,1);
+    S.linha(pt(rT*0.58,Lt*0.78),pt(rT*0.28,Lt*0.18),sombra,1);
+    S.linha(pt(-rT*0.18,Lt*0.65),pt(rT*0.18,Lt*0.65),linha,1);
+    S.linha(pt(-rT*0.16,Lt*0.48),pt(rT*0.16,Lt*0.48),linha,1);
+    S.linha(pt(-rT*0.12,Lt*0.31),pt(rT*0.12,Lt*0.31),linha,1);
+    const la=pt(-rT*0.72,Lt*0.9);
+    S.bola([la[0]-1.4,la[1]],1.25,'#fff0fa',0,true); S.bola([la[0]+1.4,la[1]],1.25,'#fff0fa',0,true); S.ponto(la,'#c81e5a');
+    // punhos rendados e pequenos reflexos no tecido
+    S.cap(pt(-rT*0.9,Lt*0.16),pt(-rT*0.68,Lt*0.12),0.8,0.8,'#fff0fa',0,true);
+    S.cap(pt(rT*0.68,Lt*0.12),pt(rT*0.9,Lt*0.16),0.8,0.8,'#fff0fa',0,true);
+    S.ponto(pt(-rT*0.35,Lt*0.56),'#ffd8ed'); S.ponto(pt(rT*0.35,Lt*0.56),'#ffd8ed');
+  }
 }
 function desenhaCabeca(S,J,ap,p,ex,local,r){
   const H=J.Hc, h=ap.cabeloCor, tipo=ap.tipo||'';
@@ -217,7 +256,7 @@ function desenhaCabeca(S,J,ap,p,ex,local,r){
     if(est==='franja'||est==='gotico'||est==='twintails') S.cap(local(H,r*0.15,r*0.75),local(H,r*0.65,r*0.25),r*0.45,r*0.25,h);
     if(est==='rabo') S.cap(local(H,-r*0.8,r*0.4),local(H,-r*1.9-(p.cabeloVento||0),-r*0.5),r*0.45,r*0.3,h);
     if(est==='coque') S.bola(local(H,-r*0.4,r*1.05),r*0.5,h);
-    if(est==='twintails'){ for(const s of [-1,1]){ const b=local(H,-r*0.4+s*0.2,r*0.3); S.cap(b,[b[0]-2+s,b[1]+r*1.8],r*0.42,r*0.3,h,s<0?0.2:0); } }
+    if(est==='twintails'){ for(const s of [-1,1]){ const b=local(H,-r*0.4+s*0.2,r*0.3), vento=(p.cabeloVento||0)*(s===-1?1:-0.65); const fim=[b[0]-2+s+vento,b[1]+r*1.8+Math.abs(vento)*0.25]; S.cap(b,[b[0]-1+s*0.4,b[1]+r*0.75],r*0.43,r*0.38,h,s<0?0.2:0); S.cap([b[0]-1+s*0.4,b[1]+r*0.75],fim,r*0.38,r*0.22,h,s<0?0.2:0); const pal=paleta(h); S.ponto([fim[0]+0.2,fim[1]-1],pal[3]); } }
     if(est==='longo'||est==='gotico') S.cap(local(H,-r*0.7,r*0.1),local(H,-r*0.95,-r*1.7),r*0.6,r*0.5,h);
   }
   if(ap.laco) { const o=local(H,-r*0.1,r*1.0); S.bola([o[0]-2,o[1]],1.7,ap.laco); S.bola([o[0]+2,o[1]],1.7,ap.laco); S.bola(o,1,ap.laco,0.3); }
@@ -315,7 +354,35 @@ const ANIM={
   prov_aceno:{fps:6, q:[P({lean:0, a1:[160,140]}), P({lean:0, a1:[160,200]}), P({lean:0, a1:[160,140]})]},
   prov_tiro:{fps:6, q:[P({lean:-6, a1:[160,175], l1:[14,0], l2:[-14,-6]}), P({lean:-6, a1:[165,178], l1:[14,0], l2:[-14,-6], sobe:1})]},
   prov_toca:{fps:8, q:[P({lean:-6, head:-10, a1:[60,110], a2:[40,120], boca:1}), P({lean:-10, head:-14, a1:[64,120], a2:[44,126], boca:1, sobe:1})]},
+ };
+// Animações autorais da Lili: mais antecipação, balanço de cabelo e movimento de saia.
+// Mantêm as contagens dos golpes compatíveis com os intervalos ativos do combate.
+const ANIM_LILI={
+  idle:{fps:7,rep:1,q:[
+    P({lean:2,head:1,a1:[34,158],a2:[48,170],l1:[27,-2],l2:[-26,-34],cabeloVento:-1,saia:0}),
+    P({lean:1,head:0,a1:[31,154],a2:[46,168],l1:[28,-1],l2:[-25,-33],cabeloVento:0,saia:1}),
+    P({lean:-1,head:-1,a1:[28,150],a2:[44,164],l1:[29,0],l2:[-24,-32],cabeloVento:1,saia:2}),
+    P({lean:0,head:0,a1:[31,154],a2:[46,168],l1:[28,-1],l2:[-25,-33],cabeloVento:0,saia:1}),
+    P({lean:2,head:1,a1:[34,158],a2:[48,170],l1:[27,-2],l2:[-26,-34],cabeloVento:-1,saia:0}),
+    P({lean:3,head:2,a1:[36,160],a2:[50,172],l1:[26,-2],l2:[-27,-34],cabeloVento:-2,saia:-1})
+  ]},
+  anda:{fps:12,rep:1,q:[
+    P({lean:7,dx:-1,sobe:0,l1:[24,2],l2:[-22,-30],a1:[24,145],a2:[54,178],cabeloVento:-2,saia:-1}),
+    P({lean:8,dx:0,sobe:-1,l1:[12,-18],l2:[-18,-8],a1:[28,140],a2:[50,174],cabeloVento:1,saia:2}),
+    P({lean:7,dx:1,sobe:-2,l1:[-2,-32],l2:[8,0],a1:[34,136],a2:[44,170],cabeloVento:3,saia:3}),
+    P({lean:5,dx:1,sobe:-1,l1:[-18,-10],l2:[24,-2],a1:[42,138],a2:[36,166],cabeloVento:2,saia:2}),
+    P({lean:7,dx:0,sobe:0,l1:[-24,0],l2:[22,2],a1:[48,142],a2:[30,162],cabeloVento:-1,saia:-1}),
+    P({lean:8,dx:-1,sobe:-1,l1:[-10,-26],l2:[10,-12],a1:[44,148],a2:[34,166],cabeloVento:-3,saia:-2})
+  ]},
+  soco:{fps:17,q:[P({lean:2,a1:[38,120],a2:[42,160],cabeloVento:-1}),P({lean:18,dx:2,a1:[92,92],a2:[22,150],l1:[28,8],l2:[-24,-26],cabeloVento:4,saia:2}),P({lean:10,dx:1,a1:[68,100],a2:[34,154],cabeloVento:2,saia:1})]},
+  soco2:{fps:15,q:[P({lean:2,a2:[12,122],a1:[40,158],cabeloVento:-1}),P({lean:20,dx:3,a2:[90,88],a1:[30,148],l2:[-28,-30],cabeloVento:5,saia:3}),P({lean:12,dx:2,a2:[62,100],a1:[34,150],cabeloVento:2,saia:1})]},
+  gancho:{fps:13,q:[P({lean:18,l1:[60,-10],l2:[30,-50],a1:[20,80],cabeloVento:-2}),P({lean:4,a1:[120,175],sobe:2,l1:[10,4],l2:[-10,-10],cabeloVento:2}),P({lean:-8,a1:[160,185],sobe:5,l1:[8,4],l2:[-14,-14],head:-10,cabeloVento:5,saia:4}),P({lean:2,a1:[100,160],sobe:1,cabeloVento:1})]},
+  chute:{fps:15,q:[P({lean:0,l1:[70,-40],a1:[50,140],cabeloVento:-1}),P({lean:-18,l1:[92,92],l2:[-12,-14],a1:[20,90],a2:[-20,60],cabeloVento:4,saia:3}),P({lean:-18,l1:[95,95],l2:[-12,-14],a1:[20,90],a2:[-20,60],cabeloVento:5,saia:4}),P({lean:-4,l1:[60,-30],cabeloVento:2})]},
+  especial:{fps:13,q:[P({lean:-6,a1:[20,60],a2:[10,50],cabeloVento:-1}),P({lean:8,a1:[55,95],a2:[48,92],dx:1,boca:1,cabeloVento:2}),P({lean:14,a1:[90,90],a2:[85,88],dx:2,boca:1,cabeloVento:5,saia:3}),P({lean:16,a1:[92,92],a2:[88,90],dx:3,boca:1,cabeloVento:6,saia:4}),P({lean:8,a1:[70,110],a2:[60,110],cabeloVento:2})]},
+  vitoria:{fps:5,rep:1,q:[P({lean:-4,a1:[175,180],a2:[20,130],l1:[10,0],l2:[-10,-10],cabeloVento:-1}),P({lean:-6,a1:[178,182],a2:[24,134],sobe:1,l1:[10,0],l2:[-10,-10],cabeloVento:2}),P({lean:-2,a1:[170,176],a2:[32,142],sobe:2,cabeloVento:4,saia:2}),P({lean:-4,a1:[178,182],a2:[24,134],sobe:1,cabeloVento:1})]},
+  prov_aceno:{fps:7,q:[P({lean:0,a1:[160,140],cabeloVento:-1}),P({lean:0,a1:[160,200],cabeloVento:2}),P({lean:0,a1:[160,140],cabeloVento:1}),P({lean:0,a1:[160,200],cabeloVento:-1})]}
 };
+const animacoes=ap=>ap&&ap.id==='lili'?Object.assign({},ANIM,ANIM_LILI):ANIM;
 // quais animações cada folha ganha e o nome do arquivo virtual
 const FOLHAS=['idle','anda','sobe','desce','agacha','defesa','defesaBaixa','soco','soco2','gancho','socoBaixo','chute','chuteAlto','rasteira','voadora','especial','arremessa','dano','danoBaixo','caido','levanta','tonto','ko','agarra','vitoria'];
 
@@ -323,10 +390,12 @@ const FOLHAS=['idle','anda','sobe','desce','agacha','defesa','defesaBaixa','soco
 function gerar(ap){
   const folhas={}, nq={};
   const nomes=FOLHAS.concat(['prov_'+(ap.provoca||'chama')]);
-  for(const nome of nomes){ const an=ANIM[nome]; if(!an) continue; const n=an.q.length;
+  const tabela=animacoes(ap);
+  for(const nome of nomes){ const an=tabela[nome]; if(!an) continue; const n=an.q.length;
     const cv=document.createElement('canvas'); cv.width=FW*n; cv.height=FH; const c=cv.getContext('2d'); const img=c.createImageData(FW*n,FH); const dst=new Uint32Array(img.data.buffer);
     for(let i=0;i<n;i++){ const p=Object.assign({t:i/n},an.q[i]); const ex=Object.assign({}, ap.extra||{}, (ap.porAnim&&ap.porAnim[nome])||{});
       if(nome==='dano'||nome==='danoBaixo'||nome==='tonto'||nome==='ko'||nome==='caido') ex.dor=true;
+      if(ap.id==='lili'&&nome==='especial'&&i>0&&i<n-1) ex.brilho=[[65+i,39-i],[69+i,35+i%2],[61+i,43]];
       if(nome.startsWith('prov_')&&ap.itemProv) ex.item=ap.itemProv;
       if((nome==='especial'||nome==='arremessa')&&ap.itemEsp!==undefined) ex.item=ap.itemEsp;
       const S=quadro(ap,p,ex); for(let y=0;y<FH;y++) for(let x=0;x<FW;x++) dst[y*FW*n+i*FW+x]=S.d[y*FW+x]; }
@@ -336,5 +405,5 @@ function gerar(ap){
 function cabeca(ap){ const J=esqueleto(ap,ANIM.idle.q[0]), pm=pixmapCab(ap,false);
   if(pm){ const u2=cima(J.lean), N=[J.T[0]+u2[0]*1.5,J.T[1]+u2[1]*1.5]; return {x:N[0]-pm.ax+pm.w*0.55,y:N[1]-pm.ay+pm.h*0.5,r:J.L.cab}; }
   return {x:J.Hc[0],y:J.Hc[1],r:J.L.cab}; }
-return {FW,FH,CX,CHAO_Q,ANIM,FOLHAS,gerar,cabeca};
+return {FW,FH,CX,CHAO_Q,ANIM,FOLHAS,gerar,cabeca,animacoes};
 })();

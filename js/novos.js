@@ -6,8 +6,8 @@ const BASE_AP={altura:49,cabeca:1,tronco:1,pernas:1,bracos:1,largura:1,calca:'lo
 const apar=(o)=>Object.assign({},BASE_AP,o,{cores:Object.assign({},o.cores)});
 const NOVOS={
 lili:{nome:'LILI', nomeCompleto:'Lili Corvo', titulo:'A Fofa que Vira Rock', estilo:'FOFA / ROQUEIRA', cores:['#ffb0d8','#ff4a9a'], moldura:'#ff4a9a', vel:64, pulo:225, dano:0.95,
-  ap:apar({altura:42,cabeca:1.15,largura:0.9,corpo:'f',pele:'#ffd8c0',cabelo:'twintails',cabeloCor:'#ff8ac8',laco:'#ff4a9a',cilios:1,batom:'#e8507a',
-    cores:{camisa:'#ffb0d8',calca:'#ffb0d8',saia:'#ff9ac8',sapato:'#f2ead8'},calca:'vestido',babados:'#ffffff',meia:'#ffffff',extra:{item:'bolsinha'},provoca:'aceno'}),
+  ap:apar({id:'lili',altura:42,cabeca:1.15,largura:0.9,corpo:'f',pele:'#ffd8c0',cabelo:'twintails',cabeloCor:'#ff8ac8',laco:'#ff4a9a',cilios:1,batom:'#e8507a',
+    cores:{camisa:'#ffb0d8',calca:'#ffb0d8',saia:'#ff9ac8',sapato:'#f2ead8',luva:'#ff8ac8'},calca:'vestido',babados:'#ffffff',detalhe:'lili',meia:'#ffffff',extra:{item:'bolsinha'},provoca:'aceno'}),
   traje2:{cabelo:'gotico',cabeloCor:'#1a1420',laco:'#c81e5a',batom:'#6a1a5a',cores:{camisa:'#1e1824',calca:'#1e1824',saia:'#2a1a2a',sapato:'#141018'},babados:'#c81e5a',meia:'#3a2a3a',extra:{itemCorpo:'guitarra'},provoca:'toca',olho:'#c81e5a'},
   trocaNoMeio:true, nomeTroca:'MODO GOTICO!',
   esp:{nome:'Grito Fofo', tipo:'projetil', forma:'onda', cor:'#ff8ac8', cor2:'#a02aff', vel:200, dano:12, atord:.7},
@@ -271,7 +271,7 @@ const CONVERSAS_NOVAS={
 function trajeDe(id,qual){ const n=NOVOS[id]; const ov=qual?n[qual]:null; if(!ov) return n.ap;
   return Object.assign({},n.ap,ov,{cores:Object.assign({},n.ap.cores,ov.cores||{}), extra: ov.extra!==undefined?ov.extra:n.ap.extra}); }
 function montarNovo(id){
-  const n=NOVOS[id], A=BONECO.ANIM, alc=n.alc||0, dm=n.dano||1;
+  const n=NOVOS[id], A=BONECO.animacoes(n.ap), alc=n.alc||0, dm=n.dano||1;
   const a=(nome,rep)=>[nome,A[nome].q.length,A[nome].fps].concat(rep?[1]:[]);
   const cab=BONECO.cabeca(n.ap), prov='prov_'+(n.ap.provoca||'chama');
   const g={

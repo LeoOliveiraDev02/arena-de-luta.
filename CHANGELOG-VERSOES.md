@@ -1,5 +1,22 @@
 # Registro de versões
 
+## v4.1.1 (2026-12-20): protótipo artístico da Lili (recebido do Leonardo)
+**O que foi feito** (código recebido no pacote "Arena de Luta v4.1.1 teste Lili", aplicado sem mudanças em `js/boneco.js` e `js/novos.js`)
+- Poses exclusivas da Lili (`ANIM_LILI` + `BONECO.animacoes(ap)`): idle com 6 quadros, caminhada, soco, soco2, gancho, chute, especial com 5 quadros e brilho, vitória e provocação
+- Mechas do cabelo com movimento secundário (`cabeloVento`) sincronizado às poses; maria-chiquinhas em duas partes
+- Vestido, corpete, gola, laços, babados e brilhos refinados (`detalhe:'lili'`); luvas rosa
+- Mantidas as chaves de animação, os intervalos ativos e os atributos de combate; os outros 24 lutadores não mudaram
+- sw.js arena-v4.1.1; APK 4.1.1 (versionCode 8)
+
+**Antes x Depois**
+- Antes: a Lili usava as mesmas poses genéricas dos 20.
+- Depois: a Lili tem poses próprias com antecipação, balanço de cabelo e saia, e mais detalhe na roupa.
+
+**Grau de evolução: pequeno.** Só a Lili mudou. Teste automático com a Lili (todos os golpes, especial, agarrão, parry, final) e as duas roupas: sem erro.
+
+**Pendente**
+- Aplicar o mesmo tratamento nos outros 19, se o Leonardo aprovar o resultado
+
 ## v4.1.0 (2026-12-20): os 20 novos refeitos no padrão da Rubi e do Punk
 **O que foi feito**
 - Estudo dos sprites originais (Rubi usa 10 cores, rosto de ~6x6 pixels sem contorno, cabelo grande em 3 tons, borda no tom mais escuro de cada material) e o desenhista (`js/boneco.js`) passou a seguir o mesmo padrão:
