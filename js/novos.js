@@ -19,7 +19,7 @@ lili:{nome:'LILI', nomeCompleto:'Lili Corvo', titulo:'A Fofa que Vira Rock', est
   frases:{intro:['OI! VAMOS BRINCAR?','AI QUE FOFO, VOCE VEIO!'], prov:['TCHAUZINHO!','QUER UM CUPCAKE?','VOCE E MUITO MOLE!'], vitoria:['OBRIGADA PELA PARTICIPACAO!','ESSE FOI PRO MEU URSINHO.'], agarrao:'AAAAAAAAHHH!'}},
 barto:{nome:'BARTO', nomeCompleto:'Bartolomeu "Bartô" Panela', titulo:'O Chef do Caos', estilo:'COZINHA BRUTA', cores:['#f4f0e8','#c8a070'], moldura:'#c8a070', vel:54, pulo:200, dano:1.1, alc:10,
   ap:apar({altura:49,largura:1.15,pele:'#f0c090',cabelo:'curto',cabeloCor:'#3a2a20',bigode:'#2a1a10',chapeu:'chef',barriga:0.9,
-    cores:{camisa:'#f4f0e8',calca:'#2a2a34',sapato:'#141018'},mangas:'longa',avental:'#e8e4dc',detalhe:'botoes',extra:{item:'frigideira'},provoca:'risada'}),
+    cores:{camisa:'#f4f0e8',calca:'#2a2a34',sapato:'#141018',chapeu:'#f4f0e8'},mangas:'longa',avental:'#e8e4dc',detalhe:'botoes',extra:{item:'frigideira'},provoca:'risada'}),
   traje2:{avental:'#b8a88a',cores:{camisa:'#d8ccb8',calca:'#2a2a34',sapato:'#141018'},extra:{item:'frigideiraFogo'}},
   esp:{nome:'Frigideirada Giratória', tipo:'investida', anim:'soco2', arranque:220, dano:14, atord:.7, efeito:'derruba'},
   final:{nome:'BANQUETE DO CAOS', cor:'#ffb01e'},
@@ -152,9 +152,9 @@ mc:{nome:'MC PAREDAO', nomeCompleto:'MC Paredão', titulo:'O Rei do Grave', esti
   historia:'Animado, cheio de gíria e com uma caixa de som nas costas, o MC Paredão só pensa em viralizar. Rival declarado da Lili: rock contra funk. Na segunda chance aparece de fraque, tocando violino.',
   frases:{intro:['SOLTA O GRAVE, DJ!','ROCK MORREU, PRINCESINHA.'], prov:['TUTS TUTS!','VAI VIRALIZAR!','SEGURA A BATIDA!'], vitoria:['ISSO AI VAI PRO STORY.','TA ESTOURADO!'], agarrao:'ESCUTA ESSE GRAVE!'}},
 dino:{nome:'DINO', nomeCompleto:'Dino, o Mascote', titulo:'O Mascote Misterioso', estilo:'FANTASIA', cores:['#b0ffb0','#3ab83a'], moldura:'#3ab83a', vel:56, pulo:210, dano:1.05,
-  ap:apar({tipo:'dino',altura:52,cabeca:1.2,largura:1.2,pele:'#4ac84a',barriga:0.8,cauda:'#4ac84a',mangas:'longa',
+  ap:apar({tipo:'dino',cabeloCor:'#4ac84a',altura:52,cabeca:1.2,largura:1.2,pele:'#4ac84a',barriga:0.8,cauda:'#4ac84a',mangas:'longa',
     cores:{camisa:'#4ac84a',manga:'#4ac84a',calca:'#4ac84a',sapato:'#2a9a2a',luva:'#4ac84a',barriga:'#e8e0a0',detalhe:'#ffb01e'},provoca:'flexiona'}),
-  traje2:{tipo:'galinha',cauda:null,pele:'#f4f0e8',cores:{camisa:'#f4f0e8',manga:'#f4f0e8',calca:'#f4f0e8',sapato:'#ffb01e',luva:'#f4f0e8',barriga:'#ffffff'}},
+  traje2:{tipo:'galinha',cauda:null,pele:'#f4f0e8',cabeloCor:'#f4f0e8',cores:{camisa:'#f4f0e8',manga:'#f4f0e8',calca:'#f4f0e8',sapato:'#ffb01e',luva:'#f4f0e8',barriga:'#ffffff'}},
   esp:{nome:'Rugido Pré-Histórico', tipo:'projetil', forma:'onda', cor:'#ffb01e', vel:160, alcance:0.6, dano:11, atord:.9},
   final:{nome:'EXTINCAO', cor:'#ff6a1e'},
   passiva:{id:'fantasia', nome:'Fantasia Acolchoada', desc:'A fantasia aguenta os primeiros 30 de dano. Quando rasga, ele fica mais rápido.'},
@@ -229,6 +229,18 @@ faisca:{nome:'DRA FAISCA', nomeCompleto:'Dra. Faísca', titulo:'A Cientista Malu
   historia:'Genial, distraída e risonha, a Dra. Faísca vê todo experimento explodir e adora isso. Trata a K-1NA como filha e acha lindo quando ela desobedece: "está tendo livre-arbítrio!".',
   frases:{intro:['PARA A CIENCIA!','ISSO VAI SER LINDO... OU EXPLODIR.'], prov:['HIHIHI!','EUREKA!','NAO TOQUE NISSO!'], vitoria:['EXPERIMENTO CONCLUIDO!','ANOTA AI: FUNCIONOU!'], agarrao:'SO UMA PICADINHA!'}},
 };
+// cores usadas pelas cabeças pixel (chapéu e acessório) e qual cabeça cada roupa usa
+const CAB={lili:[{acc2:'#ff4a9a'},{traje2:{acc2:'#c81e5a'}}], barto:[{chapeu:'#f4f0e8'},{traje2:{chapeu:'#c8b8a0'}}], durango:[{chapeu:'#8a5a2a'},{traje2:{id:'durango2'}}],
+  valentina:[{acc2:'#c81e2a'},{sucubo:{id:'valentina_s',acc2:'#e81e3a'}}], muralha:[{chapeu:'#3a5a2a'},{traje2:{id:'muralha2',acc2:'#c81e2a'}}],
+  padre:[{chapeu:'#2a3ad8',acc2:'#ffd21a'},{intro:{id:'padre_i',acc2:'#c8c8d8'},traje2:{chapeu:'#e8b81e',acc2:'#c81e2a'}}], bongo:[{chapeu:'#9ae0ff',acc2:'#c8a48a'},{traje2:{id:'bongo2'}}],
+  k1na:[{chapeu:'#c8d4e0'},{}], otavio:[{acc2:'#c8c8d8'},{traje2:{id:'otavio2',chapeu:'#a01e2a'}}], zorg:[{chapeu:'#6a5a46'},{traje2:{id:'zorg2',acc2:'#ff4aff'}}],
+  dita:[{acc2:'#c8a040'},{traje2:{id:'dita2'}}], jaguar:[{},{traje2:{id:'jaguar2',acc2:'#ffd21a'}}], mc:[{chapeu:'#ff2a8a',acc2:'#2a2a34'},{traje2:{id:'mc2'}}],
+  dino:[{acc2:'#ffb01e'},{traje2:{id:'dino2',chapeu:'#ffb01e',acc2:'#e8202a'}}], lua:[{chapeu:'#8a2ac8',acc2:'#ffd21a'},{traje2:{chapeu:'#e8b81e',acc2:'#ff3a6a'}}],
+  brasa:[{chapeu:'#d82a1e',acc2:'#ffd21a'},{traje2:{id:'brasa2'}}], mare:[{chapeu:'#2a1e24',acc2:'#ffd21a'},{traje2:{id:'mare2'}}], bella:[{},{}],
+  vlad:[{acc2:'#8a0e24'},{traje2:{acc2:'#5a0e2a'}}], faisca:[{acc2:'#3af0ff'},{traje2:{id:'faisca2'}}]};
+for(const id in NOVOS){ const n=NOVOS[id]; n.ap.id=id; const [base,tr]=CAB[id]||[{},{}]; Object.assign(n.ap.cores,base);
+  for(const q in tr){ const o=tr[q]; if(!n[q]) n[q]={}; n[q].cores=Object.assign({},n[q].cores||{},{chapeu:o.chapeu||base.chapeu,acc2:o.acc2||base.acc2}); if(o.id) n[q].cabecaId=o.id; } }
+NOVOS.bongo.ap.bigode='#2a1a16'; NOVOS.jaguar.ap.bigode='#141018';
 const ORDEM_NOVOS=['lili','barto','durango','valentina','muralha','padre','bongo','k1na','otavio','zorg','dita','jaguar','mc','dino','lua','brasa','mare','bella','vlad','faisca'];
 
 // conversas antes da luta: [quem, fala, reação opcional {quem, tipo}]

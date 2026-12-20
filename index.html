@@ -212,6 +212,7 @@ button{font-family:'Silkscreen',monospace;color:inherit;cursor:pointer}
 // app instalável: modo sem internet (fora do APK)
 if(!/ArenaApp/.test(navigator.userAgent) && 'serviceWorker' in navigator && location.protocol==='https:') addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
+<script src="js/cabecas.js"></script>
 <script src="js/boneco.js"></script>
 <script src="js/lutadores.js"></script>
 <script src="js/novos.js"></script>

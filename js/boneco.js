@@ -50,11 +50,38 @@ Sup.prototype.contorno=function(){ // limpa pixel solto e escurece a borda exter
     if(n>=1){ const r=c&255, g=(c>>8)&255, b=(c>>16)&255, lum=r*0.3+g*0.59+b*0.11; if(lum>70){ o[i]=u32([Math.round(r*0.42+38*0.58),Math.round(g*0.42+12*0.58),Math.round(b*0.42+40*0.58)]); } } }
   this.d=o; };
 
+
+// ---------- cabeças pixel a pixel (js/cabecas.js): monta, amplia com Scale2x e gira sem estragar o pixel
+function corCab(ap,ch){ const pe=paleta(ap.pele), ca=paleta(ap.cabeloCor||'#3a2a20'), ac=paleta((ap.cores&&ap.cores.chapeu)||'#8a5a2a'), a2=paleta((ap.cores&&ap.cores.acc2)||'#c81e2a'), bi=paleta(ap.bigode||ap.cabeloCor||'#3a2a20');
+  switch(ch){ case 'h':return ca[1]; case 'H':return ca[2]; case 'I':return ca[3]; case 's':return pe[1]; case 'S':return pe[2]; case 'L':return pe[3];
+    case 'e':return u32(hex(ap.olhoBrilho||ap.olho||'#2a2030')); case 'w':return u32([244,240,232]); case 'm':return u32(hex(ap.batom||'#8a3a3a')); case 'o':return pe[0];
+    case 'a':return ac[1]; case 'A':return ac[2]; case 'x':return ac[3]; case 'b':return a2[1]; case 'B':return a2[2]; case 'y':return a2[3]; case 'k':return bi[2]; case 'K':return bi[1]; }
+  return 0; }
+const cacheCab={};
+function pixmapCab(ap,dor){ const id=ap.cabecaId||ap.id, def=CABECAS[id]; if(!def) return null;
+  const chave=id+'|'+ap.pele+'|'+ap.cabeloCor+'|'+JSON.stringify(ap.cores)+'|'+ap.batom+'|'+ap.olho+'|'+ap.olhoBrilho+'|'+ap.bigode+'|'+(dor?1:0); if(cacheCab[chave]) return cacheCab[chave];
+  const h=def.mapa.length, w=Math.max(...def.mapa.map(l=>l.length)), d=new Uint32Array(w*h);
+  for(let y=0;y<h;y++) for(let x=0;x<def.mapa[y].length;x++){ let ch=def.mapa[y][x]; if(ch==='.') continue; if(dor&&ch==='e') ch='s'; d[y*w+x]=corCab(ap,ch); }
+  return cacheCab[chave]={w,h,d,ax:def.pescoco[0],ay:def.pescoco[1]}; }
+function scale2x(pm){ const {w,h,d}=pm, W2=w*2, o=new Uint32Array(W2*h*2), at=(x,y)=>(x<0||y<0||x>=w||y>=h)?0:d[y*w+x];
+  for(let y=0;y<h;y++) for(let x=0;x<w;x++){ const P=at(x,y), A=at(x,y-1), B=at(x+1,y), C=at(x-1,y), D=at(x,y+1);
+    const e0=(C===A&&C!==D&&A!==B)?A:P, e1=(A===B&&A!==C&&B!==D)?B:P, e2=(D===C&&D!==B&&C!==A)?C:P, e3=(B===D&&B!==A&&D!==C)?D:P;
+    o[(2*y)*W2+2*x]=e0; o[(2*y)*W2+2*x+1]=e1; o[(2*y+1)*W2+2*x]=e2; o[(2*y+1)*W2+2*x+1]=e3; }
+  return {w:W2,h:h*2,d:o}; }
+const cache8={};
+Sup.prototype.carimbo=function(pm,px,py,ang,chave){ // desenha com o "pescoço" em (px,py), girando ang graus
+  const a=((ang%360)+360)%360; if(Math.abs(ang)<6||a<6||a>354){ for(let y=0;y<pm.h;y++) for(let x=0;x<pm.w;x++){ const c=pm.d[y*pm.w+x]; if(c) this.px(px-pm.ax+x,py-pm.ay+y,c); } return; }
+  let g=cache8[chave]; if(!g){ g=scale2x(scale2x(scale2x(pm))); cache8[chave]=g; }
+  const r=rad(ang), co=Math.cos(r), si=Math.sin(r), R=Math.ceil(Math.hypot(pm.w,pm.h))+1;
+  for(let y=-R;y<=R;y++) for(let x=-R;x<=R;x++){ // posição relativa ao pescoço, gira de volta e amostra na imagem 8x
+    const sx=x*co+y*si, sy=-x*si+y*co, ix=Math.floor((sx+pm.ax+0.5)*8), iy=Math.floor((sy+pm.ay+0.5)*8);
+    if(ix<0||iy<0||ix>=g.w||iy>=g.h) continue; const c=g.d[iy*g.w+ix]; if(c) this.px(px+x,py+y,c); } };
+
 // ---------- esqueleto
 const PADRAO={lean:4, head:0, dx:0, sobe:0, rot:0, a1:[32,162], a2:[46,172], l1:[30,0], l2:[-24,-34], punho1:1, punho2:1, boca:0, olho:0};
 function P(o){ return Object.assign({},PADRAO,o); }
 function esqueleto(ap,p){
-  const A=ap.altura, L={cab:A*0.13*ap.cabeca, tor:A*0.25*ap.tronco, cox:A*0.215*ap.pernas, can:A*0.205*ap.pernas, bra:A*0.165*ap.bracos, ant:A*0.155*ap.bracos, pe:Math.max(3,A*0.085)};
+  const A=ap.altura, L={cab:A*0.13*ap.cabeca, tor:A*0.25*ap.tronco, cox:A*0.215*ap.pernas, can:A*0.205*ap.pernas, bra:A*0.165*ap.bracos, ant:A*0.155*ap.bracos, pe:Math.max(3,A*0.072)};
   const lean=p.lean+(ap.postura||0);
   const perna=(g)=>{ const k=dir(g[0]).map(v=>v*L.cox), a=k.map((v,i)=>v+dir(g[1])[i]*L.can); return {k,a,ang:g[1]}; };
   const l1=perna(p.l1), l2=perna(p.l2);
@@ -91,7 +118,7 @@ function quadro(ap,p,ex){
     if(pp) S.cap(K,Aa,1.4,1.2,'#8a5a2a',esc); else { S.cap(K,Aa,rPer*0.92,rPer*0.74,corPerna('inf'),esc);
       if(ap.botas!==false){ const meio=[K[0]+(Aa[0]-K[0])*0.45,K[1]+(Aa[1]-K[1])*0.45]; S.cap(meio,Aa,rPer*0.84,rPer*0.8,ap.cores.bota||c.sapato,esc); } }
     const fd=dir(an+90), ponta=[Aa[0]+fd[0]*L.pe,Aa[1]+fd[1]*L.pe];
-    if(!pp) S.cap([Aa[0]-fd[0]*0.5,Aa[1]-fd[1]*0.5],ponta,R(A*0.056),R(A*0.05),c.sapato,esc); };
+    if(!pp) S.cap([Aa[0]-fd[0]*0.5,Aa[1]-fd[1]*0.5],ponta,R(A*0.05),R(A*0.044),c.sapato,esc); };
   const desenhaBraco=(Sh,E,M,ang,esc,punho,lado)=>{ if(ap.semBracos) return;
     S.cap(Sh,E,rMem*1.1,rMem*0.88,corBraco('sup'),esc); S.bola(Sh,rMem*1.22,corBraco('sup'),esc); S.cap(E,M,rMem*1.0,rMem*0.92,corBraco('inf'),esc);
     S.bola(M,R(A*0.072*(ap.maos||1))*(punho?1:0.9),c.luva||pele,esc); };
@@ -122,7 +149,9 @@ function quadro(ap,p,ex){
   if(ap.casaco){ const t=local(J.T,-rTor*0.2,0), b1=[J.P[0]-rTor*1.3,J.P[1]+L.cox*0.95], b2=[J.P[0]+rTor*1.1,J.P[1]+L.cox*0.95];
     S.poligono([[t[0]-rTor,t[1]+1],[t[0]+rTor*0.7,t[1]+1],b2,b1],ap.casaco); }
   // cabeça
-  desenhaCabeca(S,J,ap,p,ex,local,r);
+  const pmc=pixmapCab(ap,!!ex.dor);
+  if(pmc){ const u2=cima(J.lean), N=[J.T[0]+u2[0]*1.5,J.T[1]+u2[1]*1.5]; S.cap([N[0]-u2[0]*2,N[1]-u2[1]*2],N,r*0.42,r*0.42,ap.pele,0.1); S.carimbo(pmc,N[0],N[1],J.hang,(ap.cabecaId||ap.id)+(ex.dor?'d':'')+JSON.stringify(ap.cores)+ap.pele+ap.cabeloCor); if(ex.sangue){ const n=local(J.Hc,r*0.85,-r*0.15); S.ponto(n,'#e8101e'); } }
+  else desenhaCabeca(S,J,ap,p,ex,local,r);
   // braço da frente e arma
   if(ex.itemCorpo) desenhaItem(S,ex.itemCorpo,J.M1,J.fa1,0,p,J);
   desenhaBraco(J.S1,J.E1,J.M1,J.fa1,0,p.punho1,1);
@@ -304,6 +333,8 @@ function gerar(ap){
     c.putImageData(img,0,0); folhas[nome]=cv; nq[nome]=n; }
   return {folhas,nq};
 }
-function cabeca(ap){ const J=esqueleto(ap,ANIM.idle.q[0]); return {x:J.Hc[0],y:J.Hc[1],r:J.L.cab}; }
+function cabeca(ap){ const J=esqueleto(ap,ANIM.idle.q[0]), pm=pixmapCab(ap,false);
+  if(pm){ const u2=cima(J.lean), N=[J.T[0]+u2[0]*1.5,J.T[1]+u2[1]*1.5]; return {x:N[0]-pm.ax+pm.w*0.55,y:N[1]-pm.ay+pm.h*0.5,r:J.L.cab}; }
+  return {x:J.Hc[0],y:J.Hc[1],r:J.L.cab}; }
 return {FW,FH,CX,CHAO_Q,ANIM,FOLHAS,gerar,cabeca};
 })();

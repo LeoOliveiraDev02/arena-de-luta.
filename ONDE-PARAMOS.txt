@@ -1,7 +1,7 @@
 ONDE PARAMOS — Arena de Luta
 Atualizado em 2026-12-20
 
-Estado: v4.0.0. 25 lutadores (5 com arte CC0 + 20 desenhados por código em js/boneco.js), 6 arenas com tela de escolha, golpes por direção, combos, guarda, parry, derrubadas e agarrões animados.
+Estado: v4.1.0 (cabeças pixel a pixel em js/cabecas.js; corpos por código no padrão da Rubi e do Punk). 25 lutadores (5 com arte CC0 + 20 desenhados por código em js/boneco.js), 6 arenas com tela de escolha, golpes por direção, combos, guarda, parry, derrubadas e agarrões animados.
 Decisão do Leonardo: o visual é este (sprites 16 bits). A versão 3D antiga está em legado/arena-3d/.
 
 Feito na v3.0.0 (fase 1 — menus e controles):

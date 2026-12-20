@@ -1,5 +1,24 @@
 # Registro de versões
 
+## v4.1.0 (2026-12-20): os 20 novos refeitos no padrão da Rubi e do Punk
+**O que foi feito**
+- Estudo dos sprites originais (Rubi usa 10 cores, rosto de ~6x6 pixels sem contorno, cabelo grande em 3 tons, borda no tom mais escuro de cada material) e o desenhista (`js/boneco.js`) passou a seguir o mesmo padrão:
+  - corpo compacto (~48 px), postura de briga em três quartos com os punhos no rosto, ombro, antebraço grosso, bota alta;
+  - 3 tons por material com sombra puxada para o roxo e luz para o amarelo; sem contorno preto (a borda é o tom escuro do próprio material);
+  - dobras na calça, vinco no joelho, brilho no cabelo, gola.
+- **Cabeças desenhadas pixel a pixel** para os 20 (`js/cabecas.js`), incluindo as versões da segunda roupa (Lili gótica, Padre de batina, Zorginho alienígena, Dino de frango, Valentina súcubo, sem chapéu ou com faixa na testa). As cores vêm da roupa de cada um e a cabeça gira com o corpo por Scale2x, sem estragar o pixel
+- Retratos da seleção, do placar e da galeria recortam a cabeça nova
+- sw.js arena-v4.1.0; APK 4.1.0 (versionCode 7)
+
+**Antes x Depois**
+- Antes: bonecos altos e finos, de perfil, sombra de tubo e contorno preto; rosto quase invisível.
+- Depois: mesmo tamanho, paleta e postura dos 5 originais; rostos com olhos, bigode, batom, máscara e chapéu desenhados à mão.
+
+**Grau de evolução: médio.** Mudou o visual dos 20 lutadores; a jogabilidade é a mesma da 4.0. Teste automático com 7 lutadores que trocam de roupa: sem erro.
+
+**Pendente**
+- Os corpos ainda são montados por código (só as cabeças são pixel a pixel). Próximo passo, se o Leonardo quiser: tronco e roupa pixel a pixel também
+
 ## v4.0.0 (2026-12-20): 20 lutadores novos, 5 arenas e sistema de luta completo
 **O que foi feito**
 - **20 lutadores novos** (total 25), desenhados por código em pixel art (`js/boneco.js` + `js/novos.js`): Lili Corvo, Chef Bartô, Durango Reis, Valentina Vênus, Sargento Muralha, Padre Ernesto / Fray Trovão, Bongo, K-1NA, Dr. Otávio, Zorginho, Dona Dita, Mestre Jaguar, MC Paredão, Dino, Madame Lua, Tenente Brasa, Capitã Maré, Bella Shape, Conde Vlad e Dra. Faísca. Cada um tem ficha, história, falas, especial comum, especial final, passiva, agarrão temático e segunda roupa
