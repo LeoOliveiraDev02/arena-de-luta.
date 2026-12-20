@@ -81,19 +81,19 @@ button{font-family:'Silkscreen',monospace;color:inherit;cursor:pointer}
 
 <style>
 #mGaleria{justify-content:flex-end;align-items:stretch}
-#mGaleria .painel{width:min(58vw,520px);padding:12px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+#mGaleria .painel{width:min(62vw,580px);padding:10px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;line-height:1.12}
 #gNome{font:700 22px 'Silkscreen',monospace;line-height:1}
 #gTitulo{font:700 12px 'Silkscreen',monospace;color:var(--cinza)}
-#gFicha{display:grid;grid-template-columns:auto 1fr;gap:1px 10px;font-size:19px}
+#gFicha{display:grid;grid-template-columns:auto 1fr;gap:0 10px;font-size:clamp(14px,3.9vh,19px)}
 #gFicha dt{color:var(--ouro)} #gFicha dd{color:#e8e0f0}
-#gHist{font-size:19px;color:#d8d0e4}
+#gHist{font-size:clamp(14px,3.9vh,19px);color:#d8d0e4;margin:2px 0}
 .tag{font:700 12px 'Silkscreen',monospace;color:#c8a8ff}.tag.p{color:#8af0b8}
 #gNav{position:fixed;left:calc(10px + env(safe-area-inset-left));bottom:calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px}
 #gNav button{font:700 18px 'Silkscreen',monospace;background:var(--painel);border:2px solid var(--borda);width:52px;height:44px}
 </style>
 <section class="tela" id="mGaleria"><button class="voltar" data-ir="mMenu">◀ Voltar</button>
   <div class="painel"><div id="gNome">-</div><div id="gTitulo">-</div><dl id="gFicha"></dl><p id="gHist"></p>
-    <div class="tag" id="gFinal"></div><div class="tag p" id="gPass"></div><p id="gPassDesc" style="font-size:18px;color:var(--cinza)"></p></div>
+    <div class="tag" id="gFinal"></div><div class="tag p" id="gPass"></div><p id="gPassDesc" style="font-size:clamp(13px,3.7vh,18px);color:var(--cinza);margin:0"></p></div>
   <div id="gNav"><button id="gAnt" aria-label="Anterior">◀</button><button id="gProx" aria-label="Próximo">▶</button></div>
 </section>
 

@@ -1,5 +1,22 @@
 # Registro de versões
 
+## v3.0.1 (2026-12-20): correções do teste no celular
+**O que foi feito**
+- Testar controles pelo menu de pausa (no meio de uma luta, em Configurações, Testar) deixava o jogo congelado e os botões não respondiam. Agora o teste sempre despausa (`js/interface.js`)
+- Ficha dos Personagens: o texto passava do fim do painel e a passiva ficava escondida. O painel ficou mais largo, com letra que se ajusta à altura da tela (`index.html`)
+- Proteção no laço do jogo: se der erro em um quadro, o jogo continua rodando e mostra uma faixa vermelha "ERRO: ..." embaixo, para o Leonardo mandar a foto (`js/motor.js`)
+- A sombra dos lutadores só é desenhada se a imagem carregou (um erro aí travava a tela)
+- sw.js arena-v3.0.1; APK 3.0.1 (versionCode 5)
+
+**Antes x Depois**
+- Antes: um erro em qualquer quadro parava o jogo para sempre (a tela ficava congelada no cenário); a ficha do Punk cortava a passiva; o teste pela pausa congelava.
+- Depois: o jogo nunca congela por erro e mostra o motivo; a ficha inteira cabe em telas de 800x360 até 960x432 (medido nos 5 lutadores, sobra 0 px); o teste pela pausa funciona.
+
+**Grau de evolução: pequeno.** Versão de correção de defeitos achados no teste do Leonardo, sem novidades de jogo.
+
+**Pendente**
+- O sumiço do lutador e do HUD na tela de teste da foto do Leonardo não se repetiu no navegador (testados os 5 lutadores, todos os botões e 5 caminhos de menu). Se acontecer de novo, a faixa vermelha vai mostrar o erro.
+
 ## v3.0.0 (2026-12-20): menus, controles novos, personalidade e sistemas de luta
 **O que foi feito**
 - Código dividido em `js/lutadores.js` (dados e histórias), `js/motor.js` (luta e desenho) e `js/interface.js` (menus e controles)

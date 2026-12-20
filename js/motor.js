@@ -350,7 +350,7 @@ const telaX = x => x-camX+W/2;
 function desenhaLutador(f){
   if(f.oculto) return;
   const {arq,q}=quadroDe(f), sx=telaX(f.x), sy=CHAO-Y0-Math.round(f.y);
-  const esp=1-Math.min(0.5,f.y/120); ctx.globalAlpha=0.6; ctx.drawImage(IMG.comum.sombra, Math.round(sx-10*esp), CHAO-Y0-4, Math.round(20*esp), 8); ctx.globalAlpha=1;
+  const esp=1-Math.min(0.5,f.y/120); ctx.globalAlpha=0.6; if(IMG.comum.sombra.width) ctx.drawImage(IMG.comum.sombra, Math.round(sx-10*esp), CHAO-Y0-4, Math.round(20*esp), 8); ctx.globalAlpha=1;
   const furia = f.escolha==='passiva' && f.def.passiva.id==='furia' && f.vida<35;
   if(furia||(f.escolha==='passiva'&&f.def.passiva.id==='sangue'&&f.pilhas>=4)){ // aura
     const t=performance.now()/90; ctx.fillStyle=furia?'#ff5a1a':'#ffc81a';
@@ -458,7 +458,7 @@ function telaVS(){
   fundoRua(300); ctx.fillStyle='rgba(5,6,12,.55)'; ctx.fillRect(0,0,W,H);
   const k=Math.min(1,estT*3), a=JOGO.p1, b=escolhaCPU, t=performance.now()/1000;
   const xa=Math.round(-40+k*(W*0.28+40)), xb=Math.round(W+40-k*(W*0.28+40));
-  for(const [id,x,face] of [[a,xa,1],[b,xb,-1]]){ const d=LUTADORES[id], [arq,n,fps]=d.anim.idle; ctx.globalAlpha=0.6; ctx.drawImage(IMG.comum.sombra,x-16,112,32,9); ctx.globalAlpha=1; sprite(id,arq,Math.floor(t*fps)%n,x,116,face); }
+  for(const [id,x,face] of [[a,xa,1],[b,xb,-1]]){ const d=LUTADORES[id], [arq,n,fps]=d.anim.idle; ctx.globalAlpha=0.6; if(IMG.comum.sombra.width) ctx.drawImage(IMG.comum.sombra,x-16,112,32,9); ctx.globalAlpha=1; sprite(id,arq,Math.floor(t*fps)%n,x,116,face); }
   texto(LUTADORES[a].nome, Math.round(W*0.28-LUTADORES[a].nome.length*6), 128, 2, LUTADORES[a].cores);
   texto(LUTADORES[b].nome, Math.round(W*0.72-LUTADORES[b].nome.length*6), 128, 2, LUTADORES[b].cores);
   if(JOGO.modo==='arcade') texto('LUTA '+(JOGO.luta+1)+' DE '+JOGO.fila.length,'c',12,1,'#f2ead8');
@@ -472,7 +472,7 @@ function telaGaleria(){
   const poses=d.poses, dur=1.1, i=Math.floor(galeriaT/dur)%poses.length, tl=galeriaT%dur, spec=specPorArquivo(d,poses[i]);
   const q = spec[3] ? Math.floor(tl*spec[2])%spec[1] : Math.min(spec[1]-1,Math.floor(tl*spec[2]));
   const x=Math.round(W*0.24);
-  ctx.globalAlpha=0.6; ctx.drawImage(IMG.comum.sombra,x-16,CHAO-Y0-4,32,9); ctx.globalAlpha=1;
+  ctx.globalAlpha=0.6; if(IMG.comum.sombra.width) ctx.drawImage(IMG.comum.sombra,x-16,CHAO-Y0-4,32,9); ctx.globalAlpha=1;
   sprite(id,spec[0],q,x,CHAO-Y0,1);
 }
 function desenhar(){
@@ -515,6 +515,10 @@ function redimensionar(){
 }
 addEventListener('resize',redimensionar);
 let ultimo=0, acum=0;
-function quadro(agora){ const dt=Math.min(0.05,(agora-(ultimo||agora))/1000); ultimo=agora; acum+=dt;
-  while(acum>=1/60){ passo(1/60); acum-=1/60; } desenhar(); requestAnimationFrame(quadro); }
+let ultimoErro=null;
+function quadro(agora){ requestAnimationFrame(quadro); // agenda antes: um erro nunca mais congela o jogo
+  const dt=Math.min(0.05,(agora-(ultimo||agora))/1000); ultimo=agora; acum+=dt;
+  try{ while(acum>=1/60){ passo(1/60); acum-=1/60; } desenhar(); }
+  catch(e){ acum=0; ctx.restore(); if(!ultimoErro) console.error(e); ultimoErro=String(e&&e.message||e).toUpperCase().replace(/[^A-Z0-9 .:,()\/+?!-]/g,' ').slice(0,60); }
+  if(ultimoErro){ ctx.fillStyle='rgba(120,0,0,.8)'; ctx.fillRect(0,H-9,W,9); texto('ERRO: '+ultimoErro,2,H-8,1,'#ffffff'); } }
 aoCarregar=()=>{ redimensionar(); requestAnimationFrame(quadro); if(window.aoIniciar) window.aoIniciar(); };

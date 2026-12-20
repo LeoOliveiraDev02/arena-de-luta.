@@ -1,7 +1,7 @@
 ONDE PARAMOS — Arena de Luta
 Atualizado em 2026-12-20
 
-Estado: v3.0.0. Jogo de luta 2D pixel art 16 bits com menus, 3 modos, controles configuráveis e 5 lutadores com personalidade.
+Estado: v3.0.1 (correções do teste no celular: teste pela pausa, ficha cortada, laço à prova de erro). Jogo de luta 2D pixel art 16 bits com menus, 3 modos, controles configuráveis e 5 lutadores com personalidade.
 Decisão do Leonardo: o visual é este (sprites 16 bits). A versão 3D antiga está em legado/arena-3d/.
 
 Feito na v3.0.0 (fase 1 — menus e controles):
@@ -15,7 +15,9 @@ Respostas do Leonardo (2026-12-20):
 - Ordem: 1) menus e controles (feito), 2) personagens, 3) arenas
 
 Próximos passos:
-1. Propor ao Leonardo a lista dos 20 personagens (nome, personalidade, especial, passiva, agarrão, troca de roupa) antes de desenhar
+1. Lista dos 20 personagens proposta no documento "Arena de Luta: os 20 novos lutadores"
+   (https://claude.ai/artifact/W8wTSoicFKYJ1rYzd3cJbX). Esperando a aprovação do Leonardo e a escolha dos 5 primeiros.
+   Diálogos antes da luta podem ser sérios ou bem safados (público adulto, sem conteúdo explícito).
    Ideias dele: garotinha fofa que vira roqueira gótica no meio da vida (fazer adulta, baixinha, nada sensual), chef de cozinha com frigideira
    (agarrão: bolo na cara), cowboy de pistola e laço, mulher sexy (vira súcubo com 3 corações; flerta antes da luta; nariz sangrando),
    militar, padre que vira lutador de luta livre (agarrão: cruz gigante + gesto de fé; repreende a sexy), gorila, androide sexy (deixa a

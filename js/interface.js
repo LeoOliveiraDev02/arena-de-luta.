@@ -65,7 +65,7 @@ $('#cfgTam').oninput=e=>{ CONFIG.tamanho=+e.target.value; salvarConfig(); aplica
 $('#cfgOpac').oninput=e=>{ CONFIG.opacidade=+e.target.value; salvarConfig(); aplicarConfig(); };
 $('#cfgPadrao').onclick=()=>{ Object.assign(CONFIG,{som:true,volume:0.8,estilo:'arcade',tamanho:1,opacidade:0.85,pos:JSON.parse(JSON.stringify(POS_PADRAO))}); salvarConfig(); aplicarConfig(); bip('escolhe'); };
 $('#cfgVoltar').onclick=()=>{ bip('cursor'); if(configDe==='pausa'){ irPara('pausa'); } else { estado='menu'; irPara('menu'); } };
-$('#cfgTestar').onclick=()=>{ audio(); configDe='menu'; comecarSessao('teste',JOGO.p1||'rubi','final'); irPara('luta'); };
+$('#cfgTestar').onclick=()=>{ audio(); configDe='menu'; JOGO.pausado=false; comecarSessao('teste',JOGO.p1||'rubi','final'); irPara('luta'); };
 $('#cfgPosicao').onclick=()=>{ audio(); posBackup=JSON.parse(JSON.stringify(CONFIG.pos)); comecarSessao('teste',JOGO.p1||'rubi','final'); JOGO.pausado=true; irPara('editar'); aplicarConfig(); };
 $('#edSalvar').onclick=()=>{ salvarConfig(); sairDoTeste(); bip('escolhe'); };
 $('#edPadrao').onclick=()=>{ CONFIG.pos=JSON.parse(JSON.stringify(POS_PADRAO)); aplicarConfig(); };
