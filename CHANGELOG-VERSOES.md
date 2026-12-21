@@ -1,5 +1,26 @@
 # Registro de versões
 
+## v4.6.0 (2026-12-20): Valentina desenhada (forma normal e súcubo)
+**O que foi feito**
+- Valentina com sprites desenhados a partir das 12 folhas do Leonardo: 85 quadros (`assets/sprites/valentina/`, quadro 144x72, ~50 px)
+  - Forma normal: respiração com a faísca rosa na mão, andar, pulo, socos (direto, soco giratório, direto longo, uppercut), chutes (chute, giratório, alto, rasteira, voadora, aéreo) e o fim de combo "CHUTE DA NOITE"
+  - Especial novo "Faísca Rosa": ela junta a energia e solta uma bolinha rosa com rastro (antes era o beijo de coração)
+  - Final "EXPLOSAO ROSA" em 12 quadros: chão pega fogo, bola gigante sobre a cabeça, raio rosa que cresce e a explosão, terminando exausta
+  - Súcubo (passiva dos corações): chifres, asas e rabo em parado, andar (voando), defesa, dano, queda, levantar, tonto, provocação, vitória, especial com o raio triplo e um final próprio (transformação, raio e voo com coração)
+- Motor: a 2ª forma pode ter só parte dos arquivos (`arqTrajeSo`); o resto usa os quadros da forma normal. Projétil novo `faisca`
+- Ferramentas: `folha.py` ganhou `quadros_grade` (corta em grade e tira o pedaço do vizinho, para asas que encostam) e âncora sem o rosa; `ferramentas/montar_valentina.py`
+- sw.js arena-v4.6.0 (+42 arquivos); APK 4.6.0 (versionCode 13)
+
+**Antes x Depois**
+- Antes: Valentina e a súcubo montadas por código. Depois: as duas desenhadas, com especial e final novos.
+
+**Grau de evolução: grande.** Primeira personagem com duas formas desenhadas. Teste automático com todos os golpes (Valentina, Zorginho e Barto): 0 falhas.
+
+**Pendente**
+- Folha do agarrão da súcubo (só chegou o print da conversa; hoje o agarrão usa os golpes)
+- Forma normal sem quadros próprios de defesa, queda, KO e vitória (usei poses parecidas das outras folhas)
+- Golpes da súcubo usam os quadros da forma normal
+
 ## v4.5.0 (2026-12-20): Zorginho desenhado
 **O que foi feito**
 - Zorginho com sprites desenhados a partir das 11 folhas do Leonardo (fundo preto): 82 quadros em 38 tiras (`assets/sprites/zorg/`, quadro 144x64, ~47 px de altura)

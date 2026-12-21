@@ -44,8 +44,8 @@ valentina:{nome:'VALENTINA', nomeCompleto:'Valentina Vênus', titulo:'A Dona da 
     cores:{camisa:'#c8102a',calca:'#c8102a',saia:'#a00c22',sapato:'#141018'},calca:'saia',mangas:'sem',detalhe:'decote',extra:{item:'leque'},provoca:'beijo'}),
   traje2:{calca:'vestido',cores:{camisa:'#e81e3a',calca:'#e81e3a',saia:'#b00a1e',sapato:'#141018',luva:'#141018'},mangas:'sem'},
   sucubo:{pele:'#f0a0b0',chapeu:'chifres',cabeloCor:'#3a0a1a',cores:{camisa:'#3a0a1a',calca:'#3a0a1a',saia:'#2a0612',sapato:'#141018'},extra:{item:'leque',asas:'#7a1030'},olho:'#ff2a5a'},
-  esp:{nome:'Beijo Fatal', tipo:'projetil', forma:'coracao', cor:'#ff3a6a', vel:150, dano:9, atord:.9},
-  final:{nome:'NOITE INESQUECIVEL', cor:'#ff3a6a'},
+  esp:{nome:'Faisca Rosa', tipo:'projetil', forma:'faisca', cor:'#ff3a9a', vel:200, dano:9, atord:.8},
+  final:{nome:'EXPLOSAO ROSA', cor:'#ff3a9a'},
   passiva:{id:'coracoes', nome:'Corações → Súcubo', desc:'Provocação seguida de 3 golpes em poucos segundos dá 1 coração. Com 3, vira súcubo até o fim do round: mais rápida, soco de longe vira beijo, agarrão mais provocante e golpes que fazem sangrar.'},
   agarrao:'beijo',
   ficha:{Idade:'30 anos', Altura:'1,74 m', Origem:'Boate Vênus, na Lapa', Gosta:'Champanhe, salto agulha e deixar homem sem graça', Odeia:'Sermão e androide metida', Segredo:'Fica gaga e derruba tudo perto do Dr. Otávio, o único que ela leva a sério.'},
@@ -327,6 +327,22 @@ NOVOS.zorg.sprites={pasta:'zorg', fw:144, fh:64, ax:72, ay:60, rosto:[64,12], ko
   espAnim:['cone_joga',4,10], espAtivo:[3,4], finalAnim:['final',12,1], finalTempo:1,
   agSeq:['agPega','agLevanta','agBate'], agJoga:'agJoga',
   poses:['idle','walk','jab','tentaculo','chute2','aereo','cone_joga','final','agarra','prov1','prov2','prov3','prov4','prov5','vitoria']};
+// Valentina: forma normal + súcubo (folhas do Leonardo); a súcubo usa s_<arquivo> quando existe
+NOVOS.valentina.sprites={pasta:'valentina', fw:144, fh:72, ax:72, ay:68, rosto:[64,16], koGira:0,
+  arqTraje:{sucubo:'s_'}, arqTrajeSo:{sucubo:['idle','walk','guard','guardbaixa','hurt','ko','caido','levanta','tonto','fall','prov','vitoria','faisca','final']},
+  anim:{idle:['idle',4,6,1],anda:['walk',4,8,1],pulo:['sobe',1,1,1],sobe:['sobe',1,1,1],desce:['desce',1,1,1],agacha:['crouch',1,1,1],
+    defesa:['guard',1,1],defesaBaixa:['guardbaixa',1,1],dano:['hurt',1,9],ko:['ko',2,6],caido:['caido',1,1],levanta:['levanta',2,4],
+    tonto:['tonto',2,3,1],prov:['prov',2,3,1],vitoria:['vitoria',4,3,1],voa:['fall',1,1]},
+  base:{soco:{anim:['jab',3,15],ativo:[1,2]}, soco2:{anim:['giro',3,12],ativo:[1,3]},
+    chute:{anim:['chute',3,12],ativo:[1,3],pose:null}, aereo:{anim:['aereo',3,12],ativo:[1,3]}},
+  dir:{soco_frente:{anim:['direto',3,11],ativo:[1,3],alc:48,pose:null,nome:'DIRETO LONGO'},
+    soco_cima:{anim:['uppercut',3,12],ativo:[1,3],pose:null},
+    chute2:{anim:['chute2',3,12],ativo:[1,3],pose:null}, chute_cima:{anim:['chute_alto',3,12],ativo:[1,3],pose:null},
+    chute_frente:{anim:['voadora',3,11],ativo:[1,3],salto:[140,-120],ar:1,pose:null,arranque:0},
+    chute_baixo:{anim:['rasteira',3,11],ativo:[1,3],pose:null},
+    fim:{anim:['chute_fim',3,10],ativo:[1,3],alc:46,dano:13,emp:200,pose:null,efeito:'derruba',arco:'giro',forte:1,arranque:120,nome:'CHUTE DA NOITE'}},
+  espAnim:['faisca',4,10], espAtivo:[3,4], finalAnim:['final',12,1], finalTempo:1,
+  poses:['idle','walk','jab','giro','direto','chute2','voadora','faisca','final','prov','vitoria']};
 // Barto: folhas desenhadas (golpes, agarrão, especial e final)
 NOVOS.barto.sprites={pasta:'barto', fw:128, fh:76, ax:64, ay:72, rosto:[58,17], koGira:0,
   anim:{idle:['idle',2,3,1],anda:['walk',2,6,1],pulo:['sobe',1,1,1],sobe:['sobe',1,1,1],desce:['desce',1,1,1],agacha:['crouch',1,1,1],
@@ -358,7 +374,7 @@ function montarSprite(id){ const n=NOVOS[id], s=n.sprites, dm=n.dano||1, alc=n.a
         : {anim:ea,ativo:s.espAtivo||[1,3],alc:46+alc,dano:e.dano,atord:e.atord,emp:170,esp:1,forte:1,arranque:e.arranque,efeito:e.efeito,arco:'giro'};
   if(s.finalAnim) g.final={anim:s.finalAnim,ativo:[0,0],alc:0,dano:0,atord:0,emp:0};
   return {nome:n.nome,nomeCompleto:n.nomeCompleto,titulo:n.titulo,estilo:n.estilo,cores:n.cores,moldura:n.moldura,
-    pasta:s.pasta,fw:s.fw,fh:s.fh,ax:s.ax,ay:s.ay,nat:1,rosto:s.rosto,vel:n.vel,pulo:n.pulo,koGira:s.koGira===0?0:1,arqTraje:s.arqTraje,traje2:!!(s.arqTraje&&s.arqTraje.traje2),
+    pasta:s.pasta,fw:s.fw,fh:s.fh,ax:s.ax,ay:s.ay,nat:1,rosto:s.rosto,vel:n.vel,pulo:n.pulo,koGira:s.koGira===0?0:1,arqTraje:s.arqTraje,arqTrajeSo:s.arqTrajeSo,traje2:!!(s.arqTraje&&s.arqTraje.traje2),
     anim, golpe:g, agSeq:s.agSeq, agJoga:s.agJoga, finalTempo:s.finalTempo,
     poses:s.poses||['idle','walk','punch','hurt','fall','crouch'], ficha:n.ficha, historia:n.historia, frases:n.frases, final:n.final, passiva:n.passiva,
     agarrao:n.agarrao, esp:e, trocaNoMeio:n.trocaNoMeio, nomeTroca:n.nomeTroca};

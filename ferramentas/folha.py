@@ -143,3 +143,27 @@ def ancora_marrom(cel, faixa=0.10):
     ys, xs = np.where(m); y1, y0 = ys.max(), ys.min()
     f = ys > y1 - max(6, (y1 - y0) * faixa)
     return float(np.median(xs[f])), float(y1)
+
+def quadros_grade(B, cols, rows):
+    """Grade simples; tira pedaços do quadro vizinho que entram pela borda (fica a maior peça e o que não encosta nas laterais)."""
+    H, W = B.shape[:2]; CW, CH = W // cols, H // rows; out = []
+    for k in range(cols * rows):
+        r, c = divmod(k, cols)
+        cel = B[r * CH:(r + 1) * CH, c * CW:(c + 1) * CW].copy()
+        al = cel[:, :, 3] > 128
+        lab, n = nd.label(al, structure=np.ones((3, 3)))
+        if n:
+            tam = nd.sum(al, lab, range(1, n + 1)); maior = int(np.argmax(tam)) + 1
+            borda = set(np.unique(np.concatenate([lab[:, 0], lab[:, -1], lab[0], lab[-1]]))) - {0, maior}
+            cel[:, :, 3] = np.where(np.isin(lab, list(borda)), 0, cel[:, :, 3])
+        out.append(cel)
+    return out
+
+def rosa(q):
+    r, g, b = [q[:, :, i].astype(int) for i in range(3)]
+    return (r > 150) & (b > 90) & (r > g + 60)
+
+def ancora_sem_rosa(cel, faixa=0.12):
+    c = cel.copy(); c[:, :, 3] = np.where(rosa(cel), 0, c[:, :, 3])
+    if (c[:, :, 3] > 128).sum() < 100: return ancora_auto(cel)
+    return ancora_auto(c, faixa)

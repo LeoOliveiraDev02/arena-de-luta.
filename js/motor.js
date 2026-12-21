@@ -65,7 +65,8 @@ function carrega(alvo,nome,src){ src=(window.EMBUTIDO&&window.EMBUTIDO[src])||sr
 for(const id of ORDEM){ const d=LUTADORES[id]; if(d.gerado) continue; IMG[id]={}; const arqs=new Set();
   for(const a of animsDe(d)) arqs.add(a[0]); for(const g of Object.values(d.golpe)) arqs.add(g.anim[0]);
   for(const a of arqs) carrega(IMG[id],a,'assets/sprites/'+d.pasta+'/'+a+'.png');
-  if(d.arqTraje) for(const t in d.arqTraje){ IMG[id+'#'+t]={}; for(const a of arqs) carrega(IMG[id+'#'+t],a,'assets/sprites/'+d.pasta+'/'+d.arqTraje[t]+a+'.png'); } }
+  if(d.arqTraje) for(const t in d.arqTraje){ IMG[id+'#'+t]={}; const so=d.arqTrajeSo&&d.arqTrajeSo[t];
+    for(const a of arqs){ if(so&&!so.includes(a)) IMG[id+'#'+t][a]=IMG[id][a]; else carrega(IMG[id+'#'+t],a,'assets/sprites/'+d.pasta+'/'+d.arqTraje[t]+a+'.png'); } } }
 carrega(IMG.comum,'rua','assets/cenarios/rua.png'); carrega(IMG.comum,'sombra','assets/sprites/sombra.png');
 function specPorArquivo(d,arq){ for(const a of animsDe(d)) if(a[0]===arq) return a; for(const g of Object.values(d.golpe)) if(g.anim[0]===arq) return g.anim; return d.anim.idle; }
 // folhas dos lutadores gerados (traje: 0, 'traje2', 'intro', 'sucubo')
@@ -790,6 +791,9 @@ function desenhaProjeteis(){
       case 'flash': ctx.fillStyle='rgba(255,255,255,'+(1-p.t*3)+')'; ctx.beginPath(); ctx.arc(x,y,10+p.t*80,0,Math.PI*2); ctx.fill(); break;
       case 'morcegos': for(let i=0;i<4;i++){ const bx=x-dir*i*7, by=y-6+i%2*8+Math.round(Math.sin(t*20+i)*3); ctx.fillStyle='#2a1420'; ctx.fillRect(bx-3,by,7,2); ctx.fillRect(bx-4+(Math.floor(t*16+i)%2),by-1,2,1); ctx.fillRect(bx+3-(Math.floor(t*16+i)%2),by-1,2,1); ctx.fillStyle='#ff2a2a'; ctx.fillRect(bx,by,1,1); } break;
       case 'img': { const im=IMG[p.imgId]&&IMG[p.imgId][p.img]; if(im&&im.width){ ctx.save(); ctx.translate(x,y); ctx.rotate(t*14*dir); ctx.drawImage(im,-im.width/2,-im.height/2); ctx.restore(); } else { ctx.fillStyle=p.cor; ctx.fillRect(x-3,y-3,7,7); } break; }
+      case 'faisca': { const r=3+Math.round(Math.sin(t*30)); ctx.globalAlpha=0.35; ctx.fillStyle=p.cor; ctx.beginPath(); ctx.arc(x,y,r+3,0,Math.PI*2); ctx.fill(); ctx.globalAlpha=1;
+        for(let i=1;i<6;i++){ ctx.fillStyle=i%2?p.cor:'#ffd0ea'; ctx.fillRect(x-dir*i*4,y+Math.round(Math.sin(t*25+i)*2),2,2); }
+        ctx.fillStyle=p.cor; ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill(); ctx.fillStyle='#ffffff'; ctx.fillRect(x-1,y-1,2,2); break; }
       case 'pocao': ctx.fillStyle='#c8c8d8'; ctx.fillRect(x-1,y-5,2,2); ctx.fillStyle=p.cor; ctx.fillRect(x-3,y-3,6,6); ctx.fillStyle='#ffffff'; ctx.fillRect(x-2,y-2,1,1); break;
       default: ctx.fillStyle=p.cor||'#ffffff'; ctx.fillRect(x-2,y-2,5,5);
     } }

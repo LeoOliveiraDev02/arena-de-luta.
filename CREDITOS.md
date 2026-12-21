@@ -27,3 +27,6 @@ As folhas do Barto e os chutes da Lili são arte enviada pelo Leonardo, converti
 
 ## Zorginho (v4.5.0)
 As 11 folhas do Zorginho são arte enviada pelo Leonardo, convertida em sprites (`assets/sprites/zorg/`).
+
+## Valentina (v4.6.0)
+As folhas da Valentina (normal e súcubo) são arte enviada pelo Leonardo, convertida em sprites (`assets/sprites/valentina/`).
