@@ -161,8 +161,13 @@ function specDe(f){
   }
   return A.idle;
 }
+// quadro da animação no tempo t; o 5º item (opcional) dá o peso de cada quadro: o impacto pode ficar mais tempo na tela
+function qAnim(spec,t){ const n=spec[1], fps=spec[2], w=spec[4];
+  if(!w) return Math.floor(t*fps);
+  const tot=n/fps, ciclos=Math.floor(t/tot), r=(t-ciclos*tot)/tot*w.reduce((a,b)=>a+b,0); let acc=0;
+  for(let i=0;i<n;i++){ acc+=w[i]||1; if(r<acc) return ciclos*n+i; } return ciclos*n+n-1; }
 function quadroDe(f){
-  const spec=specDe(f), [arq,n,fps,repete]=spec, d=f.def; let q=Math.floor(f.t*fps);
+  const spec=specDe(f), [arq,n,fps,repete]=spec, d=f.def; let q=qAnim(spec,f.t);
   switch(f.est){
     case 'ko': q = d.koGira ? 1 : Math.min(n-1,q); break;
     case 'caido': q = d.anim.caido ? 0 : (d.koGira ? 1 : n-1); break;
@@ -182,7 +187,7 @@ function quadroDe(f){
 function poseDe(f){
   const d=f.def, g=f.est==='golpe'&&d.golpe[f.golpe]; const p={agacha:0,dy:0,skew:0,rot:0,dx:0};
   if(f.est==='arremessado') p.rot=f.rot;
-  if(g && g.pose==='avanco'){ const q=Math.floor(f.t*g.anim[2]); if(q>=g.ativo[0]-1) p.dx=3; }
+  if(g && g.pose==='avanco'){ const q=qAnim(g.anim,f.t); if(q>=g.ativo[0]-1) p.dx=3; }
   if(d.gerado) return p;
   if(f.est==='agacha'||(f.est==='defesa'&&f.agachado)||f.est==='levanta'||(f.est==='dano'&&f.danoBaixo)) p.agacha=0.36;
   if(g){ const k=Math.min(1,f.t/((g.anim[1]/g.anim[2])||0.2));
@@ -447,7 +452,7 @@ function fisica(f,o,dt){
       if(f.est==='dano'&&f.stun>5) f.stun=0.2; } }
   if(f.est!=='preso'&&f.est!=='arremessado') f.x+=f.vx*dt;
   if(f.est==='golpe'&&!f.def.golpe[f.golpe]){ f.est='idle'; f.golpe=null; }
-  if(f.est==='golpe'){ const g=f.def.golpe[f.golpe], q=Math.floor(f.t*g.anim[2]);
+  if(f.est==='golpe'){ const g=f.def.golpe[f.golpe], q=qAnim(g.anim,f.t);
     if(g.arranque && f.y===0) f.vx = q<g.ativo[1] ? f.face*g.arranque*(q<g.ativo[0]?0.35:1) : f.vx;
     if(q>=g.ativo[0] && q<g.ativo[1]){
       if(g.proj && !f.disparou){ f.disparou=true; dispararProj(f,g.proj); f.acertou=true; }
@@ -752,7 +757,7 @@ function desenhaRastros(){
 }
 // arco do golpe (rastro do movimento)
 function desenhaArco(f){ if(f.est!=='golpe'||f.oculto) return; const g=f.def.golpe[f.golpe]; if(!g.arco||g.proj) return;
-  const q=Math.floor(f.t*g.anim[2]); if(q<g.ativo[0]||q>=g.ativo[1]+1) return;
+  const q=qAnim(g.anim,f.t); if(q<g.ativo[0]||q>=g.ativo[1]+1) return;
   const k=clamp((f.t*g.anim[2]-g.ativo[0])/Math.max(1,g.ativo[1]-g.ativo[0]),0,1), cx=telaX(f.x), cy=CHAO-Y0-f.y, R=g.alc*0.75, cor=(f.def.cores&&f.def.cores[0])||'#ffffff';
   ctx.globalAlpha=0.8*(1-k*0.6); ctx.fillStyle=cor;
   const desenhaPonto=(x,y,w)=>ctx.fillRect(Math.round(x),Math.round(y),w,1);

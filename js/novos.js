@@ -299,13 +299,13 @@ function montarNovo(id){
     agarrao:n.agarrao, esp:e, traje2:!!n.traje2, intro:!!n.intro, sucubo:!!n.sucubo, trocaNoMeio:n.trocaNoMeio, nomeTroca:n.nomeTroca};
 }
 // lutadores com folha de sprites desenhada (em vez do gerador): mesmo formato dos 5 originais
-NOVOS.lili.sprites={pasta:'lili', fw:128, fh:60, ax:64, ay:58, rosto:[59,14], arqTraje:{traje2:'gotica_'}, koGira:0,
-  anim:{idle:['idle',4,7,1],anda:['walk',4,9,1],pulo:['sobe',1,1,1],sobe:['sobe',1,1,1],desce:['desce',1,1,1],agacha:['crouch',1,1,1],
-    defesa:['guard',1,1],defesaBaixa:['guardbaixa',1,1],dano:['hurt',2,9],danoBaixo:['hurtlow',1,9],ko:['ko',3,7],caido:['caido',1,1],
-    levanta:['levanta',3,5],tonto:['tonto',2,3,1],prov:['prov1',2,3,1],provs:[['prov1',2,3,1],['prov2',2,3,1],['prov3',2,3,1]],
-    vitoria:['vitoria',4,4,1],voa:['fall',1,1],derrota:['derrota',3,2],
+NOVOS.lili.sprites={pasta:'lili', fw:128, fh:60, ax:64, ay:58, rosto:[50,11], arqTraje:{traje2:'gotica_'}, koGira:0,
+  anim:{idle:['idle',6,8,1],anda:['walk',6,11,1],pulo:['sobe',1,1,1],sobe:['sobe',1,1,1],desce:['desce',1,1,1],agacha:['crouch',1,1,1],
+    defesa:['guard',1,1],defesaBaixa:['guardbaixa',1,1],dano:['hurt',3,12],danoBaixo:['hurtlow',3,12],ko:['ko',6,10],caido:['caido',1,1],
+    levanta:['levanta',6,10],tonto:['tonto',6,7,1],prov:['prov1',6,5,1],provs:[['prov1',6,5,1],['prov2',6,5,1]],
+    vitoria:['vitoria',6,6,1],voa:['fall',1,1],derrota:['derrota',6,4],
     agarra:['agarra',1,1],agLevanta:['aglevanta',1,1],agSegura:['agsegura',1,1],agBate:['agbate',1,1],agJoga:['agjoga',1,1],agFim:['agfim',1,1]},
-  espAnim:['especial',4,10], espAtivo:[2,3], finalAnim:['final',12,1], finalTempo:1,
+  espAnim:['especial',6,12,0,[1,1,1,2,1.5,1]], espAtivo:[3,4], finalAnim:['final',24,1], finalTempo:1,
   agSeq:['agLevanta','agSegura','agBate'], agJoga:'agJoga', agFim:'agFim'};
 // Bongo refeito: 8 folhas novas (básico, socos, chutes, aéreos, defesa/dano, vitória/provocação, Bate no Peito, Rei da Selva)
 NOVOS.bongo.sprites={pasta:'bongo', fw:128, fh:84, ax:64, ay:80, rosto:[68,27], koGira:0,
@@ -327,16 +327,20 @@ NOVOS.bongo.sprites={pasta:'bongo', fw:128, fh:84, ax:64, ay:80, rosto:[68,27], 
   espAnim:['peito',4,8], espAtivo:[3,4], finalAnim:['final',12,1], finalTempo:1,
   agSeq:['agLevanta','agPrensa','agBate'], agJoga:'agJoga', agFim:'agFim',
   poses:['idle','walk','jab','gancho','martelo','chute_alto','voadora','aereo_soco','peito','final','agarra','agjoga','prov1','prov2','prov3','vitoria']};
-// Lili: chutes desenhados (folha do Leonardo)
+// Lili: 6 quadros por golpe (preparação, impacto que fica mais tempo na tela, volta)
 Object.assign(NOVOS.lili.sprites,{
-  base:{chute:{anim:['chute',4,14],ativo:[1,3],alc:44,pose:null}, aereo:{anim:['aereo2',3,12],ativo:[1,3],alc:38}},
-  dir:{chute2:{anim:['chute_alto',4,13],ativo:[1,3],alc:46,pose:null},
-    chute_frente:{anim:['voadora',4,11],ativo:[1,3],alc:38,salto:[140,-120],ar:1,pose:null,arranque:0,nome:'VOADORA ROSA'},
-    chute_baixo:{anim:['rasteira',3,11],ativo:[1,3],alc:46,pose:null},
-    chute_cima:{anim:['meialua',4,13],ativo:[1,3],alc:40,pose:null},
-    aereo_soco:{anim:['aereo_soco',3,12],ativo:[1,3],alc:34,dano:7,atord:.4,emp:80,ar:1,forte:1,pose:null,arranque:0},
-    fim:{anim:['chute_alto',4,11],ativo:[1,3],alc:46,dano:13,emp:200,pose:null,efeito:'derruba',arco:'giro',forte:1,arranque:120,nome:'COMBO LILI'}},
-  poses:['idle','walk','punch','chute','chute_alto','voadora','aereo_soco','especial','final','agarra','agjoga','prov1','prov2','prov3','vitoria','derrota']});
+  base:{soco:{anim:['jab',6,22,0,[1,1,1.6,2.2,1,1]],ativo:[2,4]}, soco2:{anim:['cruzado',6,17,0,[1,1,1.6,2.2,1,1]],ativo:[2,4]},
+    chute:{anim:['chute',6,17,0,[1,1,1.6,2.2,1,1]],ativo:[2,4],alc:44,pose:null}, aereo:{anim:['voadora',6,16,0,[1,1,1.6,2.2,1,1]],ativo:[2,4],alc:38}},
+  dir:{soco_frente:{anim:['cruzado',6,15,0,[1,1,1.6,2.2,1,1]],ativo:[2,4],alc:42,pose:null,nome:'CRUZADO FOFO'},
+    soco_baixo:{anim:['soco_baixo',6,18,0,[1,1,1.6,2.2,1,1]],ativo:[2,4],pose:null,nivel:'baixo'},
+    soco_cima:{anim:['uppercut',6,16,0,[1,1,1.6,2.2,1,1]],ativo:[2,4],pose:null},
+    chute2:{anim:['chute_alto',6,16,0,[1,1,1.6,2.2,1,1]],ativo:[2,4],alc:46,pose:null},
+    chute_frente:{anim:['voadora',6,15,0,[1,1,1.6,2.2,1,1]],ativo:[2,4],alc:38,salto:[140,-120],ar:1,pose:null,arranque:0,nome:'VOADORA ROSA'},
+    chute_baixo:{anim:['rasteira',6,15,0,[1,1,1.6,2.2,1,1]],ativo:[2,4],alc:46,pose:null},
+    chute_cima:{anim:['giro',6,15,0,[1,1,1.6,2.2,1,1]],ativo:[2,4],alc:42,pose:null,nome:'CHUTE GIRATORIO'},
+    aereo_soco:{anim:['aereo_soco',6,16,0,[1,1,1.6,2.2,1,1]],ativo:[2,4],alc:34,dano:7,atord:.4,emp:80,ar:1,forte:1,pose:null,arranque:0},
+    fim:{anim:['combo',6,13,0,[1,1,1.4,2.6,1.2,1]],ativo:[2,4],alc:46,dano:13,emp:200,pose:null,efeito:'derruba',arco:'giro',forte:1,arranque:120,nome:'COMBO LILI'}},
+  poses:['idle','walk','jab','cruzado','chute_alto','giro','voadora','aereo_soco','combo','especial','final','agarra','agjoga','prov1','prov2','vitoria','derrota']});
 // Zorginho: 11 folhas desenhadas (socos, chutes, aéreos, especiais, final, agarrão, provocações, defesa, dano e vitória)
 NOVOS.zorg.sprites={pasta:'zorg', fw:144, fh:64, ax:72, ay:60, rosto:[70,20], koGira:0,
   anim:{idle:['idle',8,6,1],anda:['walk',2,5,1],pulo:['sobe',1,1,1],sobe:['sobe',1,1,1],desce:['desce',1,1,1],agacha:['crouch',1,1,1],

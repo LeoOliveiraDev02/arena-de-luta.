@@ -1,5 +1,26 @@
 # Registro de versões
 
+## v4.10.0 — 21/12/2026 — Lili refeita com 6 quadros por golpe e tempo por quadro no motor
+
+**O que foi feito**
+- Lili refeita do zero com as 8 folhas 6x4 da ficha em PDF (`ferramentas/montar_lili6.py`). Foram 39 tiras, todas também na versão gótica.
+- Ações com 6 quadros: parado, andar, jab, cruzado, soco baixo, uppercut, chute, chute alto, rasteira, chute giratório, soco no ar, voadora, golpe final do combo, Grito Fofo, dano, tonta, queda, levantar, 2 provocações, vitória e derrota.
+- Solo Infernal com 24 quadros (era 12).
+- Agarrão com o boneco cinza apagado.
+- Movimento novo: chute giratório (para cima + chute). O fim do combo virou o soco com explosão rosa.
+- **Motor** (`js/motor.js`): tempo por quadro. A animação aceita um 5º item com o peso de cada quadro (`qAnim`). O quadro do impacto fica mais tempo na tela e a preparação é rápida, e o acerto acontece no quadro do impacto (`ativo:[2,4]`). Vale para qualquer lutador que receber pesos; os outros continuam iguais.
+- `sw.js` com os arquivos novos e versão `arena-v4.10.0`.
+
+**Antes x Depois**
+- Antes: Lili com 3 ou 4 quadros por golpe, de folhas com desenho um pouco diferente entre si; todos os quadros duravam o mesmo tempo.
+- Depois: 6 quadros por golpe, o mesmo desenho em todas as folhas, e o golpe "segura" no impacto, como nos jogos de arcade.
+
+**Grau de evolução:** médio — a Lili já estava completa, mas ficou bem mais fluida, e o motor ganhou o tempo por quadro, que serve para todos. Medido: teste de luta automático sem falha (FALHAS 0), 28 capturas da Lili no jogo sem erro e sem arquivo faltando.
+
+**Pendente**
+- Aplicar os pesos de tempo nos outros lutadores.
+- Folhas 6x4 dos outros personagens.
+
 ## v4.9.0 — 20/12/2026 — Padre e Brasa com a arte das fichas em PDF
 
 **O que foi feito**

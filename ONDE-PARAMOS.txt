@@ -1,7 +1,7 @@
 ONDE PARAMOS — Arena de Luta
 Atualizado em 2026-12-20
 
-Estado: v4.9.0 — Padre (com máscara dourada na 2ª chance) e Brasa com arte desenhada. Faltam 12 lutadores desenhados por código e o Brasa sem camisa.
+Estado: v4.10.0 — Lili refeita com folhas 6x4 (6 quadros por golpe); motor com tempo por quadro (5º item da animação). Próximo: folhas 6x4 dos outros e pesos de tempo neles.
 Decisão do Leonardo: o visual é este (sprites 16 bits). A versão 3D antiga está em legado/arena-3d/.
 
 Feito na v3.0.0 (fase 1 — menus e controles):
