@@ -38,3 +38,4 @@ As folhas da Bella são arte enviada pelo Leonardo, convertida em sprites (`asse
 - Lili (versão 6 quadros): ficha em PDF com 8 folhas 6x4 enviada por Leonardo em 21/12/2026.
 - Lili HD (DLC): folhas de teste 6x2 (parado, chute forte e faísca) enviadas por Leonardo em 21/12/2026.
 - Dino, MC Paredão, Mestre Jaguar, Dona Dita, Dr. Otávio, K-1NA, Sargento Muralha e Durango Reis: PDF único com 72 folhas enviado por Leonardo em 21/12/2026.
+- Dra. Faísca, Conde Vlad, Capitã Maré e Madame Lua: PDF com 36 folhas enviado por Leonardo em 21/12/2026.

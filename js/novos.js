@@ -507,6 +507,11 @@ NOVOS.otavio.sprites=padrao6('otavio',[83,44],'MALETADA','AUTO DE INFRACAO');
 NOVOS.k1na.sprites=padrao6('k1na',[73,43],'COTOVELADA ELETRICA','PROTOCOLO MEIA DE NATAL');
 NOVOS.muralha.sprites=padrao6('muralha',[73,39],'PAULADA NO CHAO','ZUMBA DAS QUINTAS');
 NOVOS.durango.sprites=padrao6('durango',[79,43],'TIRO DE IMPACTO','LACO TORNADO DO SERTAO');
+// os últimos 4 (PDF separado): Dra. Faísca, Conde Vlad, Capitã Maré e Madame Lua
+NOVOS.faisca.sprites=padrao6('faisca',[72,48],'UPPERCUT EXPLOSIVO','CURTO-CIRCUITO ENGARRAFADO');
+NOVOS.vlad.sprites=padrao6('vlad',[70,39],'GARRA ASCENDENTE','VALSA DO CALICE ESCARLATE');
+NOVOS.mare.sprites=padrao6('mare',[87,44],'CORTE DE SABRE','BARRIL DO PAPAGAIO BEBADO');
+NOVOS.lua.sprites=padrao6('lua',[70,46],'TAPA ESTRELADO','MERCURIO RETROGRADO');
 function montarSprite(id){ const n=NOVOS[id], s=n.sprites, dm=n.dano||1, alc=n.alc||0;
   const anim=Object.assign({idle:['idle',4,7,1],anda:['walk',4,9,1],pulo:['idle',4,10,1],dano:['hurt',2,9],ko:['hurt',2,8],agacha:['crouch',1,1,1],defesaBaixa:['crouch',1,1],levanta:['crouch',1,1],voa:['fall',1,1]},s.anim||{});
   const g={soco:{anim:['punch',4,16],ativo:[1,2],alc:38+alc,dano:5*dm,atord:.28,emp:45,arco:'reto'},

@@ -6,7 +6,8 @@ import numpy as np, glob, os, sys, json
 from PIL import Image
 from folha import tirar_soltos
 S='/home/claude/arena-de-luta._/assets/sprites/'
-FW={'lili':128,'lili_hd':320,'dino':176,'mc':176,'jaguar':176,'dita':176,'otavio':176,'k1na':176,'muralha':176,'durango':176,
+import sys
+FW_TODOS={'faisca':176,'vlad':176,'mare':176,'lua':176,'lili':128,'lili_hd':320,'dino':176,'mc':176,'jaguar':176,'dita':176,'otavio':176,'k1na':176,'muralha':176,'durango':176,
     'padre':160,'brasa':176,'bella':128,'valentina':144,'zorg':144,'barto':128,'bongo':128}
 CICLOS=('idle','tonto','guard','guardbaixa')
 LIM=38  # diferença de cor considerada "fervura" (não é movimento)
@@ -36,6 +37,7 @@ def estabilizar(qs):
         d=np.abs(q[:,:,:3].astype(int)-p[:,:,:3].astype(int)).sum(2)
         f=m&(d>0)&(d<LIM); q=q.copy(); q[f,:3]=p[f,:3]; out.append(q)
     return out
+FW={k:v for k,v in FW_TODOS.items() if not sys.argv[1:] or k in sys.argv[1:]}
 rel={}
 for pasta,fw in FW.items():
     antes=[];depois=[]
@@ -54,4 +56,4 @@ for pasta,fw in FW.items():
         Image.fromarray(np.concatenate(qs,1)).save(f)
     if antes: rel[pasta]=(round(100*np.mean(antes),1),round(100*np.mean(depois),1))
     print(pasta,rel.get(pasta),flush=True)
-json.dump(rel,open('relatorio.json','w'))
+json.dump(rel,open('relatorio_'+'_'.join(FW)+'.json' if sys.argv[1:] else 'relatorio.json','w'))

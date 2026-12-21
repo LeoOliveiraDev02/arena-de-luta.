@@ -1,5 +1,32 @@
 # Registro de versões
 
+## v4.15.0 — 21/12/2026 — Os últimos 4 com arte desenhada: elenco completo
+
+**O que foi feito**
+- PDF com 36 folhas 6x4 (9 por lutador): Dra. Faísca, Conde Vlad, Capitã Maré e Madame Lua (`ferramentas/montar_4_ultimos.py`).
+- Cada um com 41 tiras, no mesmo padrão dos oito anteriores (`padrao6`):
+  - 6 quadros por golpe, final do combo, especial, especial final de 24 quadros e segundo especial (baixo + ESP);
+  - dano, queda, agarrão, provocações, vitória e derrota.
+- Ajustes no agarrão:
+  - Faísca: o jaleco branco tem a cor do boneco, então o quadro de bater no chão usa o uppercut explosivo.
+  - Vlad: recorte mais rígido do boneco cinza.
+- Polimento (`ferramentas/polir.py`, agora aceita nomes de lutadores) passado nos quatro.
+- `sw.js` com os arquivos novos e versão `arena-v4.15.0`.
+
+**Antes x Depois**
+- Antes: 4 lutadores ainda desenhados por código.
+- Depois: todos os 25 lutadores com arte desenhada; nenhum é mais gerado por código.
+- Tremor no parado (parte do corpo que muda de cor entre quadros seguidos):
+  - faisca: 59.6% → 51.6%
+  - vlad: 80.1% → 35.4%
+  - mare: 64.9% → 49.1%
+  - lua: 59.5% → 37.8%
+
+**Grau de evolução:** grande — o elenco inteiro ficou com arte desenhada. Medido: teste de luta automático dos 4 sem falha (FALHAS 0); 28 capturas sem erro e sem arquivo faltando; a conferência no jogo mostra 0 de 25 lutadores desenhados por código.
+
+**Pendente**
+- Segunda roupa dos lutadores novos; folhas KOF 11-26 da Lili HD; HD para todos; PDF final com todas as folhas (pedido do Leonardo).
+
 ## v4.14.0 — 21/12/2026 — Polimento por código dos sprites feitos com IA
 
 **O que foi feito**
