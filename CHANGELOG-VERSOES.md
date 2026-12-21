@@ -1,5 +1,26 @@
 # Registro de versões
 
+## v4.13.0 — 21/12/2026 — 8 lutadores com arte desenhada e segundo especial
+
+**O que foi feito**
+- PDF único com 72 folhas 6x4: Dino, MC Paredão, Mestre Jaguar, Dona Dita, Dr. Otávio, K-1NA, Sargento Muralha e Durango Reis, 9 folhas cada (`ferramentas/montar_8_lutadores.py`).
+- Cada um ganhou 41 tiras com 6 quadros por golpe: parado, andar para frente e para trás, golpes em pé, agachado e no ar, final do combo, especial, dano, tonto, queda, levantar, agarrão, 2 provocações, vitória e derrota.
+- Especial final de 24 quadros e segundo especial com a folha 9.
+- O boneco cinza do agarrão foi apagado por cor. Na K-1NA, que tem camisa branca da cor do boneco, o meio do agarrão usa golpes dela.
+- **Configuração comum** `padrao6()` em `js/novos.js`, com o mesmo formato para todos e pesos de tempo (o impacto segura na tela).
+- **Motor**: segundo especial com **baixo + ESP** (`esp2`), e a CPU também usa. Tela de comandos atualizada.
+- `sw.js` com os arquivos novos e versão `arena-v4.13.0`.
+
+**Antes x Depois**
+- Antes: os 8 eram desenhados por código e tinham um especial só.
+- Depois: arte desenhada com 6 quadros por golpe, final de 24 quadros, segundo especial e pose de derrota.
+
+**Grau de evolução:** grande — 8 lutadores de uma vez saíram do desenho por código. Medido: teste de luta automático dos 8 sem falha (FALHAS 0) e 56 capturas no jogo sem erro e sem arquivo faltando.
+
+**Pendente**
+- Ainda desenhados por código (4): Lua, Maré, Vlad e Faísca.
+- Segunda roupa dos 8 (com sprite, a troca de roupa fica desligada).
+
 ## v4.12.0 — 21/12/2026 — Lili HD com as folhas KOF 01-10 (12 quadros)
 
 **O que foi feito**

@@ -477,6 +477,36 @@ NOVOS.lili_hd.sprites={pasta:'lili_hd', res:2, fw:320, fh:156, ax:160, ay:148, r
     aereo_soco:{anim:['aereo_soco',6,16,0,[1,1,1.6,2.2,1,1]],ativo:[2,4],alc:34,dano:7,atord:.4,emp:80,ar:1,forte:1,pose:null,arranque:0},
     fim:{anim:['combo',6,13,0,[1,1,1.4,2.6,1.2,1]],ativo:[2,4],alc:46,dano:13,emp:200,pose:null,efeito:'derruba',arco:'giro',forte:1,arranque:120,nome:'COMBO LILI'}},
   poses:['idle','walk','jab','chute_forte','giro','combo','especial','final','vitoria','derrota']};
+// ---------- 8 lutadores refeitos com 9 folhas 6x4 cada (PDF único): 6 quadros por golpe, final de 24 quadros e segundo especial (baixo + especial)
+function padrao6(pasta,rosto,fimNome,esp2Nome){ const P=[1,1,1.6,2.2,1,1];
+  return {pasta, fw:176, fh:96, ax:88, ay:92, rosto, koGira:0,
+    anim:{idle:['idle',6,7,1],anda:['walk',6,10,1],andaTras:['walk_tras',6,9,1],pulo:['sobe',1,1,1],sobe:['sobe',1,1,1],desce:['desce',1,1,1],agacha:['crouch',1,1,1],
+      defesa:['guard',1,1],defesaBaixa:['guardbaixa',1,1],dano:['hurt',3,12],danoBaixo:['hurtlow',3,12],ko:['ko',6,10],caido:['caido',1,1],
+      levanta:['levanta',6,10],tonto:['tonto',6,7,1],prov:['prov1',6,5,1],provs:[['prov1',6,5,1],['prov2',6,5,1]],
+      vitoria:['vitoria',6,6,1],voa:['fall',1,1],derrota:['derrota',6,4],
+      agarra:['agarra',1,1],agLevanta:['aglevanta',1,1],agSegura:['agsegura',1,1],agBate:['agbate',1,1],agJoga:['agjoga',1,1],agFim:['agfim',1,1]},
+    espAnim:['especial',6,10,0,[1,1,1,2,1.5,1]], espAtivo:[3,4], finalAnim:['final',24,1], finalTempo:1,
+    esp2Anim:['especial2',12,10,0,[1,1,1,1,1,1.6,2,2,1.4,1,1,1]], esp2:{nome:esp2Nome},
+    agSeq:['agLevanta','agSegura','agBate'], agJoga:'agJoga', agFim:'agFim',
+    base:{soco:{anim:['jab',6,20,0,P],ativo:[2,4]}, soco2:{anim:['cruzado',6,16,0,P],ativo:[2,4]},
+      chute:{anim:['chute',6,16,0,P],ativo:[2,4],pose:null}, aereo:{anim:['voadora',6,15,0,P],ativo:[2,4]}},
+    dir:{soco_frente:{anim:['cruzado',6,14,0,P],ativo:[2,4],alc:44,pose:null},
+      soco_baixo:{anim:['soco_baixo',6,17,0,P],ativo:[2,4],pose:null,nivel:'baixo'},
+      soco_cima:{anim:['uppercut',6,15,0,P],ativo:[2,4],pose:null},
+      chute2:{anim:['chute_alto',6,15,0,P],ativo:[2,4],pose:null}, chute_cima:{anim:['giro',6,14,0,P],ativo:[2,4],pose:null},
+      chute_frente:{anim:['voadora',6,14,0,P],ativo:[2,4],salto:[140,-120],ar:1,pose:null,arranque:0},
+      chute_baixo:{anim:['rasteira',6,14,0,P],ativo:[2,4],pose:null},
+      aereo_soco:{anim:['aereo_soco',6,15,0,P],ativo:[2,4],alc:36,dano:8,atord:.4,emp:90,ar:1,forte:1,pose:null,arranque:0},
+      fim:{anim:['combo',6,12,0,[1,1,1.4,2.6,1.2,1]],ativo:[2,4],alc:48,dano:14,emp:210,pose:null,efeito:'derruba',arco:'giro',forte:1,arranque:110,nome:fimNome}},
+    poses:['idle','walk','jab','cruzado','chute_alto','giro','combo','especial','especial2','final','agarra','agjoga','prov1','prov2','vitoria','derrota']}; }
+NOVOS.dino.sprites=padrao6('dino',[83,41],'CABECADA JURASSICA','FLASH DA FOTO JURASSICA');
+NOVOS.mc.sprites=padrao6('mc',[75,44],'EMPURRAO DE ONDA','LIVE DO DROP');
+NOVOS.jaguar.sprites=padrao6('jaguar',[88,41],'ARMADA FORTE','BERIMBAU TROVAO');
+NOVOS.dita.sprites=padrao6('dita',[75,52],'UPPERCUT DA VOVO','BOLO DE FUBA NO CAPRICHO');
+NOVOS.otavio.sprites=padrao6('otavio',[83,44],'MALETADA','AUTO DE INFRACAO');
+NOVOS.k1na.sprites=padrao6('k1na',[73,43],'COTOVELADA ELETRICA','PROTOCOLO MEIA DE NATAL');
+NOVOS.muralha.sprites=padrao6('muralha',[73,39],'PAULADA NO CHAO','ZUMBA DAS QUINTAS');
+NOVOS.durango.sprites=padrao6('durango',[79,43],'TIRO DE IMPACTO','LACO TORNADO DO SERTAO');
 function montarSprite(id){ const n=NOVOS[id], s=n.sprites, dm=n.dano||1, alc=n.alc||0;
   const anim=Object.assign({idle:['idle',4,7,1],anda:['walk',4,9,1],pulo:['idle',4,10,1],dano:['hurt',2,9],ko:['hurt',2,8],agacha:['crouch',1,1,1],defesaBaixa:['crouch',1,1],levanta:['crouch',1,1],voa:['fall',1,1]},s.anim||{});
   const g={soco:{anim:['punch',4,16],ativo:[1,2],alc:38+alc,dano:5*dm,atord:.28,emp:45,arco:'reto'},
@@ -490,6 +520,7 @@ function montarSprite(id){ const n=NOVOS[id], s=n.sprites, dm=n.dano||1, alc=n.a
         : {anim:ea,ativo:s.espAtivo||[1,3],alc:46+alc,dano:e.dano,atord:e.atord,emp:170,esp:1,forte:1,arranque:e.arranque,efeito:e.efeito,arco:'giro'};
   if(e.tipo==='salto') Object.assign(g.esp,{salto:e.salto,ar:1,arranque:0,alc:40+alc});
   if(s.finalAnim) g.final={anim:s.finalAnim,ativo:[0,0],alc:0,dano:0,atord:0,emp:0};
+  if(s.esp2) g.esp2={anim:s.esp2Anim,ativo:[5,9],alc:58+alc,dano:15*dm,atord:.8,emp:220,esp:1,forte:1,efeito:'derruba',arco:'giro',arranque:50,nome:s.esp2.nome};
   return {nome:n.nome,nomeCompleto:n.nomeCompleto,titulo:n.titulo,estilo:n.estilo,cores:n.cores,moldura:n.moldura,
     pasta:s.pasta,fw:s.fw,fh:s.fh,ax:s.ax,ay:s.ay,res:s.res,nat:1,rosto:s.rosto,vel:n.vel,pulo:n.pulo,koGira:s.koGira===0?0:1,arqTraje:s.arqTraje,arqTrajeSo:s.arqTrajeSo,traje2:!!(s.arqTraje&&s.arqTraje.traje2),
     anim, golpe:g, agSeq:s.agSeq, agJoga:s.agJoga, agFim:s.agFim, finalTempo:s.finalTempo,

@@ -260,7 +260,10 @@ function especial(f){
   if(estado!=='luta'||!livre(f)) return false;
   const gratis = f.escolha==='passiva'&&f.def.passiva.id==='copia'&&f.p.copia;
   if(!gratis){ if(f.poder<NIVEL) return false; f.poder-=NIVEL; } else { f.p.copia=false; f.p.copiaForte=true; flutSobre(f,'COPIADO!','#3af0ff'); }
-  f.tiro=null; return iniciarGolpe(f,'esp');
+  f.tiro=null;
+  // segundo especial: baixo + especial (a CPU sorteia)
+  if(f.def.golpe.esp2 && (f===P1 ? dirP1()==='baixo' : Math.random()<0.35)){ flutSobre(f,f.def.golpe.esp2.nome,'#ffd21a'); return iniciarGolpe(f,'esp2'); }
+  return iniciarGolpe(f,'esp');
 }
 function especialFinal(f){
   if(estado!=='luta'||f.escolha!=='final'||f.poder<PODER_MAX||!(f.est==='idle'||f.est==='anda'||f.est==='agacha')) return false;

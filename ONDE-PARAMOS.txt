@@ -1,7 +1,7 @@
 ONDE PARAMOS — Arena de Luta
 Atualizado em 2026-12-20
 
-Estado: v4.12.0 — Lili HD (DLC) com folhas KOF 01-10 de 12 quadros. Faltam as folhas 11-26.
+Estado: v4.13.0 — Dino, MC, Jaguar, Dita, Otávio, K-1NA, Muralha e Durango com arte 6x4 e segundo especial (baixo + ESP). Faltam Lua, Maré, Vlad e Faísca, e as folhas KOF 11-26 da Lili HD.
 Decisão do Leonardo: o visual é este (sprites 16 bits). A versão 3D antiga está em legado/arena-3d/.
 
 Feito na v3.0.0 (fase 1 — menus e controles):
