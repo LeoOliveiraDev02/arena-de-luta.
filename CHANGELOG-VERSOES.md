@@ -1,5 +1,39 @@
 # Registro de versões
 
+## v4.14.0 — 21/12/2026 — Polimento por código dos sprites feitos com IA
+
+**O que foi feito**
+- Novo `ferramentas/polir.py`, passado em todos os 17 lutadores com arte de IA (inclusive roupas alternativas e Lili HD). Ele faz três coisas:
+  1. alinha os pés nos ciclos de parado, tonto e defesa pelo primeiro quadro;
+  2. segura a cor dos pixels que só "fervem" entre quadros seguidos (mudança de cor pequena, sem movimento de verdade);
+  3. tira pontinhos soltos.
+- Depois de rodar um script `montar_*.py`, é preciso rodar o `polir.py` de novo.
+- `sw.js` com versão `arena-v4.14.0`.
+
+**Antes x Depois** (parte do corpo que muda de cor entre quadros seguidos no parado; quanto menor, menos o desenho "treme")
+  - lili: 72.7% → 54.3%
+  - lili_hd: 72.0% → 64.2%
+  - dino: 88.2% → 45.8%
+  - mc: 70.1% → 47.7%
+  - jaguar: 86.3% → 63.3%
+  - dita: 65.2% → 51.2%
+  - otavio: 82.6% → 49.2%
+  - k1na: 60.4% → 33.2%
+  - muralha: 52.8% → 24.0%
+  - durango: 58.1% → 30.5%
+  - padre: 77.1% → 68.8%
+  - brasa: 14.7% → 13.0%
+  - bella: 83.5% → 68.5%
+  - valentina: 35.0% → 10.9%
+  - zorg: 86.1% → 56.6%
+  - barto: 56.4% → 43.7%
+  - bongo: 67.1% → 35.0%
+
+**Grau de evolução:** médio — o desenho ficou visivelmente mais estável em movimento, sem arte nova. Medido: a tabela acima; teste de luta automático sem falha (FALHAS 0) e DLC sem erro.
+
+**Pendente**
+- HD para todos os lutadores; ritmo dos golpes com base em dados de quadros.
+
 ## v4.13.0 — 21/12/2026 — 8 lutadores com arte desenhada e segundo especial
 
 **O que foi feito**
