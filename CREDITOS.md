@@ -21,3 +21,6 @@ Os sprites da Lili (`assets/sprites/lili/`) foram feitos a partir da folha de ar
 
 ## Bongo (v4.3.0)
 A folha do Bongo foi gerada com o gerador de imagem do Figma (conta do Leonardo) e convertida em sprites (`assets/sprites/bongo/`).
+
+## Barto (v4.4.0)
+As folhas do Barto e os chutes da Lili são arte enviada pelo Leonardo, convertida em sprites (`assets/sprites/barto/`, `assets/sprites/lili/`).

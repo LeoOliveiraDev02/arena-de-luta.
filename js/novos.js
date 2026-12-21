@@ -300,19 +300,52 @@ function montarNovo(id){
 }
 // lutadores com folha de sprites desenhada (em vez do gerador): mesmo formato dos 5 originais
 NOVOS.lili.sprites={pasta:'lili', fw:96, fh:60, ax:48, ay:58, rosto:[43,14], arqTraje:{traje2:'gotica_'}};
-NOVOS.bongo.sprites={pasta:'bongo', fw:96, fh:60, ax:48, ay:58, rosto:[52,7]};
+NOVOS.bongo.sprites={pasta:'bongo', fw:112, fh:60, ax:48, ay:58, rosto:[52,7]};
+// Lili: chutes desenhados (folha do Leonardo)
+Object.assign(NOVOS.lili.sprites,{
+  base:{chute:{anim:['chute',4,14],ativo:[1,3],alc:44,pose:null}, aereo:{anim:['voadora',4,12],ativo:[1,3],alc:38}},
+  dir:{chute2:{anim:['chute_alto',4,13],ativo:[1,3],alc:46,pose:null},
+    chute_frente:{anim:['voadora',4,11],ativo:[1,3],alc:38,salto:[140,-120],ar:1,pose:null,arranque:0,nome:'VOADORA ROSA'},
+    chute_baixo:{anim:['rasteira',3,11],ativo:[1,3],alc:46,pose:null},
+    chute_cima:{anim:['meialua',4,13],ativo:[1,3],alc:40,pose:null},
+    fim:{anim:['chute_alto',4,11],ativo:[1,3],alc:46,dano:13,emp:200,pose:null,efeito:'derruba',arco:'giro',forte:1,arranque:120,nome:'COMBO LILI'}},
+  poses:['idle','walk','punch','chute','chute_alto','voadora','rasteira','meialua','hurt']});
+// Barto: folhas desenhadas (golpes, agarrão, especial e final)
+NOVOS.barto.sprites={pasta:'barto', fw:128, fh:76, ax:64, ay:72, rosto:[58,17], koGira:0,
+  anim:{idle:['idle',2,3,1],anda:['walk',2,6,1],pulo:['sobe',1,1,1],sobe:['sobe',1,1,1],desce:['desce',1,1,1],agacha:['crouch',1,1,1],
+    defesa:['guard',1,1],defesaBaixa:['guardbaixa',1,1],dano:['hurt',1,9],danoBaixo:['hurtlow',1,9],ko:['ko',2,6],caido:['caido',1,1],
+    levanta:['levanta',1,1],tonto:['tonto',1,2,1],prov:['prov',2,3,1],vitoria:['vitoria',1,1,1],voa:['fall',1,1],
+    agBate:['agbate',1,1],agJoga:['agjoga',1,1],agarra:['agarra',1,1]},
+  base:{soco:{anim:['jab',3,16],ativo:[1,3],nome:'DIRETO DO CHEF'}, soco2:{anim:['frigideirada',3,13],ativo:[1,3],alc:48,nome:'FRIGIDEIRADA'},
+    chute:{anim:['chute',3,12],ativo:[1,3],pose:null}, aereo:{anim:['voadora',3,12],ativo:[1,3]}},
+  dir:{soco_frente:{anim:['rolo',3,12],ativo:[1,3],alc:50,pose:null,nome:'ROLO DE MASSA'},
+    soco_baixo:{anim:['panelada',3,12],ativo:[1,3],pose:null,nome:'PANELADA BAIXA'},
+    soco_cima:{anim:['frigideira_cima',3,12],ativo:[1,3],pose:null},
+    chute2:{anim:['chute_alto',3,12],ativo:[1,3],pose:null}, chute_cima:{anim:['chute_alto',3,12],ativo:[1,3],pose:null},
+    chute_frente:{anim:['voadora',3,11],ativo:[1,3],salto:[140,-120],ar:1,pose:null,arranque:0},
+    chute_baixo:{anim:['rasteira',3,11],ativo:[1,3],pose:null},
+    fim:{anim:['rolo_cima',3,10],ativo:[1,3],alc:50,dano:14,emp:200,pose:null,efeito:'derruba',arco:'giro',forte:1,arranque:140,nome:'ROLO DA MAMMA'}},
+  espAnim:['giro',4,11], espAtivo:[1,4], finalAnim:['final',3,1],
+  agSeq:['soco2','chute','agBate'], agJoga:'agJoga',
+  poses:['idle','walk','jab','frigideirada','rolo','chute_alto','giro','final','agarra','prov','vitoria']};
 function montarSprite(id){ const n=NOVOS[id], s=n.sprites, dm=n.dano||1, alc=n.alc||0;
-  return {nome:n.nome,nomeCompleto:n.nomeCompleto,titulo:n.titulo,estilo:n.estilo,cores:n.cores,moldura:n.moldura,
-    pasta:s.pasta,fw:s.fw,fh:s.fh,ax:s.ax,ay:s.ay,nat:1,rosto:s.rosto,vel:n.vel,pulo:n.pulo,koGira:1,arqTraje:s.arqTraje,traje2:!!(s.arqTraje&&s.arqTraje.traje2),
-    anim:{idle:['idle',4,7,1],anda:['walk',4,9,1],pulo:['idle',4,10,1],dano:['hurt',2,9],ko:['hurt',2,8],agacha:['crouch',1,1,1],defesaBaixa:['crouch',1,1],levanta:['crouch',1,1],voa:['fall',1,1]},
-    golpe:{soco:{anim:['punch',4,16],ativo:[1,2],alc:38+alc,dano:5*dm,atord:.28,emp:45,arco:'reto'},
+  const anim=Object.assign({idle:['idle',4,7,1],anda:['walk',4,9,1],pulo:['idle',4,10,1],dano:['hurt',2,9],ko:['hurt',2,8],agacha:['crouch',1,1,1],defesaBaixa:['crouch',1,1],levanta:['crouch',1,1],voa:['fall',1,1]},s.anim||{});
+  const g={soco:{anim:['punch',4,16],ativo:[1,2],alc:38+alc,dano:5*dm,atord:.28,emp:45,arco:'reto'},
       soco2:{anim:['punch',4,13],ativo:[2,3],alc:42+alc,dano:7*dm,atord:.34,emp:80,forte:1,arco:'reto'},
       chute:{anim:['punch',4,12],ativo:[2,3],alc:42,dano:8*dm,atord:.4,emp:95,forte:1,pose:'avanco',arco:'reto'},
-      aereo:{anim:['punch',4,14],ativo:[1,3],alc:34,dano:7*dm,atord:.4,emp:80,ar:1,forte:1},
-      esp:{anim:['punch',4,12],ativo:[2,3],alc:0,dano:0,atord:0,emp:0,esp:1,proj:n.esp}},
-    poses:['idle','walk','punch','hurt','fall','crouch'], ficha:n.ficha, historia:n.historia, frases:n.frases, final:n.final, passiva:n.passiva,
-    agarrao:n.agarrao, esp:n.esp, trocaNoMeio:n.trocaNoMeio, nomeTroca:n.nomeTroca};
+      aereo:{anim:['punch',4,14],ativo:[1,3],alc:34,dano:7*dm,atord:.4,emp:80,ar:1,forte:1}};
+  for(const k in (s.base||{})) g[k]=Object.assign({},g[k]||{},s.base[k]);
+  // especial conforme o tipo (projétil ou investida), com a animação da folha se houver
+  const e=n.esp, ea=s.espAnim||g.soco2.anim;
+  g.esp = e.tipo==='projetil' ? {anim:s.espAnim||['punch',4,12],ativo:[2,3],alc:0,dano:0,atord:0,emp:0,esp:1,proj:e}
+        : {anim:ea,ativo:s.espAtivo||[1,3],alc:46+alc,dano:e.dano,atord:e.atord,emp:170,esp:1,forte:1,arranque:e.arranque,efeito:e.efeito,arco:'giro'};
+  if(s.finalAnim) g.final={anim:s.finalAnim,ativo:[0,0],alc:0,dano:0,atord:0,emp:0};
+  return {nome:n.nome,nomeCompleto:n.nomeCompleto,titulo:n.titulo,estilo:n.estilo,cores:n.cores,moldura:n.moldura,
+    pasta:s.pasta,fw:s.fw,fh:s.fh,ax:s.ax,ay:s.ay,nat:1,rosto:s.rosto,vel:n.vel,pulo:n.pulo,koGira:s.koGira===0?0:1,arqTraje:s.arqTraje,traje2:!!(s.arqTraje&&s.arqTraje.traje2),
+    anim, golpe:g, agSeq:s.agSeq, agJoga:s.agJoga,
+    poses:s.poses||['idle','walk','punch','hurt','fall','crouch'], ficha:n.ficha, historia:n.historia, frases:n.frases, final:n.final, passiva:n.passiva,
+    agarrao:n.agarrao, esp:e, trocaNoMeio:n.trocaNoMeio, nomeTroca:n.nomeTroca};
 }
 for(const id of ORDEM_NOVOS){ LUTADORES[id]=NOVOS[id].sprites?montarSprite(id):montarNovo(id); ORDEM.push(id); }
-for(const id of ORDEM_NOVOS) if(NOVOS[id].sprites) golpesDirecionais(id,{fim:{anim:['punch',4,10],ativo:[2,3],dano:13*(NOVOS[id].dano||1),emp:200,pose:'avanco',efeito:'derruba',arco:'giro',forte:1,arranque:150,nome:'COMBO '+NOVOS[id].nome}});
+for(const id of ORDEM_NOVOS) if(NOVOS[id].sprites) golpesDirecionais(id,Object.assign({fim:{anim:['punch',4,10],ativo:[2,3],dano:13*(NOVOS[id].dano||1),emp:200,pose:'avanco',efeito:'derruba',arco:'giro',forte:1,arranque:150,nome:'COMBO '+NOVOS[id].nome}},NOVOS[id].sprites.dir||{}));
 Object.assign(CONVERSAS,CONVERSAS_NOVAS);

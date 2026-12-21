@@ -1,5 +1,29 @@
 # Registro de versões
 
+## v4.4.0 (2026-12-20): Barto desenhado, chutes da Lili e contorno do Bongo
+**O que foi feito**
+- Barto com sprites desenhados a partir das 5 folhas do Leonardo (30 poses, golpes, agarrão, especial e final): 39 quadros em `assets/sprites/barto/` (128x76, ~52 px de altura)
+  - Golpes: direto, frigideirada, rolo de massa (frente), panelada baixa, frigideira para cima, chute, chute alto, voadora, rasteira e o combo final "ROLO DA MAMMA"
+  - Defesa em pé e agachado, dano alto e baixo, queda, caído, tonto, provocação (frigideira em chamas), vitória
+  - Agarrão em 3 tempos com quadros próprios: avança, frigideirada, chute, esmaga no chão e arremessa por cima do ombro
+  - Especial "Frigideirada Giratória" com o giro de fogo; final "Banquete do Caos" com preparação, comida voando e explosão
+- Lili: 5 tiras de chute novas (chute, chute alto, voadora, rasteira, meia-lua), também na roupa gótica (cores tiradas das folhas que já existiam)
+- Bongo: contorno escuro desenhado de volta (tinha sumido no recorte) e quadro 112 px de largura para o rastro do gancho não ficar cortado
+- Motor: `montarSprite()` aceita animações, golpes, agarrão (`agSeq`/`agJoga`), especial por tipo e final em quadros; o final avança quadro a quadro (`finalQ`)
+- Ferramentas: `ferramentas/folha.py` (fundo branco, halo do JPEG, fundo preso dentro de anéis, redução, paleta única, contorno), `recortar_folhas_barto.py` (tira os textos "FRAME" e o boneco roxo do agarrão), `montar_barto_lili.py`
+- sw.js arena-v4.4.0 (+41 arquivos); APK 4.4.0 (versionCode 11)
+
+**Antes x Depois**
+- Barto: antes montado por código; depois desenhado, com 31 animações próprias.
+- Lili: antes chutava com os quadros de soco; depois tem chutes de verdade.
+- Bongo: antes sem contorno e com o rastro do gancho cortado; depois com contorno e rastro inteiro.
+
+**Grau de evolução: grande.** Primeiro lutador novo com agarrão, especial e final desenhados quadro a quadro. Teste automático com todos os golpes (Barto, Lili e Bongo): 0 falhas.
+
+**Pendente**
+- 2ª roupa do Barto e do Bongo com sprites
+- Lili ainda sem quadros próprios de pulo, defesa, KO, vitória e provocação
+
 ## v4.3.0 (2026-12-20): Bongo com sprites desenhados
 **O que foi feito**
 - Folha de 16 quadros do Bongo gerada no Figma (gerador de imagem, plano Starter gratuito do Leonardo, 1 imagem) e convertida em sprites, como a Lili

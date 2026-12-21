@@ -164,7 +164,7 @@ function quadroDe(f){
     case 'agacha': q = d.anim.agacha ? q%n : 0; break;
     case 'preso': case 'arremessado': q = Math.min(n-1,Math.floor(f.hitT*fps)); break;
     case 'agarra': q = f.agAnim ? Math.min(n-1,Math.floor((f.agT||0)/0.26*n)) : Math.min(n-1,Math.floor(f.t*fps)); break;
-    case 'final': q = Math.floor(f.t*fps*1.6)%n; break;
+    case 'final': q = (f.golpe==='final') ? Math.min(n-1,f.finalQ||0) : Math.floor(f.t*fps*1.6)%n; break;
     case 'provoca': case 'reza': q = d.anim.prov ? q%n : Math.floor(f.t*fps*1.8)%n; break;
     case 'tonto': q = Math.floor(f.t*(d.anim.tonto?fps:3))%n; break;
     case 'ar': if(d.puloPorVel) q = f.vy<-60?1:(f.vy<60?2:3); else q = repete ? q%n : Math.min(n-1,q); break;
@@ -251,7 +251,7 @@ function especial(f){
 function especialFinal(f){
   if(estado!=='luta'||f.escolha!=='final'||f.poder<PODER_MAX||!(f.est==='idle'||f.est==='anda'||f.est==='agacha')) return false;
   const o=f===P1?P2:P1; if(o.oculto) { f.poder=0; fala(f,f.def.final.nome); return true; }
-  f.poder=0; f.est='final'; f.golpe='soco'; f.t=0; f.vx=0;
+  f.poder=0; f.est='final'; f.golpe=f.def.golpe.final?'final':'soco'; f.finalQ=0; f.t=0; f.vx=0;
   cine={f, o, t:0, golpes:0}; bip('final'); flash=0.15; return true;
 }
 const TEMA_ANIM={socos:['soco','soco2','chute'], padrao:['soco','soco2','chute']};
@@ -502,7 +502,7 @@ function passoTrocas(f){ if(f.def.trocaNoMeio && f.escolha!=='passiva' && f.traj
 
 // ---------- agarrão animado: puxa, 3 golpes de verdade, arremesso por cima do ombro
 function passoAgarrao(f,o,dt){
-  const T=f.t, seq=(f.def.gerado?['soco','soco2','gancho']:['soco','soco2','chute']);
+  const T=f.t, seq=f.def.agSeq||(f.def.gerado?['soco','soco2','gancho']:['soco','soco2','chute']);
   const alvoX=f.x+f.face*(f.def.gerado?22:24);
   if(T<0.25){ o.x+=(alvoX-o.x)*Math.min(1,dt*14); f.agAnim=null; return; }
   if(T<1.0){ const i=Math.min(2,Math.floor((T-0.25)/0.25)), ini=0.25+i*0.25;
@@ -513,7 +513,7 @@ function passoAgarrao(f,o,dt){
       if(o.vida<=0){ nocaute(f,o); f.est='idle'; return; } }
     return; }
   if(T<1.5){ // arremesso
-    f.agAnim=f.def.gerado?'arremessa':'chute'; f.agT=T-1.0;
+    f.agAnim=f.def.agJoga||(f.def.gerado?'arremessa':'chute'); f.agT=T-1.0;
     if(o.est!=='arremessado'){ o.est='arremessado'; o.hitT=0; bip('arremesso'); }
     const k=(T-1.0)/0.5, ini=f.x+f.face*22, fimX=f.x-f.face*36;
     o.x=ini+(fimX-ini)*k; o.y=Math.sin(k*Math.PI)*44; o.rot=-f.face*k*Math.PI*0.95; return; }
@@ -535,7 +535,7 @@ function passoFinal(dt){
   if(c.t<0.9) return;
   if(c.t<1.05){ const alvo=o.x-f.face*28; f.x+= (alvo-f.x)*Math.min(1,dt*18); rastros.push({id:f.img,...quadroDe(f),x:f.x,y:f.y,face:f.face,t:0,cor:f.def.final.cor}); return; }
   const n=Math.floor((c.t-1.05)/0.13);
-  if(n>c.golpes && c.golpes<6){ c.golpes=n; const ult=c.golpes>=6; f.golpe=ult?'chute':(c.golpes%2?'soco2':'soco'); f.t=0;
+  if(n>c.golpes && c.golpes<6){ c.golpes=n; const ult=c.golpes>=6; f.golpe=ult?'chute':(c.golpes%2?'soco2':'soco'); if(f.def.golpe.final){ f.golpe='final'; f.finalQ=ult?2:1; } f.t=0;
     rastros.push({id:f.img,...quadroDe(f),x:f.x,y:f.y,face:f.face,t:0,cor:f.def.final.cor});
     const px=o.x-f.face*6, py=CHAO-26-Math.random()*10;
     if(o.est!=='ko'){ o.est='dano'; o.stun=ult?1.0:0.5; o.t=0; o.vx=0; }
