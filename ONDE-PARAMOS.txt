@@ -1,7 +1,7 @@
 ONDE PARAMOS — Arena de Luta
 Atualizado em 2026-12-20
 
-Estado: v4.8.0 — Lili e Valentina completas (inclui derrota e súcubo com asas), agarrão novo da Bella, estado "derrota" no fim do round. Falta: 2ª roupa de Barto/Bongo/Zorg/Valentina/Bella e derrota dos outros.
+Estado: v4.9.0 — Padre (com máscara dourada na 2ª chance) e Brasa com arte desenhada. Faltam 12 lutadores desenhados por código e o Brasa sem camisa.
 Decisão do Leonardo: o visual é este (sprites 16 bits). A versão 3D antiga está em legado/arena-3d/.
 
 Feito na v3.0.0 (fase 1 — menus e controles):

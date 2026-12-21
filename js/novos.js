@@ -411,6 +411,46 @@ NOVOS.barto.sprites={pasta:'barto', fw:128, fh:76, ax:64, ay:72, rosto:[51,25], 
   espAnim:['giro',4,11], espAtivo:[1,4], finalAnim:['final',3,1],
   agSeq:['soco2','chute','agBate'], agJoga:'agJoga',
   poses:['idle','walk','jab','frigideirada','rolo','chute_alto','giro','final','agarra','prov','vitoria']};
+// Padre Ernesto / Fray Trovão: 9 folhas da ficha em PDF (base, socos, chutes, provocação/vitória/nocaute, agarrão da cruz, Bênção Voadora, Fé Inabalável, Juízo Final, máscara dourada)
+NOVOS.padre.sprites={pasta:'padre', fw:160, fh:88, ax:80, ay:84, rosto:[67,34], koGira:0, arqTraje:{traje2:'d_'},
+  anim:{idle:['idle',4,5,1],anda:['walk',4,8,1],pulo:['sobe',1,1,1],sobe:['sobe',1,1,1],desce:['desce',1,1,1],agacha:['crouch',1,1,1],
+    defesa:['guard',1,1],defesaBaixa:['guardbaixa',1,1],dano:['hurt',1,9],ko:['ko',2,6],caido:['caido',1,1],levanta:['levanta',2,4],
+    tonto:['tonto',2,3,1],prov:['prov1',2,3,1],provs:[['prov1',2,3,1],['prov2',2,3,1]],vitoria:['vitoria',4,3,1],voa:['fall',1,1],
+    derrota:['derrota',2,1],reza:['reza',4,5,1],
+    agarra:['agarra',1,1],agPuxa:['agpuxa',1,1],agCruz:['agcruz',1,1],agDesce:['agdesce',1,1],agJoga:['agjoga',1,1],agFim:['agfim',1,1]},
+  base:{soco:{anim:['jab',3,15],ativo:[1,3]}, soco2:{anim:['soco2',3,12],ativo:[1,3]},
+    chute:{anim:['chute',3,12],ativo:[1,3],pose:null}, aereo:{anim:['aereo',3,12],ativo:[1,3]}},
+  dir:{soco_frente:{anim:['gancho',3,11],ativo:[1,3],alc:46,pose:null,nome:'GANCHO DO TROVAO'},
+    soco_baixo:{anim:['soco_baixo',3,12],ativo:[1,3],pose:null,nivel:'baixo'},
+    soco_cima:{anim:['uppercut',3,12],ativo:[1,3],pose:null},
+    chute2:{anim:['chute2',3,12],ativo:[1,3],pose:null}, chute_cima:{anim:['chute_alto',3,12],ativo:[1,3],pose:null},
+    chute_frente:{anim:['voadora',3,11],ativo:[1,3],salto:[140,-120],ar:1,pose:null,arranque:0},
+    chute_baixo:{anim:['rasteira',3,11],ativo:[1,3],pose:null},
+    aereo_soco:{anim:['aereo_soco',3,12],ativo:[1,3],alc:36,dano:8,atord:.4,emp:90,ar:1,forte:1,pose:null,arranque:0},
+    fim:{anim:['giro',3,10],ativo:[1,3],alc:46,dano:14,emp:210,pose:null,efeito:'derruba',arco:'giro',forte:1,arranque:110,nome:'CHUTE DO TROVAO'}},
+  espAnim:['bencao',4,8], espAtivo:[1,4], finalAnim:['final',12,1], finalTempo:1,
+  agSeq:['agPuxa','agCruz','agDesce'], agJoga:'agJoga', agFim:'agFim',
+  poses:['idle','walk','jab','gancho','giro','voadora','bencao','final','agarra','agcruz','agjoga','prov1','prov2','vitoria','reza','derrota']};
+// Tenente Brasa: 10 folhas da ficha em PDF (base, socos, chutes, extras, provocação/vitória/nocaute, agarrões, Jato de Mangueira, Machado Giratório, Adrenalina, Resgate Total)
+NOVOS.brasa.sprites={pasta:'brasa', fw:176, fh:92, ax:88, ay:88, rosto:[74,36], koGira:0,
+  anim:{idle:['idle',4,3,1],anda:['walk',2,6,1],pulo:['sobe',1,1,1],sobe:['sobe',1,1,1],desce:['desce',1,1,1],agacha:['crouch',1,1,1],
+    defesa:['guard',1,1],defesaBaixa:['guardbaixa',1,1],dano:['hurt',1,9],ko:['ko',2,6],caido:['caido',1,1],levanta:['levanta',2,4],
+    tonto:['tonto',2,3,1],prov:['prov1',2,3,1],provs:[['prov1',2,3,1],['prov2',2,3,1]],vitoria:['vitoria',4,3,1],voa:['fall',1,1],
+    derrota:['derrota',2,1],
+    agarra:['agarra',1,1],agOmbro:['agombro',1,1],agGira:['aggira',1,1],agGira2:['aggira2',1,1],agJoga:['agjoga',1,1],agFim:['agfim',1,1]},
+  base:{soco:{anim:['jab',3,15],ativo:[1,3]}, soco2:{anim:['soco2',3,12],ativo:[1,3]},
+    chute:{anim:['chute',3,12],ativo:[1,3],pose:null}, aereo:{anim:['aereo',3,12],ativo:[1,3]}},
+  dir:{soco_frente:{anim:['ombrada',3,11],ativo:[1,3],alc:46,pose:null,arranque:150,nome:'OMBRADA DE RESGATE'},
+    soco_baixo:{anim:['soco_baixo',3,12],ativo:[1,3],pose:null,nivel:'baixo'},
+    soco_cima:{anim:['machado_cima',3,11],ativo:[1,3],alc:44,pose:null,nome:'MACHADO ANTIAEREO'},
+    chute2:{anim:['chute2',3,12],ativo:[1,3],pose:null}, chute_cima:{anim:['chute_alto',3,12],ativo:[1,3],pose:null},
+    chute_frente:{anim:['voadora',3,11],ativo:[1,3],salto:[140,-120],ar:1,pose:null,arranque:0},
+    chute_baixo:{anim:['rasteira',3,11],ativo:[1,3],pose:null},
+    aereo_soco:{anim:['aereo_soco',3,12],ativo:[1,3],alc:36,dano:8,atord:.4,emp:90,ar:1,forte:1,pose:null,arranque:0},
+    fim:{anim:['tornado',4,10],ativo:[1,4],alc:50,dano:15,emp:220,pose:null,efeito:'derruba',arco:'giro',forte:1,arranque:60,nome:'MACHADO GIRATORIO'}},
+  espAnim:['jato',4,10], espAtivo:[1,2], finalAnim:['final',12,1], finalTempo:1,
+  agSeq:['agOmbro','agGira','agGira2'], agJoga:'agJoga', agFim:'agFim',
+  poses:['idle','walk','jab','ombrada','machado_cima','tornado','jato','final','agarra','agjoga','prov1','prov2','vitoria','derrota']};
 function montarSprite(id){ const n=NOVOS[id], s=n.sprites, dm=n.dano||1, alc=n.alc||0;
   const anim=Object.assign({idle:['idle',4,7,1],anda:['walk',4,9,1],pulo:['idle',4,10,1],dano:['hurt',2,9],ko:['hurt',2,8],agacha:['crouch',1,1,1],defesaBaixa:['crouch',1,1],levanta:['crouch',1,1],voa:['fall',1,1]},s.anim||{});
   const g={soco:{anim:['punch',4,16],ativo:[1,2],alc:38+alc,dano:5*dm,atord:.28,emp:45,arco:'reto'},
@@ -422,6 +462,7 @@ function montarSprite(id){ const n=NOVOS[id], s=n.sprites, dm=n.dano||1, alc=n.a
   const e=n.esp, ea=s.espAnim||g.soco2.anim;
   g.esp = e.tipo==='projetil' ? {anim:s.espAnim||['punch',4,12],ativo:s.espAtivo||[2,3],alc:0,dano:0,atord:0,emp:0,esp:1,proj:e}
         : {anim:ea,ativo:s.espAtivo||[1,3],alc:46+alc,dano:e.dano,atord:e.atord,emp:170,esp:1,forte:1,arranque:e.arranque,efeito:e.efeito,arco:'giro'};
+  if(e.tipo==='salto') Object.assign(g.esp,{salto:e.salto,ar:1,arranque:0,alc:40+alc});
   if(s.finalAnim) g.final={anim:s.finalAnim,ativo:[0,0],alc:0,dano:0,atord:0,emp:0};
   return {nome:n.nome,nomeCompleto:n.nomeCompleto,titulo:n.titulo,estilo:n.estilo,cores:n.cores,moldura:n.moldura,
     pasta:s.pasta,fw:s.fw,fh:s.fh,ax:s.ax,ay:s.ay,nat:1,rosto:s.rosto,vel:n.vel,pulo:n.pulo,koGira:s.koGira===0?0:1,arqTraje:s.arqTraje,arqTrajeSo:s.arqTrajeSo,traje2:!!(s.arqTraje&&s.arqTraje.traje2),

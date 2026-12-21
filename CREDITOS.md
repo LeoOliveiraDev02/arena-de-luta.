@@ -34,3 +34,4 @@ As folhas da Valentina (normal e súcubo) são arte enviada pelo Leonardo, conve
 ## Bella (v4.7.0)
 As folhas da Bella são arte enviada pelo Leonardo, convertida em sprites (`assets/sprites/bella/`).
 - Folhas enviadas por Leonardo em 20/12/2026: Lili (pulo, defesa, derrota, vitória, provocações, agarrão, especial, final), Valentina (agarrão, defesa, derrota, vitória, socos e chutes da súcubo) e agarrão da Bella.
+- Padre Ernesto / Fray Trovão e Tenente Brasa: fichas de sprites em PDF enviadas por Leonardo em 20/12/2026 (folhas 4x4, fundo preto).

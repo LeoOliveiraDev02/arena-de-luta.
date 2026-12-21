@@ -152,6 +152,7 @@ function specDe(f){
     case 'agacha': return A.agacha || A.idle;
     case 'defesa': return f.agachado ? (A.defesaBaixa||A.idle) : (A.defesa||A.idle);
     case 'dano': case 'preso': case 'arremessado': return (f.danoBaixo&&A.danoBaixo) || A.dano;
+    case 'reza': if(A.reza) return A.reza;
     case 'provoca': case 'reza': return (f.est==='provoca'&&f.provAnim) || A.prov || A.idle;
     case 'vitoria': return A.vitoria || A.idle;
     case 'derrota': return A.derrota || A.caido || A.ko;

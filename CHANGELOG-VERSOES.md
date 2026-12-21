@@ -1,5 +1,34 @@
 # Registro de versões
 
+## v4.9.0 — 20/12/2026 — Padre e Brasa com a arte das fichas em PDF
+
+**O que foi feito**
+- Imagens tiradas das 2 fichas em PDF: 9 folhas do Padre e 10 do Brasa. Recorte e montagem em `ferramentas/montar_padre_brasa.py`.
+- **Padre Ernesto / Fray Trovão** (39 tiras):
+  - parado, andar, pulo, defesa, dano, nocaute, levantar, tonto, 2 provocações, vitória e derrota (máscara torta);
+  - socos (jab, cruzado, Gancho do Trovão, baixo, uppercut, no ar) e chutes (frontal, forte, alto, rasteira, voadora, no ar), com o Chute do Trovão giratório no fim do combo;
+  - Bênção Voadora com rastro dourado, Juízo Final em 12 quadros, reza da Fé Inabalável e agarrão da cruz gigante (puxa, ergue a cruz, desce na cabeça, impacto, sinal da cruz).
+- **2ª chance do Padre**: todas as tiras ganharam versão de máscara dourada. O parado, a vitória e os golpes da folha 9 usam os quadros dourados desenhados.
+- **Tenente Brasa** (39 tiras):
+  - parado (com respiração), andar, pulo, defesa, dano, nocaute, levantar, tonto, 2 provocações, vitória e derrota (boné encharcado);
+  - socos, Ombrada de Resgate correndo, Machado Antiaéreo, chutes e o Machado Giratório no fim do combo;
+  - Jato de Mangueira, Resgate Total em 12 quadros (escada, machadada, jato gigante) e agarrão de resgate no ombro (põe no ombro, gira e arremessa).
+- **Motor**:
+  - a reza da passiva usa a animação `reza` quando o lutador tem uma;
+  - especial do tipo salto passou a funcionar com sprites (Bênção Voadora).
+- `sw.js` com os arquivos novos e versão `arena-v4.9.0`.
+
+**Antes x Depois**
+- Antes: Padre e Brasa eram desenhados por código.
+- Depois: os dois têm arte desenhada em todas as ações, com efeitos de luz, água e machado nos quadros.
+
+**Grau de evolução:** grande — 2 lutadores saíram do desenho por código para a arte completa. Medido: teste de luta automático com os dois sem falha (FALHAS 0) e 40 capturas no jogo sem erro.
+
+**Pendente**
+- Brasa sem camisa na 2ª chance: a ficha tem só 4 quadros sem camisa, então ele continua com a farda.
+- Entrada com batina do Padre e as entradas do Brasa (corda e escada) ainda não são usadas.
+- Ainda desenhados por código (12): Durango, Muralha, K-1NA, Otávio, Dita, Jaguar, MC, Dino, Lua, Maré, Vlad e Faísca.
+
 ## v4.8.0 — 20/12/2026 — Lili completa, Valentina completa, agarrão da Bella e pose de derrota
 
 **O que foi feito**
