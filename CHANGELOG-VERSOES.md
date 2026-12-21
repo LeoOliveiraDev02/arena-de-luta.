@@ -1,5 +1,31 @@
 # Registro de versões
 
+## v4.8.0 — 20/12/2026 — Lili completa, Valentina completa, agarrão da Bella e pose de derrota
+
+**O que foi feito**
+- 15 folhas novas recortadas (`ferramentas/cortar.py`, `oponente.py`, `reduz.py`, `montar_lote_20dez.py`).
+- Boneco de sombra apagado por cor (Lili e Bella) e pela posição em cada quadro (Valentina, porque o boneco tem a mesma cor da calça dela).
+- **Lili** (26 tiras novas, cada uma também na versão gótica): pulo, soco e chute no ar, defesa em pé e agachada, dano, queda, caída, levantar, tonta, 3 provocações sorteadas, vitória, derrota, especial Grito Fofo com o brilho, final Solo Infernal em 12 quadros e agarrão (pega, ergue, segura, bate no chão, arremessa).
+- **Lili**: quadro alargado de 96 para 128 px, para o brilho do especial e do final não cortar.
+- **Valentina** (forma normal): defesa em pé e agachada, dano, nocaute, caída, levantar, tonta, vitória, 2 provocações novas (reverência e pose confiante), derrota e agarrão (pega, ergue, segura no alto, arremessa, volta para a guarda).
+- **Valentina súcubo**: socos e chutes com asas (jab, gancho, direto, uppercut, chute frontal, circular, alto, baixo e giratório).
+- **Bella**: agarrão novo sem a sombra — abraça, põe no ombro, tira selfie, arremessa e faz selfie de vitória.
+- **Motor** (`js/motor.js`): novo estado `derrota`. No fim do round, quem perdeu e tem essa animação senta ou deita derrotado, enquanto o vencedor comemora.
+- `sw.js` com os arquivos novos e versão `arena-v4.8.0`.
+
+**Antes x Depois**
+- Lili: antes só tinha arte para parada, andar, soco, chutes, dano e queda; o resto reaproveitava o soco. Depois: todas as ações têm desenho próprio.
+- Valentina: antes a forma normal usava quadros do final para cair e vencer, e a súcubo batia sem asas. Depois: tudo com quadro próprio.
+- Bella: antes o agarrão tinha 2 quadros. Depois: 6.
+- Fim do round: antes o perdedor ficava deitado. Depois: Lili e Valentina mostram a pose de derrota.
+
+**Grau de evolução:** grande — 2 lutadoras ficaram completas e o jogo ganhou a pose de derrota. Medido: teste de luta automático com Lili, Valentina e Bella sem falha (FALHAS 0) e 49 capturas no jogo sem erro.
+
+**Pendente**
+- Pose de derrota dos outros lutadores; segunda roupa de Barto, Bongo, Zorg, Valentina e Bella.
+- Quadros de prensa no chão do agarrão da Valentina e alguns abraços da Bella não usados (boneco na frente do corpo).
+- `montar_barto_lili.py` agora gera a Lili em 96 px; não rodar de novo sem ajustar.
+
 ## v4.7.2 — 20/12/2026 — Agarrão do Bongo com a arte nova
 
 **O que foi feito**

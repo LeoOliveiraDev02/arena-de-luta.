@@ -154,6 +154,7 @@ function specDe(f){
     case 'dano': case 'preso': case 'arremessado': return (f.danoBaixo&&A.danoBaixo) || A.dano;
     case 'provoca': case 'reza': return (f.est==='provoca'&&f.provAnim) || A.prov || A.idle;
     case 'vitoria': return A.vitoria || A.idle;
+    case 'derrota': return A.derrota || A.caido || A.ko;
     case 'ar': return A.sobe ? (f.vy<0?A.sobe:A.desce) : A.pulo;
     case 'anda': return A.anda;
   }
@@ -297,7 +298,7 @@ function passoProjeteis(d){
     if(p.volta && !p.voltou && p.t>0.6){ p.vx=-p.vx; p.voltou=true; }
     if(p.grav && p.y>=CHAO-4){ p.vida=0; explosao(p); continue; }
     const alvo=p.dono===P1?P2:P1;
-    if(alvo.oculto||alvo.est==='ko'||alvo.est==='caido'||alvo.invT>0) continue;
+    if(alvo.oculto||alvo.est==='ko'||alvo.est==='caido'||alvo.est==='derrota'||alvo.invT>0) continue;
     const raio = p.forma==='flash'?30:(p.forma==='raio'?12:(p.forma==='onda'?14:11));
     if(Math.abs(alvo.x-p.x)<raio && (p.chao ? alvo.y<10 : alvo.y<40) && Math.abs((CHAO-alvo.y-26)-p.y)<44){ p.vida=0; acertoProj(p,alvo); }
   }
@@ -307,7 +308,7 @@ function passoProjeteis(d){
 }
 function explosao(p){ faiscas.push({x:p.x,y:CHAO-8,t:0,tipo:'forte'}); tremor=0.2; bip('forte');
   for(let i=0;i<12;i++) poeira.push({x:p.x,y:CHAO-6,vx:(Math.random()-0.5)*120,vy:-40-Math.random()*90,t:0,dur:0.6,cor:p.cor});
-  const alvo=p.dono===P1?P2:P1; if(!alvo.oculto&&alvo.est!=='ko'&&alvo.est!=='caido'&&Math.abs(alvo.x-p.x)<26&&alvo.y<30) acertoProj(p,alvo); }
+  const alvo=p.dono===P1?P2:P1; if(!alvo.oculto&&alvo.est!=='ko'&&alvo.est!=='caido'&&alvo.est!=='derrota'&&Math.abs(alvo.x-p.x)<26&&alvo.y<30) acertoProj(p,alvo); }
 function acertoProj(p,d){
   const a=p.dono, px=p.x, py=p.y;
   if(d.parryT>0){ parry(d,a,px,py,true); return; }
@@ -432,7 +433,7 @@ function nocaute(a,d){
 }
 
 // ---------- física e regras por lutador
-const PARADOS=['golpe','dano','ko','defesa','agarra','preso','final','caido','levanta','arremessado','tonto','reza','provoca','vitoria'];
+const PARADOS=['golpe','dano','ko','defesa','agarra','preso','final','caido','levanta','arremessado','tonto','reza','provoca','vitoria','derrota'];
 function fisica(f,o,dt){
   if(f.oculto) return;
   if(!PARADOS.includes(f.est) && !o.oculto) f.face = o.x>f.x?1:-1;
@@ -630,7 +631,8 @@ function passo(dt){
   for(const f of [P1,P2]) if(!f.oculto && f.est!=='arremessado') f.x=clamp(f.x, Math.max(16,camX-W/2+14), Math.min(PALCO-16,camX+W/2-14));
   if(estado==='ko'){
     if(estT>1.0) lento=1;
-    if(estT>1.6 && !JOGO.vitoriaDita){ JOGO.vitoriaDita=true; const v=P1.vida>P2.vida?P1:(P2.vida>P1.vida?P2:null); if(v&&v.est!=='ko'){ fala(v,sorteia(v.def.frases.vitoria),1.4); if(v.def.anim.vitoria){ v.est='vitoria'; v.t=0; v.vx=0; } } }
+    if(estT>1.6 && !JOGO.vitoriaDita){ JOGO.vitoriaDita=true; const v=P1.vida>P2.vida?P1:(P2.vida>P1.vida?P2:null); if(v&&v.est!=='ko'){ fala(v,sorteia(v.def.frases.vitoria),1.4); if(v.def.anim.vitoria){ v.est='vitoria'; v.t=0; v.vx=0; } }
+      const per=v?(v===P1?P2:P1):null; if(per&&per.def.anim.derrota&&['ko','caido'].includes(per.est)&&per.y<=0){ per.est='derrota'; per.t=0; per.vx=0; per.rot=0; } }
     if(estT>3.0){
       JOGO.vitoriaDita=false;
       const v = P1.vida>P2.vida ? P1 : (P2.vida>P1.vida ? P2 : null);
