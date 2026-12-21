@@ -1,5 +1,26 @@
 # Registro de versões
 
+## v4.7.0 (2026-12-20): Bella desenhada, soco no ar e retratos corrigidos
+**O que foi feito**
+- Bella com sprites desenhados a partir das 11 folhas do Leonardo: 77 quadros em 36 tiras (`assets/sprites/bella/`, quadro 128x64, ~47 px)
+  - Respiração com o celular, andar/correr, pulo, agachar, defesa, parry, dano alto e baixo, queda, levantar, tonta, vitória e 3 provocações sorteadas
+  - Socos: direto, um-dois, soco correndo, soco baixo agachada, uppercut e o fim "MARTELADA FITNESS"; chutes: frontal, lateral, alto, rasteira, voadora e chute aéreo
+  - Soco no ar com a folha de socos no ar
+  - Selfie Flash (o flash do celular) e o final VIRALIZOU! em 12 quadros (corações, likes e play explodindo)
+  - Agarrão: avança e arremessa por cima da cabeça (o boneco de sombra foi apagado e o contorno dela redesenhado)
+- Motor: golpe aéreo por botão (`aereo_soco` / `aereo`), vale para qualquer lutador que tiver as duas folhas
+- Retratos da seleção acertados para Barto, Zorginho, Valentina e Bella (antes mostravam o chapéu ou cortavam o rosto)
+- `ferramentas/montar_bella.py`; sw.js arena-v4.7.0 (+36 arquivos); APK 4.7.0 (versionCode 14)
+
+**Antes x Depois**
+- Antes: Bella montada por código. Depois: desenhada, com soco e chute no ar diferentes.
+
+**Grau de evolução: grande.** Sexto lutador novo desenhado (Lili, Bongo, Barto, Zorginho, Valentina, Bella). Teste automático com todos os golpes (Bella, Valentina e Lili): 0 falhas.
+
+**Pendente**
+- Agarrão da Bella sem os quadros de clinch, esmagar e selfie com o adversário (o boneco de sombra tem a mesma cor da legging dela)
+- Quadros de derrota e de "derrubou o celular" ainda sem momento no jogo
+
 ## v4.6.0 (2026-12-20): Valentina desenhada (forma normal e súcubo)
 **O que foi feito**
 - Valentina com sprites desenhados a partir das 12 folhas do Leonardo: 85 quadros (`assets/sprites/valentina/`, quadro 144x72, ~50 px)

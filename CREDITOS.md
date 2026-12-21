@@ -30,3 +30,6 @@ As 11 folhas do Zorginho são arte enviada pelo Leonardo, convertida em sprites 
 
 ## Valentina (v4.6.0)
 As folhas da Valentina (normal e súcubo) são arte enviada pelo Leonardo, convertida em sprites (`assets/sprites/valentina/`).
+
+## Bella (v4.7.0)
+As folhas da Bella são arte enviada pelo Leonardo, convertida em sprites (`assets/sprites/bella/`).

@@ -216,7 +216,7 @@ function ganhaNota(f,motivo){ const P=f.p; if(f.escolha!=='passiva'||f.def.passi
 
 // ---------- ações
 function nomeGolpe(f,botao,dir){
-  if(f.est==='ar'||f.y>0) return 'aereo';
+  if(f.est==='ar'||f.y>0) return f.def.golpe['aereo_'+botao] ? 'aereo_'+botao : 'aereo';
   if(dir==='baixo') return botao+'_baixo';
   if(dir==='cima') return botao+'_cima';
   if(dir==='frente') return botao+'_frente';

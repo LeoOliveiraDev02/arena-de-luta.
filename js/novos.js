@@ -311,7 +311,7 @@ Object.assign(NOVOS.lili.sprites,{
     fim:{anim:['chute_alto',4,11],ativo:[1,3],alc:46,dano:13,emp:200,pose:null,efeito:'derruba',arco:'giro',forte:1,arranque:120,nome:'COMBO LILI'}},
   poses:['idle','walk','punch','chute','chute_alto','voadora','rasteira','meialua','hurt']});
 // Zorginho: 11 folhas desenhadas (socos, chutes, aéreos, especiais, final, agarrão, provocações, defesa, dano e vitória)
-NOVOS.zorg.sprites={pasta:'zorg', fw:144, fh:64, ax:72, ay:60, rosto:[64,12], koGira:0,
+NOVOS.zorg.sprites={pasta:'zorg', fw:144, fh:64, ax:72, ay:60, rosto:[70,20], koGira:0,
   anim:{idle:['idle',8,6,1],anda:['walk',2,5,1],pulo:['sobe',1,1,1],sobe:['sobe',1,1,1],desce:['desce',1,1,1],agacha:['crouch',1,1,1],
     defesa:['guard',1,1],defesaBaixa:['guardbaixa',1,1],parry:['parry',1,1],dano:['hurt',1,9],danoBaixo:['hurtlow',1,9],ko:['ko',4,8],caido:['caido',1,1],
     levanta:['levanta',2,4],tonto:['tonto',2,3,1],prov:['prov1',2,4,1],provs:[['prov1',2,4,1],['prov2',2,3,1],['prov3',2,3,1],['prov4',2,3,1],['prov5',2,4,1]],
@@ -328,7 +328,7 @@ NOVOS.zorg.sprites={pasta:'zorg', fw:144, fh:64, ax:72, ay:60, rosto:[64,12], ko
   agSeq:['agPega','agLevanta','agBate'], agJoga:'agJoga',
   poses:['idle','walk','jab','tentaculo','chute2','aereo','cone_joga','final','agarra','prov1','prov2','prov3','prov4','prov5','vitoria']};
 // Valentina: forma normal + súcubo (folhas do Leonardo); a súcubo usa s_<arquivo> quando existe
-NOVOS.valentina.sprites={pasta:'valentina', fw:144, fh:72, ax:72, ay:68, rosto:[64,16], koGira:0,
+NOVOS.valentina.sprites={pasta:'valentina', fw:144, fh:72, ax:72, ay:68, rosto:[55,21], koGira:0,
   arqTraje:{sucubo:'s_'}, arqTrajeSo:{sucubo:['idle','walk','guard','guardbaixa','hurt','ko','caido','levanta','tonto','fall','prov','vitoria','faisca','final']},
   anim:{idle:['idle',4,6,1],anda:['walk',4,8,1],pulo:['sobe',1,1,1],sobe:['sobe',1,1,1],desce:['desce',1,1,1],agacha:['crouch',1,1,1],
     defesa:['guard',1,1],defesaBaixa:['guardbaixa',1,1],dano:['hurt',1,9],ko:['ko',2,6],caido:['caido',1,1],levanta:['levanta',2,4],
@@ -343,8 +343,27 @@ NOVOS.valentina.sprites={pasta:'valentina', fw:144, fh:72, ax:72, ay:68, rosto:[
     fim:{anim:['chute_fim',3,10],ativo:[1,3],alc:46,dano:13,emp:200,pose:null,efeito:'derruba',arco:'giro',forte:1,arranque:120,nome:'CHUTE DA NOITE'}},
   espAnim:['faisca',4,10], espAtivo:[3,4], finalAnim:['final',12,1], finalTempo:1,
   poses:['idle','walk','jab','giro','direto','chute2','voadora','faisca','final','prov','vitoria']};
+// Bella: 11 folhas desenhadas (básico, socos, socos no ar, chutes, chutes no ar, selfie flash, viralizou, defesa/dano, agarrão, vitória)
+NOVOS.bella.sprites={pasta:'bella', fw:128, fh:64, ax:64, ay:60, rosto:[64,11], koGira:0,
+  anim:{idle:['idle',4,6,1],anda:['walk',4,9,1],pulo:['sobe',1,1,1],sobe:['sobe',1,1,1],desce:['desce',1,1,1],agacha:['crouch',1,1,1],
+    defesa:['guard',1,1],defesaBaixa:['guardbaixa',1,1],parry:['parry',1,1],dano:['hurt',1,9],danoBaixo:['hurtlow',1,9],ko:['ko',3,7],caido:['caido',1,1],
+    levanta:['levanta',3,5],tonto:['tonto',2,3,1],prov:['prov1',2,3,1],provs:[['prov1',2,3,1],['prov2',2,3,1],['prov3',2,3,1]],
+    vitoria:['vitoria',4,3,1],voa:['fall',1,1],agJoga:['agjoga',1,1],agarra:['agarra',1,1]},
+  base:{soco:{anim:['jab',3,15],ativo:[1,3]}, soco2:{anim:['soco2',3,13],ativo:[1,3]},
+    chute:{anim:['chute',3,12],ativo:[1,3],pose:null}, aereo:{anim:['aereo',3,12],ativo:[1,3]}},
+  dir:{soco_frente:{anim:['avanco',3,11],ativo:[1,3],alc:46,pose:null,nome:'SOCO CORRENDO'},
+    soco_baixo:{anim:['soco_baixo',3,12],ativo:[1,3],pose:null,nivel:'baixo'},
+    soco_cima:{anim:['uppercut',3,12],ativo:[1,3],pose:null},
+    chute2:{anim:['chute2',3,12],ativo:[1,3],pose:null}, chute_cima:{anim:['chute_alto',3,12],ativo:[1,3],pose:null},
+    chute_frente:{anim:['voadora',3,11],ativo:[1,3],salto:[140,-120],ar:1,pose:null,arranque:0},
+    chute_baixo:{anim:['rasteira',3,11],ativo:[1,3],pose:null},
+    aereo_soco:{anim:['aereo_soco',3,12],ativo:[1,3],alc:34,dano:7,atord:.4,emp:80,ar:1,forte:1,pose:null,arranque:0},
+    fim:{anim:['martelo',3,10],ativo:[1,3],alc:44,dano:13,emp:200,pose:null,efeito:'derruba',arco:'giro',forte:1,arranque:120,nome:'MARTELADA FITNESS'}},
+  espAnim:['selfie',4,10], espAtivo:[3,4], finalAnim:['final',12,1], finalTempo:1,
+  agJoga:'agJoga',
+  poses:['idle','walk','jab','soco2','avanco','martelo','chute_alto','voadora','aereo_soco','selfie','final','agjoga','prov1','prov2','prov3','vitoria']};
 // Barto: folhas desenhadas (golpes, agarrão, especial e final)
-NOVOS.barto.sprites={pasta:'barto', fw:128, fh:76, ax:64, ay:72, rosto:[58,17], koGira:0,
+NOVOS.barto.sprites={pasta:'barto', fw:128, fh:76, ax:64, ay:72, rosto:[51,25], koGira:0,
   anim:{idle:['idle',2,3,1],anda:['walk',2,6,1],pulo:['sobe',1,1,1],sobe:['sobe',1,1,1],desce:['desce',1,1,1],agacha:['crouch',1,1,1],
     defesa:['guard',1,1],defesaBaixa:['guardbaixa',1,1],dano:['hurt',1,9],danoBaixo:['hurtlow',1,9],ko:['ko',2,6],caido:['caido',1,1],
     levanta:['levanta',1,1],tonto:['tonto',1,2,1],prov:['prov',2,3,1],vitoria:['vitoria',1,1,1],voa:['fall',1,1],
