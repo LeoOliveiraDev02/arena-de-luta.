@@ -1,5 +1,24 @@
 # Registro de versões
 
+## v4.7.2 — 20/12/2026 — Agarrão do Bongo com a arte nova
+
+**O que foi feito**
+- Folha de agarrão do Bongo (4x4) recortada: o boneco de sombra preto foi apagado por cor e o Bongo foi reduzido na mesma escala das outras folhas, com o contorno escuro refeito (`ferramentas`/`bongo2/montar.py`, `assets/sprites/bongo/ag*.png`).
+- 6 quadros usados: pega (G0), levanta (G9), prensa no alto (G10), bate no chão (G4), arremessa (G11) e comemora (G15).
+- `js/novos.js`: Bongo ganhou `agSeq`, `agJoga` e `agFim`.
+- `js/motor.js`: novo campo `agFim` (pose de comemoração depois do arremesso, para qualquer lutador que tiver).
+- `sw.js` com os novos arquivos (41 tiras do Bongo) e versão `arena-v4.7.2`.
+
+**Antes x Depois**
+- Antes: o agarrão do Bongo usava quadros de soco e chute.
+- Depois: ele pega, ergue o oponente acima da cabeça, bate no chão, arremessa e comemora com o punho para cima.
+
+**Grau de evolução:** pequeno — um golpe de um lutador ganhou arte própria. Teste de luta no navegador sem erro (`ultimoErro` vazio).
+
+**Pendente**
+- Quadros de abraço (G1, G5–G7, G12–G14) não usados: o boneco de sombra fica na frente do Bongo e não dá para separar.
+- Segunda roupa do Bongo; diferença de tom entre as folhas.
+
 ## v4.7.1 (2026-12-20): Bongo refeito com as folhas novas
 **O que foi feito**
 - Bongo trocado pelas 8 folhas novas do Leonardo: 73 quadros em 35 tiras (`assets/sprites/bongo/`, quadro 128x84, ~54 px); as 6 tiras antigas (geradas no Figma) saíram

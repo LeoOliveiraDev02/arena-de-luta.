@@ -305,7 +305,8 @@ NOVOS.bongo.sprites={pasta:'bongo', fw:128, fh:84, ax:64, ay:80, rosto:[68,27], 
   anim:{idle:['idle',4,4,1],anda:['walk',4,7,1],pulo:['sobe',1,1,1],sobe:['sobe',1,1,1],desce:['desce',1,1,1],agacha:['crouch',1,1,1],
     defesa:['guard',1,1],defesaBaixa:['guardbaixa',1,1],parry:['parry',1,1],dano:['hurt',1,9],danoBaixo:['hurtlow',1,9],ko:['ko',3,7],caido:['caido',1,1],
     levanta:['levanta',3,5],tonto:['tonto',2,3,1],prov:['prov1',2,3,1],provs:[['prov1',2,3,1],['prov2',2,3,1],['prov3',2,3,1]],
-    vitoria:['vitoria',4,3,1],voa:['fall',1,1]},
+    vitoria:['vitoria',4,3,1],voa:['fall',1,1],
+    agarra:['agarra',1,1],agLevanta:['aglevanta',1,1],agPrensa:['agprensa',1,1],agBate:['agbate',1,1],agJoga:['agjoga',1,1],agFim:['agfim',1,1]},
   base:{soco:{anim:['jab',3,14],ativo:[1,3]}, soco2:{anim:['soco2',3,12],ativo:[1,3]},
     chute:{anim:['chute',3,12],ativo:[1,3],pose:null}, aereo:{anim:['aereo',3,12],ativo:[1,3]}},
   dir:{soco_frente:{anim:['gancho',3,11],ativo:[1,3],alc:50,pose:null,nome:'DIRETO DE GORILA'},
@@ -317,7 +318,8 @@ NOVOS.bongo.sprites={pasta:'bongo', fw:128, fh:84, ax:64, ay:80, rosto:[68,27], 
     aereo_soco:{anim:['aereo_soco',3,12],ativo:[1,3],alc:36,dano:8,atord:.4,emp:90,ar:1,forte:1,pose:null,arranque:0},
     fim:{anim:['martelo',3,10],ativo:[1,3],alc:46,dano:15,emp:220,pose:null,efeito:'derruba',arco:'giro',forte:1,arranque:100,nome:'MARTELO DA SELVA'}},
   espAnim:['peito',4,8], espAtivo:[3,4], finalAnim:['final',12,1], finalTempo:1,
-  poses:['idle','walk','jab','gancho','martelo','chute_alto','voadora','aereo_soco','peito','final','prov1','prov2','prov3','vitoria']};
+  agSeq:['agLevanta','agPrensa','agBate'], agJoga:'agJoga', agFim:'agFim',
+  poses:['idle','walk','jab','gancho','martelo','chute_alto','voadora','aereo_soco','peito','final','agarra','agjoga','prov1','prov2','prov3','vitoria']};
 // Lili: chutes desenhados (folha do Leonardo)
 Object.assign(NOVOS.lili.sprites,{
   base:{chute:{anim:['chute',4,14],ativo:[1,3],alc:44,pose:null}, aereo:{anim:['voadora',4,12],ativo:[1,3],alc:38}},
@@ -411,7 +413,7 @@ function montarSprite(id){ const n=NOVOS[id], s=n.sprites, dm=n.dano||1, alc=n.a
   if(s.finalAnim) g.final={anim:s.finalAnim,ativo:[0,0],alc:0,dano:0,atord:0,emp:0};
   return {nome:n.nome,nomeCompleto:n.nomeCompleto,titulo:n.titulo,estilo:n.estilo,cores:n.cores,moldura:n.moldura,
     pasta:s.pasta,fw:s.fw,fh:s.fh,ax:s.ax,ay:s.ay,nat:1,rosto:s.rosto,vel:n.vel,pulo:n.pulo,koGira:s.koGira===0?0:1,arqTraje:s.arqTraje,arqTrajeSo:s.arqTrajeSo,traje2:!!(s.arqTraje&&s.arqTraje.traje2),
-    anim, golpe:g, agSeq:s.agSeq, agJoga:s.agJoga, finalTempo:s.finalTempo,
+    anim, golpe:g, agSeq:s.agSeq, agJoga:s.agJoga, agFim:s.agFim, finalTempo:s.finalTempo,
     poses:s.poses||['idle','walk','punch','hurt','fall','crouch'], ficha:n.ficha, historia:n.historia, frases:n.frases, final:n.final, passiva:n.passiva,
     agarrao:n.agarrao, esp:e, trocaNoMeio:n.trocaNoMeio, nomeTroca:n.nomeTroca};
 }

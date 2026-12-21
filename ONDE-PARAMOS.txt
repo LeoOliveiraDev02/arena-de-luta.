@@ -1,7 +1,7 @@
 ONDE PARAMOS — Arena de Luta
 Atualizado em 2026-12-20
 
-Estado: v4.7.1 (Bongo refeito com 8 folhas novas; ferramentas/montar_bongo.py. Bella desenhada; ferramentas/montar_bella.py. Desenhados: Lili, Bongo, Barto, Zorginho, Valentina, Bella; faltam 14 feitos por código. Valentina desenhada, normal e súcubo; ferramentas/montar_valentina.py. Desenhados até agora: Lili, Bongo, Barto, Zorginho, Valentina. Zorginho desenhado: 38 animações, cone voador, tentáculo, nave-mãe, 5 provocações; fundo preto: ferramentas/montar_zorg.py. Barto desenhado com agarrão, especial e final em quadros; Lili com chutes; Bongo com contorno. Folha nova: ferramentas/folha.py + um script de montagem como ferramentas/montar_barto_lili.py; configurar NOVOS.<id>.sprites com anim/base/dir/agSeq/espAnim/finalAnim. Bongo também com sprites desenhados, gerados no Figma e convertidos; receita: gerar folha 4x4 -> ferramentas/recortar_fundo.py -> ferramentas/fatiar_folha.py -> assets/sprites/<id> -> NOVOS.<id>.sprites. Lili agora usa sprites desenhados a partir da arte do Leonardo, em assets/sprites/lili, com versão gótica; faltam quadros de chute, pulo, defesa, especial, KO, vitória e provocação. Lili com poses próprias em ANIM_LILI, recebidas do Leonardo; cabeças pixel a pixel em js/cabecas.js; corpos por código no padrão da Rubi e do Punk). 25 lutadores (5 com arte CC0 + 20 desenhados por código em js/boneco.js), 6 arenas com tela de escolha, golpes por direção, combos, guarda, parry, derrubadas e agarrões animados.
+Estado: v4.7.2 — Bongo com agarrão da arte nova (pega, ergue, bate, arremessa, comemora). Falta 2ª roupa do Bongo.
 Decisão do Leonardo: o visual é este (sprites 16 bits). A versão 3D antiga está em legado/arena-3d/.
 
 Feito na v3.0.0 (fase 1 — menus e controles):

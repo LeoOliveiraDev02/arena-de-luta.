@@ -530,6 +530,7 @@ function passoAgarrao(f,o,dt){
       if(id==='sede'){ f.vida=Math.min(100,f.vida+6); flutSobre(f,'*SUCO DE TOMATE* +6','#ff4a5a'); }
       if(id==='coracoes'&&f.p.sucubo) o.sangraT=4; }
     if(o.vida<=0){ nocaute(f,o); } }
+  if(f.def.agFim){ f.agAnim=f.def.agFim; f.agT=T-1.5; }
   if(T>1.75){ f.est='idle'; f.t=0; f.gp=0; f.agAnim=null; f.prop=null; }
 }
 
