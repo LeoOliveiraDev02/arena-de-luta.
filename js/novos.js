@@ -111,7 +111,7 @@ zorg:{nome:'ZORGINHO', nomeCompleto:"Zorg'thul (Zorginho)", titulo:'O Turista de
   ap:apar({altura:47,pele:'#7ae07a',casaco:'#8a7a5a',chapeu:'disfarce',bigode:'#3a2a1a',cabelo:'careca',cabeloCor:'#5ab85a',
     cores:{camisa:'#8a7a5a',calca:'#5a4a3a',sapato:'#3a2a1a',manga:'#8a7a5a'},mangas:'longa',provoca:'aceno'}),
   traje2:{casaco:null,chapeu:'antenas',bigode:null,cabeca:1.35,cores:{camisa:'#4ab84a',calca:'#3a9a3a',sapato:'#2a7a2a',manga:'#4ab84a'},extra:{tentaculos:2},olho:'#141018',olhoBrilho:'#14141e'},
-  esp:{nome:'Raio Abdutor', tipo:'projetil', forma:'raio', cor:'#9aff6a', vel:120, dano:10, atord:.6, efeito:'lanca'},
+  esp:{nome:'Cone Voador', tipo:'projetil', forma:'img', img:'cone', cor:'#ff8a2a', vel:190, dano:10, atord:.6},
   final:{nome:'NAVE-MAE', cor:'#9aff6a'},
   passiva:{id:'tentaculos', nome:'Tentáculos Extras', desc:'A cada 15 segundos ganha mais um tentáculo (até 4), e cada um aumenta o alcance dos golpes.'},
   agarrao:'tentaculo',
@@ -310,6 +310,23 @@ Object.assign(NOVOS.lili.sprites,{
     chute_cima:{anim:['meialua',4,13],ativo:[1,3],alc:40,pose:null},
     fim:{anim:['chute_alto',4,11],ativo:[1,3],alc:46,dano:13,emp:200,pose:null,efeito:'derruba',arco:'giro',forte:1,arranque:120,nome:'COMBO LILI'}},
   poses:['idle','walk','punch','chute','chute_alto','voadora','rasteira','meialua','hurt']});
+// Zorginho: 11 folhas desenhadas (socos, chutes, aéreos, especiais, final, agarrão, provocações, defesa, dano e vitória)
+NOVOS.zorg.sprites={pasta:'zorg', fw:144, fh:64, ax:72, ay:60, rosto:[64,12], koGira:0,
+  anim:{idle:['idle',8,6,1],anda:['walk',2,5,1],pulo:['sobe',1,1,1],sobe:['sobe',1,1,1],desce:['desce',1,1,1],agacha:['crouch',1,1,1],
+    defesa:['guard',1,1],defesaBaixa:['guardbaixa',1,1],parry:['parry',1,1],dano:['hurt',1,9],danoBaixo:['hurtlow',1,9],ko:['ko',4,8],caido:['caido',1,1],
+    levanta:['levanta',2,4],tonto:['tonto',2,3,1],prov:['prov1',2,4,1],provs:[['prov1',2,4,1],['prov2',2,3,1],['prov3',2,3,1],['prov4',2,3,1],['prov5',2,4,1]],
+    vitoria:['vitoria',4,3,1],voa:['fall',1,1],cone:['cone',1,1],
+    agPega:['agpega',1,1],agLevanta:['aglevanta',1,1],agBate:['agbate',1,1],agJoga:['agjoga',1,1],agarra:['agarra',2,8]},
+  base:{soco:{anim:['jab',3,15],ativo:[1,3]}, soco2:{anim:['soco2',3,13],ativo:[1,3]},
+    chute:{anim:['chute',3,12],ativo:[1,3],pose:null}, aereo:{anim:['aereo',3,12],ativo:[1,3]}},
+  dir:{soco_frente:{anim:['tentaculo',4,11],ativo:[1,3],alc:66,pose:null,arranque:0,nome:'SOCO TENTACULO'},
+    chute2:{anim:['chute2',3,12],ativo:[1,3],pose:null}, chute_cima:{anim:['chute_cima',3,12],ativo:[1,3],pose:null},
+    chute_frente:{anim:['voadora',3,11],ativo:[1,3],salto:[140,-120],ar:1,pose:null,arranque:0},
+    chute_baixo:{anim:['rasteira',3,11],ativo:[1,3],pose:null},
+    fim:{anim:['chute_fim',3,10],ativo:[1,3],alc:46,dano:13,emp:200,pose:null,efeito:'derruba',arco:'giro',forte:1,arranque:120,nome:'CHUTE ZETANIANO'}},
+  espAnim:['cone_joga',4,10], espAtivo:[3,4], finalAnim:['final',12,1], finalTempo:1,
+  agSeq:['agPega','agLevanta','agBate'], agJoga:'agJoga',
+  poses:['idle','walk','jab','tentaculo','chute2','aereo','cone_joga','final','agarra','prov1','prov2','prov3','prov4','prov5','vitoria']};
 // Barto: folhas desenhadas (golpes, agarrão, especial e final)
 NOVOS.barto.sprites={pasta:'barto', fw:128, fh:76, ax:64, ay:72, rosto:[58,17], koGira:0,
   anim:{idle:['idle',2,3,1],anda:['walk',2,6,1],pulo:['sobe',1,1,1],sobe:['sobe',1,1,1],desce:['desce',1,1,1],agacha:['crouch',1,1,1],
@@ -337,12 +354,12 @@ function montarSprite(id){ const n=NOVOS[id], s=n.sprites, dm=n.dano||1, alc=n.a
   for(const k in (s.base||{})) g[k]=Object.assign({},g[k]||{},s.base[k]);
   // especial conforme o tipo (projétil ou investida), com a animação da folha se houver
   const e=n.esp, ea=s.espAnim||g.soco2.anim;
-  g.esp = e.tipo==='projetil' ? {anim:s.espAnim||['punch',4,12],ativo:[2,3],alc:0,dano:0,atord:0,emp:0,esp:1,proj:e}
+  g.esp = e.tipo==='projetil' ? {anim:s.espAnim||['punch',4,12],ativo:s.espAtivo||[2,3],alc:0,dano:0,atord:0,emp:0,esp:1,proj:e}
         : {anim:ea,ativo:s.espAtivo||[1,3],alc:46+alc,dano:e.dano,atord:e.atord,emp:170,esp:1,forte:1,arranque:e.arranque,efeito:e.efeito,arco:'giro'};
   if(s.finalAnim) g.final={anim:s.finalAnim,ativo:[0,0],alc:0,dano:0,atord:0,emp:0};
   return {nome:n.nome,nomeCompleto:n.nomeCompleto,titulo:n.titulo,estilo:n.estilo,cores:n.cores,moldura:n.moldura,
     pasta:s.pasta,fw:s.fw,fh:s.fh,ax:s.ax,ay:s.ay,nat:1,rosto:s.rosto,vel:n.vel,pulo:n.pulo,koGira:s.koGira===0?0:1,arqTraje:s.arqTraje,traje2:!!(s.arqTraje&&s.arqTraje.traje2),
-    anim, golpe:g, agSeq:s.agSeq, agJoga:s.agJoga,
+    anim, golpe:g, agSeq:s.agSeq, agJoga:s.agJoga, finalTempo:s.finalTempo,
     poses:s.poses||['idle','walk','punch','hurt','fall','crouch'], ficha:n.ficha, historia:n.historia, frases:n.frases, final:n.final, passiva:n.passiva,
     agarrao:n.agarrao, esp:e, trocaNoMeio:n.trocaNoMeio, nomeTroca:n.nomeTroca};
 }

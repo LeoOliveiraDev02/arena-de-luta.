@@ -99,3 +99,47 @@ def contornar(q, forca=0.28, cor_base=None):
 
 def salvar_tira(quadros, caminho):
     Image.fromarray(np.concatenate(quadros, 1)).save(caminho)
+
+def tirar_preto(A, lim=26, grande=700):
+    """Fundo preto: o que é quase preto e encosta na borda, mais áreas pretas grandes presas (entre pernas, dentro de laços)."""
+    rgb = A[:, :, :3].astype(int)
+    cand = rgb.max(2) <= lim
+    lab, n = nd.label(cand)
+    tam = nd.sum(cand, lab, range(1, n + 1))
+    borda = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
+    fora = [i + 1 for i, t in enumerate(tam) if (i + 1) in borda or t > grande]
+    B = A.copy()
+    B[:, :, 3] = np.where(np.isin(lab, fora), 0, 255)
+    return B
+
+def marrom(q):
+    """Pixels do sobretudo/calça/botas (laranja-marrom), para achar os pés sem contar efeitos verdes."""
+    r, g, b = [q[:, :, i].astype(int) for i in range(3)]
+    return (q[:, :, 3] > 128) & (r > g + 12) & (g >= b - 5) & (r > 50)
+
+def quadros_por_peca(B, cols, rows, margem=200, minimo=40):
+    """Cada peça do desenho vai para o quadro onde está o centro dela (pontas que passam da divisão vêm junto)."""
+    H, W = B.shape[:2]; CW, CH = W // cols, H // rows
+    al = B[:, :, 3] > 128
+    lab, n = nd.label(al, structure=np.ones((3, 3)))
+    cms = nd.center_of_mass(al, lab, range(1, n + 1)); tam = nd.sum(al, lab, range(1, n + 1))
+    dono = np.zeros(n + 1, int) - 1
+    for i, (cy, cx) in enumerate(cms):
+        if tam[i] >= minimo: dono[i + 1] = int(cy // CH) * cols + int(cx // CW)
+    out = []
+    for k in range(cols * rows):
+        r, c = divmod(k, cols)
+        x0, x1 = max(0, c * CW - margem), min(W, (c + 1) * CW + margem)
+        y0, y1 = max(0, r * CH - margem // 3), min(H, (r + 1) * CH + margem // 3)
+        cel = B[y0:y1, x0:x1].copy()
+        m = dono[lab[y0:y1, x0:x1]] == k
+        cel[:, :, 3] = np.where(m, cel[:, :, 3], 0)
+        out.append(cel)
+    return out
+
+def ancora_marrom(cel, faixa=0.10):
+    m = marrom(cel)
+    if m.sum() < 50: return ancora_auto(cel)
+    ys, xs = np.where(m); y1, y0 = ys.max(), ys.min()
+    f = ys > y1 - max(6, (y1 - y0) * faixa)
+    return float(np.median(xs[f])), float(y1)

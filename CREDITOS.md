@@ -24,3 +24,6 @@ A folha do Bongo foi gerada com o gerador de imagem do Figma (conta do Leonardo)
 
 ## Barto (v4.4.0)
 As folhas do Barto e os chutes da Lili são arte enviada pelo Leonardo, convertida em sprites (`assets/sprites/barto/`, `assets/sprites/lili/`).
+
+## Zorginho (v4.5.0)
+As 11 folhas do Zorginho são arte enviada pelo Leonardo, convertida em sprites (`assets/sprites/zorg/`).

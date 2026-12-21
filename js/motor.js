@@ -59,13 +59,15 @@ function bip(tipo){
 
 // ---------- imagens (originais por arquivo; novos gerados por código em BONECO)
 const IMG={comum:{}}; let faltam=0, aoCarregar=null;
+// animações do lutador (listas como as provocações sorteadas entram uma a uma)
+function animsDe(d){ const r=[]; for(const a of Object.values(d.anim)) if(Array.isArray(a[0])) r.push(...a); else r.push(a); return r; }
 function carrega(alvo,nome,src){ src=(window.EMBUTIDO&&window.EMBUTIDO[src])||src; const im=new Image(); faltam++; im.onload=im.onerror=()=>{ if(--faltam===0&&aoCarregar) aoCarregar(); }; im.src=src; alvo[nome]=im; }
 for(const id of ORDEM){ const d=LUTADORES[id]; if(d.gerado) continue; IMG[id]={}; const arqs=new Set();
-  for(const a of Object.values(d.anim)) arqs.add(a[0]); for(const g of Object.values(d.golpe)) arqs.add(g.anim[0]);
+  for(const a of animsDe(d)) arqs.add(a[0]); for(const g of Object.values(d.golpe)) arqs.add(g.anim[0]);
   for(const a of arqs) carrega(IMG[id],a,'assets/sprites/'+d.pasta+'/'+a+'.png');
   if(d.arqTraje) for(const t in d.arqTraje){ IMG[id+'#'+t]={}; for(const a of arqs) carrega(IMG[id+'#'+t],a,'assets/sprites/'+d.pasta+'/'+d.arqTraje[t]+a+'.png'); } }
 carrega(IMG.comum,'rua','assets/cenarios/rua.png'); carrega(IMG.comum,'sombra','assets/sprites/sombra.png');
-function specPorArquivo(d,arq){ for(const a of Object.values(d.anim)) if(a[0]===arq) return a; for(const g of Object.values(d.golpe)) if(g.anim[0]===arq) return g.anim; return d.anim.idle; }
+function specPorArquivo(d,arq){ for(const a of animsDe(d)) if(a[0]===arq) return a; for(const g of Object.values(d.golpe)) if(g.anim[0]===arq) return g.anim; return d.anim.idle; }
 // folhas dos lutadores gerados (traje: 0, 'traje2', 'intro', 'sucubo')
 function imgsDe(id,traje){ const k=traje?id+'#'+traje:id; if(!IMG[k]) IMG[k]=BONECO.gerar(trajeDe(id,traje||null)).folhas; return k; }
 // mede o quadril dos sprites originais (para agachar sem desenho novo)
@@ -138,6 +140,7 @@ function novoRound(){
 // ---------- animação
 function specDe(f){
   const d=f.def, A=d.anim;
+  if(f.parryT>0 && A.parry && ['idle','anda','agacha','defesa'].includes(f.est)) return A.parry;
   switch(f.est){
     case 'golpe': case 'final': return (d.golpe[f.golpe]||d.golpe.soco).anim;
     case 'agarra': return f.agAnim ? (d.golpe[f.agAnim]?d.golpe[f.agAnim].anim:(A[f.agAnim]||A.idle)) : (A.agarra||d.golpe.soco.anim);
@@ -148,7 +151,7 @@ function specDe(f){
     case 'agacha': return A.agacha || A.idle;
     case 'defesa': return f.agachado ? (A.defesaBaixa||A.idle) : (A.defesa||A.idle);
     case 'dano': case 'preso': case 'arremessado': return (f.danoBaixo&&A.danoBaixo) || A.dano;
-    case 'provoca': case 'reza': return A.prov || A.idle;
+    case 'provoca': case 'reza': return (f.est==='provoca'&&f.provAnim) || A.prov || A.idle;
     case 'vitoria': return A.vitoria || A.idle;
     case 'ar': return A.sobe ? (f.vy<0?A.sobe:A.desce) : A.pulo;
     case 'anda': return A.anda;
@@ -265,7 +268,7 @@ function agarrar(f){
 }
 function provocar(f){
   if(estado!=='luta'||!(f.est==='idle'||f.est==='anda'||f.est==='agacha')) return false;
-  f.est='provoca'; f.t=0; f.vx=0; fala(f,sorteia(f.def.frases.prov),1.3);
+  f.est='provoca'; f.t=0; f.vx=0; f.provAnim=f.def.anim.provs?sorteia(f.def.anim.provs):null; fala(f,sorteia(f.def.frases.prov),1.3);
   if(f.escolha==='passiva'){ const id=f.def.passiva.id, P=f.p;
     if(id==='banana' && armadilhas.filter(a=>a.tipo==='banana').length<2){ armadilhas.push({tipo:'banana',x:f.x-f.face*12,dono:f,t:0}); }
     if(id==='balas'){ P.balas=6; flutSobre(f,'RECARREGOU','#ffd21a'); } }
@@ -281,7 +284,7 @@ function pular(f,dir){ if(estado==='luta'&&(f.est==='idle'||f.est==='anda'||f.es
 // ---------- projéteis
 function dispararProj(f,e){
   const forte=f.p.copiaForte; f.p.copiaForte=false;
-  const p={forma:e.forma,cor:e.cor,x:f.x+f.face*20,y:CHAO-(e.chao?6:30),vx:f.face*(e.vel||200),vy:e.arco?-190:0,grav:e.arco?560:0,dono:f,t:0,
+  const p={forma:e.forma,cor:e.cor,x:f.x+f.face*20,y:CHAO-(e.chao?6:30),vx:f.face*(e.vel||200),vy:e.arco?-190:0,grav:e.arco?560:0,dono:f,t:0,img:e.img,imgId:f.img,
     vida:e.alcance? Math.max(0.2,e.alcance) : 2.6, dano:(e.dano||8)*(forte?1.3:1)*(f.def.esp&&f.def.esp===e?1:1), atord:e.atord||0.5, efeito:e.efeito, empurra:e.empurra, volta:e.volta, voltou:false, chao:e.chao, pequeno:e.pequeno, aleatorio:e.aleatorio};
   if(e.forma==='flash'){ p.x=f.x+f.face*26; p.vx=0; p.vida=0.25; }
   if(e.forma==='raio'){ p.y=CHAO-40; }
@@ -532,10 +535,11 @@ function passoAgarrao(f,o,dt){
 // ---------- especial final (cena)
 function passoFinal(dt){
   const c=cine, f=c.f, o=c.o; c.t+=dt; f.t+=dt;
+  const FT=f.def.finalTempo&&f.def.golpe.final; if(FT) f.finalQ=Math.min(FT.anim[1]-1,Math.floor(c.t/2.1*FT.anim[1]));
   if(c.t<0.9) return;
   if(c.t<1.05){ const alvo=o.x-f.face*28; f.x+= (alvo-f.x)*Math.min(1,dt*18); rastros.push({id:f.img,...quadroDe(f),x:f.x,y:f.y,face:f.face,t:0,cor:f.def.final.cor}); return; }
   const n=Math.floor((c.t-1.05)/0.13);
-  if(n>c.golpes && c.golpes<6){ c.golpes=n; const ult=c.golpes>=6; f.golpe=ult?'chute':(c.golpes%2?'soco2':'soco'); if(f.def.golpe.final){ f.golpe='final'; f.finalQ=ult?2:1; } f.t=0;
+  if(n>c.golpes && c.golpes<6){ c.golpes=n; const ult=c.golpes>=6; f.golpe=ult?'chute':(c.golpes%2?'soco2':'soco'); if(f.def.golpe.final){ f.golpe='final'; if(!FT) f.finalQ=ult?2:1; } f.t=0;
     rastros.push({id:f.img,...quadroDe(f),x:f.x,y:f.y,face:f.face,t:0,cor:f.def.final.cor});
     const px=o.x-f.face*6, py=CHAO-26-Math.random()*10;
     if(o.est!=='ko'){ o.est='dano'; o.stun=ult?1.0:0.5; o.t=0; o.vx=0; }
@@ -785,6 +789,7 @@ function desenhaProjeteis(){
       case 'ancora': ctx.fillStyle=p.cor; ctx.save(); ctx.translate(x,y); ctx.rotate(t*10); ctx.fillRect(-1,-6,3,12); ctx.fillRect(-5,4,11,2); ctx.fillRect(-4,-6,9,2); ctx.restore(); break;
       case 'flash': ctx.fillStyle='rgba(255,255,255,'+(1-p.t*3)+')'; ctx.beginPath(); ctx.arc(x,y,10+p.t*80,0,Math.PI*2); ctx.fill(); break;
       case 'morcegos': for(let i=0;i<4;i++){ const bx=x-dir*i*7, by=y-6+i%2*8+Math.round(Math.sin(t*20+i)*3); ctx.fillStyle='#2a1420'; ctx.fillRect(bx-3,by,7,2); ctx.fillRect(bx-4+(Math.floor(t*16+i)%2),by-1,2,1); ctx.fillRect(bx+3-(Math.floor(t*16+i)%2),by-1,2,1); ctx.fillStyle='#ff2a2a'; ctx.fillRect(bx,by,1,1); } break;
+      case 'img': { const im=IMG[p.imgId]&&IMG[p.imgId][p.img]; if(im&&im.width){ ctx.save(); ctx.translate(x,y); ctx.rotate(t*14*dir); ctx.drawImage(im,-im.width/2,-im.height/2); ctx.restore(); } else { ctx.fillStyle=p.cor; ctx.fillRect(x-3,y-3,7,7); } break; }
       case 'pocao': ctx.fillStyle='#c8c8d8'; ctx.fillRect(x-1,y-5,2,2); ctx.fillStyle=p.cor; ctx.fillRect(x-3,y-3,6,6); ctx.fillStyle='#ffffff'; ctx.fillRect(x-2,y-2,1,1); break;
       default: ctx.fillStyle=p.cor||'#ffffff'; ctx.fillRect(x-2,y-2,5,5);
     } }

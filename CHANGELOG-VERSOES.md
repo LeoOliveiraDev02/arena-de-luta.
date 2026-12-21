@@ -1,5 +1,27 @@
 # Registro de versões
 
+## v4.5.0 (2026-12-20): Zorginho desenhado
+**O que foi feito**
+- Zorginho com sprites desenhados a partir das 11 folhas do Leonardo (fundo preto): 82 quadros em 38 tiras (`assets/sprites/zorg/`, quadro 144x64, ~47 px de altura)
+  - Respiração de 8 quadros, andar, pulo, agachar, defesa em pé e agachado, pose de parry, dano alto e baixo, queda, caído, levantando, tonto (olho espiral), vitória em 4 poses
+  - Socos (direto, um-dois), "SOCO TENTACULO" (frente + soco, alcance longo), chutes, chute alto, rasteira, voadora, chute aéreo e o fim de combo "CHUTE ZETANIANO"
+  - Especial novo "Cone Voador": puxa o cone do sobretudo e arremessa; o cone gira desenhado na tela (antes era o raio abdutor)
+  - Agarrão: o tentáculo puxa o adversário, aperta, levanta, esmaga e arremessa por cima da cabeça
+  - Final "NAVE-MAE" em 12 quadros: chão brilha, tentáculos sobem, a nave desce, abdução e explosão verde (o boneco-sombra do desenho foi apagado)
+  - 5 provocações sorteadas (aponta e ri, cone e beijinho, joinha pra baixo, deitado de boa, dancinha)
+- Motor: pose de parry (`anim.parry`), provocações sorteadas (`anim.provs`), final que corre por tempo (`finalTempo`), projétil com imagem (`forma:'img'`), carregamento das listas de animação (`animsDe`)
+- Ferramentas: `folha.py` ganhou fundo preto (`tirar_preto`), quadros separados por peça do desenho (pontas que passam da divisão vêm junto) e âncora pelos pés marrons; `ferramentas/montar_zorg.py`
+- sw.js arena-v4.5.0 (+39 arquivos); APK 4.5.0 (versionCode 12)
+
+**Antes x Depois**
+- Antes: Zorginho montado por código, com raio abdutor. Depois: desenhado, com cone, tentáculo, nave e 5 provocações.
+
+**Grau de evolução: grande.** O lutador mais completo do jogo até agora (38 animações). Teste automático com todos os golpes (Zorginho, Barto, Lili, Bongo e Rubi): 0 falhas.
+
+**Pendente**
+- Pose de derrota no fim da luta (a folha tem 8 quadros de derrota; o jogo ainda não tem esse momento)
+- Forma verdadeira do Zorginho (2ª roupa) com sprites
+
 ## v4.4.0 (2026-12-20): Barto desenhado, chutes da Lili e contorno do Bongo
 **O que foi feito**
 - Barto com sprites desenhados a partir das 5 folhas do Leonardo (30 poses, golpes, agarrão, especial e final): 39 quadros em `assets/sprites/barto/` (128x76, ~52 px de altura)
