@@ -1,7 +1,7 @@
 ONDE PARAMOS — Arena de Luta
 Atualizado em 2026-12-20
 
-Estado: v4.15.0 — elenco completo: os 25 lutadores com arte desenhada e polida. Próximos: Lili HD folhas 11-26, HD para todos, segunda roupa; no final, PDF com todas as folhas.
+Estado: v4.16.0 — 4 níveis de dificuldade (CPU aprende no Aprimorado), vida em dobro e relógio de 90 s. História pronta no documento https://claude.ai/artifact/1TY4BhTB8XJGTyXtdL6rd7 (A Colheita dos Cinco). Próximo: ficha e folhas da Vesper (primeiro Arauto); depois os outros 3, mapas, Árbitro, cutscenes, modo História e troca do elenco. No final, PDF com todas as folhas.
 Decisão do Leonardo: o visual é este (sprites 16 bits). A versão 3D antiga está em legado/arena-3d/.
 
 Feito na v3.0.0 (fase 1 — menus e controles):

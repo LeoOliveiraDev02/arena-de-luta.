@@ -1,5 +1,35 @@
 # Registro de versões
 
+## v4.16.0 — 21/12/2026 — Quatro níveis de dificuldade, CPU que aprende e vida em dobro
+
+**O que foi feito**
+- Dificuldade escolhida em Jogar e em Configurações (fica salva no aparelho): Fácil, Médio, Difícil e Aprimorado (`js/motor.js`, tabela `DIF`).
+- Cada nível melhora a CPU inteira, não só o parry:
+  - parry 12% / 30% / 50% / 80% quando ela está livre;
+  - chance de defender, acerto de defesa alta ou baixa, tempo de reação (0,42 s até 0,17 s);
+  - pausa entre ataques, combos emendados, punição de golpes errados, golpe para cima em quem pula, uso de especiais;
+  - chance de erro (25% no Fácil, 2% no Aprimorado).
+- Aprendizado (Difícil pela metade, Aprimorado inteiro): a CPU guarda o que o jogador mais faz (soco, chute, alto, baixo, pulo, agarrão, especial, defesa) em `arena.perfil` e:
+  - apara mais o golpe que você repete (no máximo 85%);
+  - evita ficar colada em quem agarra muito e agarra mais quem defende muito;
+  - usa mais golpe para cima contra quem pula muito.
+- Botão "Esquecer meu estilo" em Configurações apaga o que a CPU aprendeu.
+- Vida em dobro sem mudar a barra (`ESC_DANO = 0.5` em todo dano, inclusive defesa e agarrão); relógio do round de 60 para 90 segundos (`TEMPO_ROUND`).
+- Correção: o parry de sair de combo usava o mesmo tempo de espera do parry normal e travava o parry da CPU por 1,2 s.
+- Documento da história "Arena de Luta: A Colheita dos Cinco" (Ordem dos Cinco, 4 Arautos, Árbitro, desejos, mapas, cutscenes e prompts), link no ONDE-PARAMOS.
+
+**Antes x Depois**
+- Antes: um nível só; a CPU defendia ao acaso (5% por quadro) e aparava 8%.
+- Depois, parry medido em 3.000 golpes por nível: Fácil 11,2%, Médio 29,7%, Difícil 49,4%, Aprimorado 80,5% (com o jogador viciado em soco: Difícil 58,3%; no Aprimorado o teto é 85%, colocado depois da medição de 92,2%).
+- Vida, medida com a Brasa batendo sem parar: antes nocauteava em 13,3 s com a barra de especial em 250 de 300 (o especial final nunca ficava pronto); com vida em dobro, nocauteou em 21,6 s e a barra chegou a 300.
+- Num teste de jogador que só ataca: no Fácil a CPU terminou com 1 de vida; no Difícil e no Aprimorado a CPU venceu.
+
+**Grau de evolução:** grande — a luta contra a CPU mudou por completo e o jogo ganhou a base da história. Medido: teste de luta automático com 8 lutadores sem falha (FALHAS 0).
+
+**Pendente**
+- Fichas dos 4 Arautos e do Árbitro, mapas novos, cutscenes, modo História e troca do elenco (ordem no documento da história).
+- Segunda roupa dos lutadores novos; folhas KOF 11-26 da Lili HD; PDF final com todas as folhas.
+
 ## v4.15.0 — 21/12/2026 — Os últimos 4 com arte desenhada: elenco completo
 
 **O que foi feito**

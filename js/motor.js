@@ -2,6 +2,28 @@
 'use strict';
 const cv=document.getElementById('tela'), ctx=cv.getContext('2d');
 const H=160, Y0=26, CHAO=133, PALCO=1200, PODER_MAX=300, NIVEL=100;
+let ESC_DANO=0.5; // vida efetiva = 100/ESC_DANO = 2x (a barra continua do mesmo tamanho)
+const TEMPO_ROUND=90;
+// ---------- dificuldade da CPU: cada nível melhora tudo junto, não só o parry
+// parry: chance de aparar um golpe quando está livre | defesa: chance de segurar | altura: acerta alto/baixo
+// reacao: segundos para decidir | cd: pausa entre ataques | combo: emendar golpes | punir: atacar nas brechas
+// antiAereo: golpe pra cima em quem pula | erro: chance de fazer besteira | aprende: peso do estilo do jogador
+const DIF={
+  facil:     {nome:'Fácil',      parry:.12, defesa:.15, altura:.50, reacao:.42, cd:[.80,.90], combo:.25, punir:.08, antiAereo:.10, esp:.006, final:.008, agarra:.18, erro:.25, aprende:0},
+  medio:     {nome:'Médio',      parry:.30, defesa:.35, altura:.70, reacao:.30, cd:[.50,.60], combo:.50, punir:.30, antiAereo:.35, esp:.015, final:.02,  agarra:.28, erro:.12, aprende:0},
+  dificil:   {nome:'Difícil',    parry:.50, defesa:.55, altura:.85, reacao:.22, cd:[.35,.40], combo:.75, punir:.60, antiAereo:.60, esp:.025, final:.04,  agarra:.34, erro:.05, aprende:.5},
+  aprimorado:{nome:'Aprimorado', parry:.80, defesa:.70, altura:.95, reacao:.17, cd:[.25,.30], combo:.90, punir:.85, antiAereo:.80, esp:.03,  final:.06,  agarra:.40, erro:.02, aprende:1}
+};
+// reação mínima de gente (0,17 s) e erro de 2% mesmo no Aprimorado: muito difícil, mas dá pra vencer
+function dif(){ return DIF[CONFIG.dificuldade]||DIF.medio; }
+// ---------- perfil do jogador: a CPU guarda o que você mais faz (fica salvo no aparelho)
+const PERFIL_VAZIO={soco:0,chute:0,alto:0,baixo:0,pulo:0,agarra:0,esp:0,defende:0,parry:0,longe:0,perto:0};
+let PERFIL=Object.assign({},PERFIL_VAZIO);
+try{ const pf=JSON.parse(localStorage.getItem('arena.perfil')||'null'); if(pf) PERFIL=Object.assign({},PERFIL_VAZIO,pf); }catch(e){}
+let perfilSujo=0;
+function anotar(k,q=1){ if(!(k in PERFIL)) return; for(const c in PERFIL) PERFIL[c]*=0.995; PERFIL[k]+=q; perfilSujo++; }
+function salvarPerfil(){ if(!perfilSujo) return; perfilSujo=0; try{ localStorage.setItem('arena.perfil',JSON.stringify(PERFIL)); }catch(e){} }
+function parte(k,grupo){ let t=0; for(const c of grupo) t+=PERFIL[c]; return t>4 ? PERFIL[k]/t : 1/grupo.length; }
 let W=340, RES=1; // RES 2 = tela com o dobro de pixels (DLC em HD)
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const sorteia=a=>a[Math.floor(Math.random()*a.length)];
@@ -21,7 +43,7 @@ const FOGO=['#ffffff','#fff27a','#ffd21a','#ffb01e','#ff7a1e','#e8401e','#b02010
 
 // ---------- som sintetizado
 let actx=null;
-const CONFIG={som:true, volume:0.8, estilo:'arcade', tamanho:1, opacidade:0.85, pos:null};
+const CONFIG={som:true, volume:0.8, estilo:'arcade', tamanho:1, opacidade:0.85, pos:null, dificuldade:'medio'};
 function audio(){ if(!actx){ try{ actx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(actx&&actx.state==='suspended') actx.resume(); }
 function bip(tipo){
   if(!actx||!CONFIG.som||CONFIG.volume<=0) return; const t=actx.currentTime, V=CONFIG.volume;
@@ -134,7 +156,7 @@ function novoRound(){
   if(JOGO.modo==='dlc' && P2.def.traje2) trocarTraje(P2,'traje2',false);
   if(JOGO.modo==='teste'){ P2.oculto=true; P2.x=2000; }
   if(JOGO.modo==='treino'||JOGO.modo==='teste'){ P1.poder=PODER_MAX; }
-  estado='intro'; estT=0; relogio=60; camX=600; faiscas=[]; lento=1; textoGrande=null; baloes=[]; projeteis=[]; rastros=[]; cine=null; flutuantes=[]; armadilhas=[]; poeira=[];
+  salvarPerfil(); estado='intro'; estT=0; relogio=TEMPO_ROUND; camX=600; faiscas=[]; lento=1; textoGrande=null; baloes=[]; projeteis=[]; rastros=[]; cine=null; flutuantes=[]; armadilhas=[]; poeira=[];
   if(round===1 && JOGO.modo!=='treino' && JOGO.modo!=='teste'){
     const chave=[P1.id,P2.id].sort().join('|'), conv=CONVERSAS[chave];
     JOGO.conversa = conv ? conv.map(([q,s,r])=>[q===P1.id?P1:P2,s,r]) : [[P1,sorteia(P1.def.frases.intro)],[P2,sorteia(P2.def.frases.intro)]];
@@ -243,6 +265,7 @@ function golpear(f,botao,dir='neutro'){
   if(f.puloPendente>0 && dir==='cima'){ f.puloPendente=0; }
   const o=f===P1?P2:P1, dist=Math.abs(o.x-f.x), P=f.p, pass=f.escolha==='passiva'?f.def.passiva.id:null;
   let nome=nomeGolpe(f,botao,dir); if(!f.def.golpe[nome]) nome=botao;
+  if(f===P1){ anotar(botao); const nv=(f.def.golpe[nome]||{}).nivel; anotar(nv==='baixo'?'baixo':'alto'); anotar(dist>70?'longe':'perto',0.5); }
   // passivas que trocam o golpe por tiro
   f.tiro=null;
   if(pass==='balas' && botao==='chute' && dir==='neutro' && f.y===0 && dist>70 && P.balas>0){ P.balas--; nome='soco'; f.tiro={forma:'bala',cor:'#ffd21a',vel:420,dano:5,atord:.35}; }
@@ -252,12 +275,13 @@ function golpear(f,botao,dir='neutro'){
 function iniciarGolpe(f,nome){
   const g=f.def.golpe[nome];
   if(g.salto){ f.vx=f.face*g.salto[0]; f.vy=g.salto[1]; f.y=Math.max(f.y,1); }
-  f.est='golpe'; f.golpe=nome; f.t=0; f.acertou=false; f.disparou=false; f.agachado=false;
+  f.est='golpe'; f.golpe=nome; f.t=0; f.acertou=false; f.disparou=false; f.agachado=false; f.t0id=(f.t0id||0)+1;
   bip(g.corte?'lamina':'vento'); return true;
 }
 function atacar(f,tipo){ if(tipo==='esp') return especial(f); return golpear(f,tipo,f===P1?dirP1():'neutro'); }
 function especial(f){
   if(estado!=='luta'||!livre(f)) return false;
+  if(f===P1) anotar('esp');
   const gratis = f.escolha==='passiva'&&f.def.passiva.id==='copia'&&f.p.copia;
   if(!gratis){ if(f.poder<NIVEL) return false; f.poder-=NIVEL; } else { f.p.copia=false; f.p.copiaForte=true; flutSobre(f,'COPIADO!','#3af0ff'); }
   f.tiro=null;
@@ -274,7 +298,7 @@ function especialFinal(f){
 const TEMA_ANIM={socos:['soco','soco2','chute'], padrao:['soco','soco2','chute']};
 function agarrar(f){
   if(estado!=='luta'||!(f.est==='idle'||f.est==='anda'||f.est==='agacha')) return false;
-  const o=f===P1?P2:P1, dist=Math.abs(o.x-f.x);
+  const o=f===P1?P2:P1, dist=Math.abs(o.x-f.x); if(f===P1) anotar('agarra');
   if(o.oculto||dist>36||o.y>0||['ko','agarra','preso','caido','levanta','arremessado'].includes(o.est)){ f.est='golpe'; f.golpe='soco'; f.t=0; f.acertou=true; fala(f,'?',0.6); return false; }
   f.est='agarra'; f.t=0; f.vx=0; f.gp=0; f.agAnim=null; f.agT=0; o.est='preso'; o.t=0; o.hitT=0; o.vx=0; o.golpe=null; o.fila=null; o.parryT=0;
   f.face=o.x>f.x?1:-1; o.face=-f.face; f.prop=f.def.agarrao||'socos'; o.propDe=f; o.propT=0;
@@ -291,9 +315,9 @@ function provocar(f){
 function aparar(f){
   if(estado!=='luta'||f.parryCd>0||f.oculto) return false;
   if(!['idle','anda','agacha','defesa','dano','ar'].includes(f.est)) return false;
-  f.parryT=0.2; f.parryCd=0.75; f.flashT=0.2; bip('parryTenta'); return true;
+  if(f===P1) anotar('parry'); f.parryT=0.2; f.parryCd=0.75; f.flashT=0.2; bip('parryTenta'); return true;
 }
-function pular(f,dir){ if(estado==='luta'&&(f.est==='idle'||f.est==='anda'||f.est==='agacha')){ f.est='ar'; const mola=f.p.molaT>0?1.18:1; f.vy=-f.def.pulo*mola; f.y=1; f.t=0; f.vx=dir*70; } }
+function pular(f,dir){ if(estado==='luta'&&(f.est==='idle'||f.est==='anda'||f.est==='agacha')){ if(f===P1) anotar('pulo'); f.est='ar'; const mola=f.p.molaT>0?1.18:1; f.vy=-f.def.pulo*mola; f.y=1; f.t=0; f.vx=dir*70; } }
 
 // ---------- projéteis
 function dispararProj(f,e){
@@ -323,6 +347,7 @@ function explosao(p){ faiscas.push({x:p.x,y:CHAO-8,t:0,tipo:'forte'}); tremor=0.
   const alvo=p.dono===P1?P2:P1; if(!alvo.oculto&&alvo.est!=='ko'&&alvo.est!=='caido'&&alvo.est!=='derrota'&&Math.abs(alvo.x-p.x)<26&&alvo.y<30) acertoProj(p,alvo); }
 function acertoProj(p,d){
   const a=p.dono, px=p.x, py=p.y;
+  if(d!==P1 && iaReage(d,a,{nivel:'meio',proj:1})){ parry(d,a,px,py,true); return; }
   if(d.parryT>0){ parry(d,a,px,py,true); return; }
   const segura = d===P1 ? tras() : d.ia.defT>0;
   if(segura && d.y===0 && ['idle','anda','defesa','agacha'].includes(d.est)){ defender(d,a,{dano:p.dano,emp:60,esp:1},px,py,d===P1?baixoP1():d.ia.defBaixa); return; }
@@ -351,6 +376,7 @@ function acerto(a,d,g){
   const px=a.x+a.face*Math.max(8,Math.min(dist,g.alc-4)), py=CHAO-d.y-(g.nivel==='baixo'?10:(g.ar?30:26));
   // previsão (Madame Lua): desvia sozinha
   if(d.escolha==='passiva'&&d.def.passiva.id==='previsao'&&d.p.prevT<=0&&d.y===0&&!['preso','agarra'].includes(d.est)){ d.p.prevT=10; d.x=clamp(d.x-a.face*16,20,PALCO-20); flutSobre(d,'EU PREVI!','#c88aff'); bip('fumaca'); return; }
+  if(d!==P1 && iaReage(d,a,g)){ parry(d,a,px,py,false); return; }
   if(d.parryT>0 && d.est!=='preso'){ parry(d,a,px,py,false); return; }
   const segurando = d===P1 ? tras() : d.ia.defT>0;
   if(segurando && d.y===0 && ['idle','anda','defesa','agacha'].includes(d.est)){
@@ -378,8 +404,9 @@ function acerto(a,d,g){
 }
 const botaoDe=n=> n&&n.startsWith('chute') ? 'chute' : 'soco';
 function defender(d,a,g,px,py,agach){
+  if(d===P1) anotar('defende');
   d.est='defesa'; d.agachado=!!agach; d.stun=0.16+(g.dano||6)*0.012; d.t=0; d.vx=a.face*(g.emp||60)*0.5;
-  const chip=(g.dano||6)*(g.esp?0.25:0.12); d.vida=Math.max(0,d.vida-chip);
+  const chip=(g.dano||6)*(g.esp?0.25:0.12)*ESC_DANO; d.vida=Math.max(0,d.vida-chip);
   d.guarda-=(g.dano||6)*2.4*(g.forte?1.3:1)*(g.esp?1.5:1); d.guardaT=1.1; d.poder=Math.min(PODER_MAX,d.poder+8);
   faiscas.push({x:px,y:py,t:0,tipo:'defesa'}); bip('defesa'); pausa=0.04;
   if(d.escolha==='passiva'){ const P=d.p; P.blocos=(P.blocos||0)+1;
@@ -416,7 +443,7 @@ function aplicarDano(a,d,dano,atord,emp,tipoFaisca,px,py,forte,g){
   const esc = a.comboT>0 ? Math.max(0.45,1-0.1*Math.max(0,a.combo-1)) : 1;
   dano*=mult(a)*esc;
   a.combo=(a.comboT>0?a.combo+1:1); a.comboT=1.1; if(a.combo<2){ a.p.notaCombo=false; a.p.notaC4=false; }
-  const golpeAntes=d.golpe; d.vida=Math.max(0,d.vida-dano); d.golpe=null; d.fila=null; d.cadeia=[]; d.p.blocos=0; d.agachado=false;
+  dano*=ESC_DANO; const golpeAntes=d.golpe; d.vida=Math.max(0,d.vida-dano); d.golpe=null; d.fila=null; d.cadeia=[]; d.p.blocos=0; d.agachado=false;
   const ef=g.efeito;
   if(d.est!=='preso' && d.est!=='arremessado'){
     if(d.lancado && d.y>0){ d.vy=Math.min(d.vy,-130); d.vx=a.face*50; d.est='dano'; d.stun=9; }
@@ -525,7 +552,7 @@ function passoAgarrao(f,o,dt){
   if(T<1.0){ const i=Math.min(2,Math.floor((T-0.25)/0.25)), ini=0.25+i*0.25;
     f.agAnim=seq[i]; f.agT=T-ini; o.x=alvoX+f.face*o.recuo;
     if(i>=f.gp){ f.gp=i+1; const px=o.x-f.face*4, py=CHAO-28+(i===2?-4:0);
-      const dano=(i<2?3:4)*mult(f); o.vida=Math.max(0,o.vida-dano); o.hitT=0; o.recuo=6; o.propT=0;
+      const dano=(i<2?3:4)*mult(f)*ESC_DANO; o.vida=Math.max(0,o.vida-dano); o.hitT=0; o.recuo=6; o.propT=0;
       faiscas.push({x:px,y:py,t:0,tipo:i===2?'forte':'normal',dir:f.face}); pausa=0.05; tremor=0.12; bip(i===2?'forte':'acerto');
       if(o.vida<=0){ nocaute(f,o); f.est='idle'; return; } }
     return; }
@@ -536,7 +563,7 @@ function passoAgarrao(f,o,dt){
     o.x=ini+(fimX-ini)*k; o.y=Math.sin(k*Math.PI)*44; o.rot=-f.face*k*Math.PI*0.95; return; }
   // pancada no chão
   if(o.est==='arremessado'){ o.y=0; o.rot=0; o.est='caido'; o.caidoT=0.8; o.t=0; o.face=-o.face;
-    o.vida=Math.max(0,o.vida-9*mult(f)); tremor=0.32; flash=0.08; bip('forte'); poeiraChao(o.x); faiscas.push({x:o.x,y:CHAO-6,t:0,tipo:'forte'});
+    o.vida=Math.max(0,o.vida-9*mult(f)*ESC_DANO); tremor=0.32; flash=0.08; bip('forte'); poeiraChao(o.x); faiscas.push({x:o.x,y:CHAO-6,t:0,tipo:'forte'});
     if(f.escolha==='passiva'){ const id=f.def.passiva.id;
       if(id==='rock') ganhaNota(f,'agarrao');
       if(id==='saque'){ const r=Math.min(o.poder,33); o.poder-=r; f.poder=Math.min(PODER_MAX,f.poder+r); flutSobre(f,'SAQUE! +'+Math.round(r),'#ffd21a'); }
@@ -563,36 +590,78 @@ function passoFinal(dt){
   if(c.t>2.1 || o.est==='ko'){ cine=null; f.est='idle'; f.t=0; }
 }
 
-// ---------- inteligência do rival
+// ---------- inteligência do rival (níveis em DIF, estilo do jogador em PERFIL)
+// Chamada quando um golpe vai acertar a CPU. Devolve true se ela apara (parry); senão pode segurar a defesa.
+function iaReage(d,a,g){
+  if(!d.ia || JOGO.modo==='treino' || d.oculto) return false;
+  const D=dif(), m=d.ia;
+  if(!['idle','anda','agacha','defesa'].includes(d.est) || d.y>0) return false; // atacando ou no ar: não dá
+  if(m.parryCd>0) return false;
+  // aprende: quanto mais você repete o mesmo tipo de golpe, mais ela espera por ele
+  const bot = a.golpe ? botaoDe(a.golpe) : 'soco';
+  const vicio = g.proj ? parte('esp',['soco','chute','esp']) : parte(bot,['soco','chute']);
+  const bonus = D.aprende * Math.max(0, vicio-0.5) * 0.4;
+  if(Math.random() < Math.min(0.85, D.parry + bonus)){ m.parryCd=0.6; d.parryCd=0; return true; }
+  if(Math.random() < Math.min(0.95, D.defesa + bonus)){
+    m.defT=0.35;
+    const certo = g.nivel==='baixo';
+    m.defBaixa = Math.random() < Math.min(0.99, D.altura + bonus) ? certo : !certo;
+  }
+  return false;
+}
 function ia(f,o,dt){
   if(f.oculto) return;
   if(JOGO.modo==='treino'){ if(f.est==='anda') f.est='idle'; f.vx=0; return; }
-  const m=f.ia, g=f.def.golpe; m.t-=dt; m.cd-=dt; m.defT-=dt; m.parryCd-=dt;
-  // tenta parry para sair de combo
-  if(f.est==='dano' && o.combo>=2 && m.parryCd<=0 && o.est==='golpe'){ m.parryCd=1.2; if(Math.random()<0.18) aparar(f); }
+  const D=dif(), m=f.ia, g=f.def.golpe; m.t-=dt; m.cd-=dt; m.defT-=dt; m.parryCd-=dt;
+  if(m.brecha===undefined){ m.brecha=null; m.puniu=0; }
+  // escapar de combo com parry (mais fraco que o parry normal)
+  m.escCd=(m.escCd||0)-dt;
+  if(f.est==='dano' && o.combo>=2 && m.escCd<=0 && o.est==='golpe'){ m.escCd=1.2; if(Math.random()<D.parry*0.4) aparar(f); }
   if(!['idle','anda','agacha'].includes(f.est)) return;
   const dist=Math.abs(o.x-f.x), alc=g.soco.alc;
-  if(o.est==='golpe' && dist<(o.def.golpe[o.golpe].alc+16) && m.defT<=0 && Math.random()<0.05){ m.defT=0.45; const og=o.def.golpe[o.golpe]; m.defBaixa = og.nivel==='baixo' ? Math.random()<0.7 : Math.random()<0.12; if(Math.random()<0.08) aparar(f); }
-  for(const p of projeteis) if(p.dono===o && Math.abs(p.x-f.x)<90 && m.defT<=0 && Math.random()<0.06){ if(Math.random()<0.5){ pular(f,0); return; } m.defT=0.5; m.defBaixa=false; }
+  for(const p of projeteis) if(p.dono===o && Math.abs(p.x-f.x)<90 && m.defT<=0 && Math.random()<D.defesa*0.12){ if(Math.random()<0.5){ pular(f,f.face); return; } m.defT=0.5; m.defBaixa=false; }
   if(m.defT>0){ f.est=m.defBaixa?'agacha':'idle'; f.vx=0; return; }
   if(f.est==='agacha') f.est='idle';
-  if(f.escolha==='final' && f.poder>=PODER_MAX && dist<120 && Math.random()<0.02){ especialFinal(f); return; }
-  if(g.esp.proj && f.poder>=NIVEL && dist>90 && m.cd<=0 && Math.random()<0.02){ especial(f); m.cd=1.2; return; }
-  if(m.t<=0){ m.t=0.12+Math.random()*0.3;
-    if(dist>alc){ m.acao = Math.random()<0.85?'vem':(Math.random()<0.5?'pula':(Math.random()<0.4?'provoca':'para')); }
-    else if(dist<24){ m.acao = Math.random()<0.3?'vai':(Math.random()<0.35?'agarra':'bate'); }
-    else m.acao = (m.cd<=0 && Math.random()<0.75) ? 'bate' : (Math.random()<0.3?'vai':'para');
+  // ---- punir brechas: golpe errado, parry errado, caindo do pulo
+  const errou = (o.est==='golpe' && !o.acertou && o.t>0.18) || o.vulneravel>0 || (o.est==='levanta');
+  const chave=o.est+':'+(o.t0id||0);
+  if(errou && m.brecha!==chave){ m.brecha=chave; m.puniu = Math.random()<D.punir; }
+  if(!errou) m.brecha=null;
+  if(errou && m.puniu && dist<alc+14){
+    m.puniu=false;
+    if(f.poder>=NIVEL && Math.random()<0.4) especial(f);
+    else { golpear(f,'chute','frente'); if(Math.random()<D.combo) f.fila={botao:'soco',dir:'neutro'}; }
+    m.cd=D.cd[0]; return; }
+  // ---- anti-aéreo: quem pula muito leva golpe pra cima
+  const pulador = D.aprende*Math.max(0,parte('pulo',['pulo','soco','chute'])-0.2);
+  if(o.y>8 && dist<alc+22 && m.cd<=0 && Math.random() < (D.antiAereo+pulador)*0.25){ golpear(f,'soco','cima'); m.cd=D.cd[0]; return; }
+  // ---- especiais
+  if(f.escolha==='final' && f.poder>=PODER_MAX && dist<120 && Math.random()<D.final){ especialFinal(f); return; }
+  if(g.esp.proj && f.poder>=NIVEL && dist>90 && m.cd<=0 && Math.random()<D.esp){ especial(f); m.cd=1.2; return; }
+  // ---- decisão (o tempo de reação muda com o nível)
+  if(m.t<=0){ m.t=D.reacao*(0.7+Math.random()*0.6);
+    const fogeAgarrao = D.aprende*parte('agarra',['agarra','soco','chute'])*1.5; // você agarra muito: ela não fica colada
+    const defensor = D.aprende*parte('defende',['defende','soco','chute']); // você defende muito: ela agarra mais
+    if(Math.random()<D.erro){ m.acao=sorteia(['para','vai','provoca','vem']); }
+    else if(dist>alc){ m.acao = Math.random()<0.85?'vem':(Math.random()<0.5?'pula':(Math.random()<0.4*(1-D.aprende)?'provoca':'para')); }
+    else if(dist<24){ m.acao = Math.random()<0.2+fogeAgarrao ? 'vai' : (Math.random()<D.agarra+defensor*0.4?'agarra':'bate'); }
+    else m.acao = (m.cd<=0 && Math.random()<0.6+D.combo*0.3) ? 'bate' : (Math.random()<0.3?'vai':'para');
   }
   if(m.acao==='pula'){ pular(f,f.face); m.acao='para'; return; }
   if(m.acao==='provoca'){ provocar(f); m.acao='para'; m.cd=0.6; return; }
   if(m.acao==='agarra' && m.cd<=0){ agarrar(f); m.cd=1.2; m.acao='para'; return; }
   if(m.acao==='bate' && m.cd<=0 && dist<alc+6){
-    if(f.poder>=NIVEL && Math.random()<0.15){ especial(f); }
-    else { const botao=Math.random()<0.55?'soco':'chute', r=Math.random();
-      const dir = o.y>10&&r<0.4 ? 'cima' : (r<0.55?'neutro':sorteia(['frente','baixo','cima','neutro']));
-      golpear(f,botao,dir); if(Math.random()<0.6) f.fila={botao:botao==='soco'?'chute':'soco',dir:'neutro'}; }
-    m.cd=0.45+Math.random()*0.7; m.acao='para'; return; }
-  const sp = m.acao==='vem' ? f.face*velocidade(f)*0.78 : m.acao==='vai' ? -f.face*velocidade(f)*0.6 : 0;
+    if(f.poder>=NIVEL && Math.random()<0.1+D.combo*0.1){ especial(f); }
+    else {
+      // aprende: se você se agacha/defende baixo muito, ela ataca por cima, e vice-versa
+      const baixoDele = D.aprende*(parte('baixo',['baixo','alto'])-0.5);
+      const botao=Math.random()<0.55?'soco':'chute', r=Math.random();
+      let dir = o.y>10&&r<0.4 ? 'cima' : (r<0.55?'neutro':sorteia(['frente','baixo','cima','neutro']));
+      if(baixoDele>0.1 && dir==='baixo') dir='frente';
+      golpear(f,botao,dir);
+      if(Math.random()<D.combo) f.fila={botao:botao==='soco'?'chute':'soco',dir:Math.random()<D.combo*0.5?'frente':'neutro'}; }
+    m.cd=D.cd[0]+Math.random()*D.cd[1]; m.acao='para'; return; }
+  const sp = m.acao==='vem' ? f.face*velocidade(f)*(0.7+D.combo*0.15) : m.acao==='vai' ? -f.face*velocidade(f)*0.6 : 0;
   f.vx=sp; f.est = sp ? 'anda' : 'idle';
 }
 

@@ -53,6 +53,8 @@ button{font-family:'Silkscreen',monospace;color:inherit;cursor:pointer}
 <!-- jogar -->
 <section class="tela" id="mJogar"><button class="voltar" data-ir="mMenu">◀ Voltar</button><div class="coluna">
   <div class="titulo">Jogar</div>
+  <div class="linha">Dificuldade <div class="seg" id="cfgDif"><button data-v="facil">Fácil</button><button data-v="medio">Médio</button><button data-v="dificil">Difícil</button><button data-v="aprimorado">Aprimorado</button></div></div>
+  <small id="difTxt" class="difTxt"></small>
   <button class="op" data-modo="arcade">Arcade <small>vença todos em sequência</small></button>
   <button class="op" data-modo="infinito">Lutas infinitas <small id="recordeTxt">recorde: 0</small></button>
   <button class="op" data-modo="treino">Treino <small>rival parado, barra cheia</small></button>
@@ -122,11 +124,15 @@ button{font-family:'Silkscreen',monospace;color:inherit;cursor:pointer}
 .linha input[type=range]{width:46%;accent-color:var(--ouro);height:28px}
 .seg{display:flex;gap:4px}.seg button{font:700 11px 'Silkscreen',monospace;background:#1a1628;border:2px solid var(--borda);min-height:34px;padding:0 8px}
 .seg button.on{border-color:var(--ouro);color:var(--ouro)}
+.seg{flex-wrap:wrap;justify-content:flex-end}.difTxt{display:block;text-align:center;font:400 15px 'VT323',monospace;color:#c8c0d8;margin:-4px 0 2px}
 #mConfig .grade{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 #mConfig{overflow-y:auto}
+#mJogar{overflow-y:auto}
 </style>
 <section class="tela" id="mConfig"><button class="voltar" id="cfgVoltar">◀ Voltar</button><div class="coluna">
   <div class="titulo">Configurações</div>
+  <div class="linha">Dificuldade <div class="seg" id="cfgDif2"><button data-v="facil">Fácil</button><button data-v="medio">Médio</button><button data-v="dificil">Difícil</button><button data-v="aprimorado">Aprimorado</button></div></div>
+  <button class="op" id="cfgEsquecer">Esquecer meu estilo <small>o que a CPU aprendeu</small></button>
   <div class="linha">Som <div class="seg"><button id="cfgSomOn">Ligado</button><button id="cfgSomOff">Desligado</button></div></div>
   <div class="linha">Volume <input type="range" id="cfgVolume" min="0" max="1" step="0.05" aria-label="Volume"></div>
   <div class="linha">Estilo dos botões <div class="seg" id="cfgEstilo"><button data-v="arcade">Arcade</button><button data-v="pixel">Pixel</button><button data-v="fantasma">Fantasma</button></div></div>

@@ -16,7 +16,12 @@ function aplicarConfig(){
   $('#cfgSomOn').classList.toggle('on',CONFIG.som); $('#cfgSomOff').classList.toggle('on',!CONFIG.som);
   $('#cfgVolume').value=CONFIG.volume; $('#cfgTam').value=CONFIG.tamanho; $('#cfgOpac').value=CONFIG.opacidade;
   for(const b of $('#cfgEstilo').children) b.classList.toggle('on',b.dataset.v===CONFIG.estilo);
+  for(const id of ['#cfgDif','#cfgDif2']) for(const b of $(id).children) b.classList.toggle('on',b.dataset.v===CONFIG.dificuldade);
+  const DT={facil:'CPU erra bastante e quase não apara',medio:'CPU equilibrada',dificil:'CPU pune seus erros e apara metade dos golpes',aprimorado:'CPU apara quase tudo e aprende seu estilo'};
+  $('#difTxt').textContent=DT[CONFIG.dificuldade]||'';
 }
+for(const id of ['#cfgDif','#cfgDif2']) for(const b of $(id).children) b.addEventListener('click',()=>{ audio(); bip('cursor'); CONFIG.dificuldade=b.dataset.v; salvarConfig(); aplicarConfig(); });
+$('#cfgEsquecer').addEventListener('click',()=>{ audio(); bip('escolhe'); PERFIL=Object.assign({},PERFIL_VAZIO); perfilSujo=1; salvarPerfil(); $('#cfgEsquecer').querySelector('small').textContent='apagado'; });
 
 // ---------- troca de telas
 function irPara(novo){
