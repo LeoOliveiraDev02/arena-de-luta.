@@ -2,7 +2,7 @@
 'use strict';
 const cv=document.getElementById('tela'), ctx=cv.getContext('2d');
 const H=160, Y0=26, CHAO=133, PALCO=1200, PODER_MAX=300, NIVEL=100;
-let W=340;
+let W=340, RES=1; // RES 2 = tela com o dobro de pixels (DLC em HD)
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const sorteia=a=>a[Math.floor(Math.random()*a.length)];
 
@@ -62,18 +62,18 @@ const IMG={comum:{}}; let faltam=0, aoCarregar=null;
 // animações do lutador (listas como as provocações sorteadas entram uma a uma)
 function animsDe(d){ const r=[]; for(const a of Object.values(d.anim)) if(Array.isArray(a[0])) r.push(...a); else r.push(a); return r; }
 function carrega(alvo,nome,src){ src=(window.EMBUTIDO&&window.EMBUTIDO[src])||src; const im=new Image(); faltam++; im.onload=im.onerror=()=>{ if(--faltam===0&&aoCarregar) aoCarregar(); }; im.src=src; alvo[nome]=im; }
-for(const id of ORDEM){ const d=LUTADORES[id]; if(d.gerado) continue; IMG[id]={}; const arqs=new Set();
+for(const id of ORDEM.concat(EXTRAS)){ const d=LUTADORES[id]; if(d.gerado) continue; IMG[id]={}; const arqs=new Set();
   for(const a of animsDe(d)) arqs.add(a[0]); for(const g of Object.values(d.golpe)) arqs.add(g.anim[0]);
   for(const a of arqs) carrega(IMG[id],a,'assets/sprites/'+d.pasta+'/'+a+'.png');
   if(d.arqTraje) for(const t in d.arqTraje){ IMG[id+'#'+t]={}; const so=d.arqTrajeSo&&d.arqTrajeSo[t];
     for(const a of arqs){ if(so&&!so.includes(a)) IMG[id+'#'+t][a]=IMG[id][a]; else carrega(IMG[id+'#'+t],a,'assets/sprites/'+d.pasta+'/'+d.arqTraje[t]+a+'.png'); } } }
-carrega(IMG.comum,'rua','assets/cenarios/rua.png'); carrega(IMG.comum,'sombra','assets/sprites/sombra.png');
+carrega(IMG.comum,'rua','assets/cenarios/rua.png'); carrega(IMG.comum,'sombra','assets/sprites/sombra.png'); carrega(IMG.comum,'faiscaHD','assets/sprites/faisca_hd.png');
 function specPorArquivo(d,arq){ for(const a of animsDe(d)) if(a[0]===arq) return a; for(const g of Object.values(d.golpe)) if(g.anim[0]===arq) return g.anim; return d.anim.idle; }
 // folhas dos lutadores gerados (traje: 0, 'traje2', 'intro', 'sucubo')
 function imgsDe(id,traje){ const k=traje?id+'#'+traje:id; if(!IMG[k]) IMG[k]=BONECO.gerar(trajeDe(id,traje||null)).folhas; return k; }
 // mede o quadril dos sprites originais (para agachar sem desenho novo)
 function medirCorpos(){
-  for(const id of ORDEM){ const d=LUTADORES[id]; if(d.gerado){ IMG[id]=IMG[id]||BONECO.gerar(NOVOS[id].ap).folhas; continue; }
+  for(const id of ORDEM.concat(EXTRAS)){ const d=LUTADORES[id]; if(d.gerado){ IMG[id]=IMG[id]||BONECO.gerar(NOVOS[id].ap).folhas; continue; }
     let topo=d.ay-Math.min(d.fh,70);
     try{ const im=IMG[id][d.anim.idle[0]], c=document.createElement('canvas'); c.width=d.fw; c.height=d.fh; const x=c.getContext('2d'); x.drawImage(im,0,0,d.fw,d.fh,0,0,d.fw,d.fh);
       const px=x.getImageData(0,0,d.fw,d.fh).data; achou: for(let y=0;y<d.fh;y++) for(let i=0;i<d.fw;i++) if(px[(y*d.fw+i)*4+3]>40){ topo=y; break achou; } }catch(e){}
@@ -100,12 +100,13 @@ function lutador(id,x,face,escolha){
 }
 function fala(f,s,dur=1.6){ baloes=baloes.filter(b=>b.f!==f); baloes.push({f,s,t:0,dur:Math.max(dur,0.9+s.length*0.035)}); bip('fala'); }
 function flut(x,y,s,cor,esc=1,dur=0.9){ flutuantes.push({x,y,s,cor,esc,t:0,dur}); }
-function flutSobre(f,s,cor,esc=1){ flut(f.x,CHAO-f.y-(f.def.gerado?62:(f.def.ay-(f.def.topo||0))+6),s,cor,esc); }
+function flutSobre(f,s,cor,esc=1){ flut(f.x,CHAO-f.y-(f.def.gerado?62:(f.def.ay-(f.def.topo||0))/(f.def.res||1)+6),s,cor,esc); }
 function trocarTraje(f,traje,efeito){ if(!f.def.gerado&&!f.def.arqTraje) return; f.traje=traje; f.img=f.def.gerado?imgsDe(f.id,traje):(traje&&f.def.arqTraje[traje]?f.id+'#'+traje:f.id);
   if(efeito){ for(let i=0;i<10;i++) poeira.push({x:f.x+(Math.random()-0.5)*28,y:CHAO-f.y-Math.random()*50,vx:(Math.random()-0.5)*40,vy:-20-Math.random()*30,t:0,dur:0.6,cor:'#e8e0f0'}); bip('fumaca'); flash=Math.max(flash,0.1); } }
 
 // ---------- sessão (modos de jogo)
 function comecarSessao(modo,p1,escolha){
+  const r=modo==='dlc'?2:1; if(r!==RES){ RES=r; redimensionar(); }
   JOGO.modo=modo; JOGO.p1=p1; JOGO.escolha=escolha; JOGO.luta=0; JOGO.sequencia=0;
   const outros=ORDEM.filter(k=>k!==p1);
   JOGO.fila = modo==='arcade' ? outros.slice().sort(()=>Math.random()-0.5).slice(0,8) : [];
@@ -116,6 +117,7 @@ function proximaLuta(primeira){
   if(!primeira) JOGO.luta++;
   if(JOGO.modo==='arcade') escolhaCPU=JOGO.fila[JOGO.luta];
   else if(JOGO.modo==='infinito'){ const outros=ORDEM.filter(k=>k!==JOGO.p1&&k!==escolhaCPU); escolhaCPU=sorteia(outros.length?outros:ORDEM.filter(k=>k!==JOGO.p1)); }
+  else if(JOGO.modo==='dlc') escolhaCPU=JOGO.p1;
   else escolhaCPU=ORDEM[(ORDEM.indexOf(JOGO.p1)+1)%ORDEM.length];
   sortearArena();
   P1=null; P2=null; round=1;
@@ -129,6 +131,7 @@ function novoRound(){
   for(const f of [P1,P2]){ const d=f.def; if(!d.gerado&&!d.arqTraje) continue;
     const t = d.intro&&round===1 ? 'intro' : (round>=2&&d.traje2 ? 'traje2' : 0); trocarTraje(f,t,false); iniciarPassiva(f); }
   for(const f of [P1,P2]) if(!f.def.gerado) iniciarPassiva(f);
+  if(JOGO.modo==='dlc' && P2.def.traje2) trocarTraje(P2,'traje2',false);
   if(JOGO.modo==='teste'){ P2.oculto=true; P2.x=2000; }
   if(JOGO.modo==='treino'||JOGO.modo==='teste'){ P1.poder=PODER_MAX; }
   estado='intro'; estT=0; relogio=60; camX=600; faiscas=[]; lento=1; textoGrande=null; baloes=[]; projeteis=[]; rastros=[]; cine=null; flutuantes=[]; armadilhas=[]; poeira=[];
@@ -670,6 +673,7 @@ function sprite(key,arq,q,x,y,face,extra,pose){
   if(pose&&pose.rot) ctx.rotate(pose.rot);
   if(pose&&pose.skew) ctx.transform(1,0,-pose.skew*face,1,0,0);
   if(face!==d.nat) ctx.scale(-1,1);
+  if(d.res) ctx.scale(1/d.res,1/d.res);
   if(pose&&pose.agacha&&d.quadril){ const hip=d.quadril, Lg=d.ay-hip, dh=Math.round(Lg*pose.agacha);
     ctx.drawImage(img, q*d.fw, 0, d.fw, hip, -d.ax, -d.ay+dh, d.fw, hip);
     ctx.drawImage(img, q*d.fw, hip, d.fw, Lg, -d.ax, hip-d.ay+dh, d.fw, Lg-dh); }
@@ -678,7 +682,7 @@ function sprite(key,arq,q,x,y,face,extra,pose){
 }
 const telaX = x => x-camX+W/2;
 // posição da cabeça na tela (para reações e objetos do agarrão)
-function cabecaTela(f){ const d=f.def, rx=d.rosto[0]+10-d.ax, ry=d.rosto[1]+10-d.ay, vira=f.face!==d.nat;
+function cabecaTela(f){ const d=f.def, r=d.res||1, rx=(d.rosto[0]+10*r-d.ax)/r, ry=(d.rosto[1]+10*r-d.ay)/r, vira=f.face!==d.nat;
   return [telaX(f.x)+(vira?-rx:rx), CHAO-Y0-f.y+ry]; }
 function desenhaLutador(f){
   if(f.oculto) return;
@@ -770,6 +774,8 @@ function desenhaArco(f){ if(f.est!=='golpe'||f.oculto) return; const g=f.def.gol
 function desenhaFaisca(s){
   const x=Math.round(telaX(s.x)), y=Math.round(s.y-Y0), k=s.t/0.32;
   if(s.tipo==='parry'){ ctx.strokeStyle='#9af0ff'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(x,y,4+k*22,0,Math.PI*2); ctx.stroke(); ctx.strokeStyle='#ffffff'; ctx.lineWidth=1; ctx.beginPath(); ctx.arc(x,y,2+k*14,0,Math.PI*2); ctx.stroke(); return; }
+  if(RES>1 && IMG.comum.faiscaHD && IMG.comum.faiscaHD.width && ['normal','forte','critico'].includes(s.tipo)){ const q=Math.min(11,Math.floor(k*12)), sz=s.tipo==='normal'?34:50;
+    ctx.drawImage(IMG.comum.faiscaHD,q*96,0,96,96,x-sz/2,y-sz/2,sz,sz); return; }
   if(s.tipo==='corte'){ const L=Math.round(10+k*26), cores=['#e8304a','#ffb0c0','#ffffff'];
     for(let c=0;c<3;c++){ ctx.fillStyle=cores[c]; const w=3-c; for(let i=-L;i<=L;i++){ const fade=Math.abs(i)/L; if(fade>1-k*0.5) continue; ctx.fillRect(x+i-(w>>1), y-Math.round(i*0.55)*(s.dir||1)-(w>>1), w, w); } } }
   const r=Math.round((s.tipo==='normal'?5:7)+k*(s.tipo==='normal'?9:14));
@@ -829,8 +835,8 @@ function rosto(id,x,y,lado,tam=22,key){
   ctx.fillStyle='#0a0610'; ctx.fillRect(x-1,y-1,tam+2,tam+2); ctx.fillStyle=d.moldura; ctx.fillRect(x,y,tam,tam); ctx.fillStyle='#14182c'; ctx.fillRect(x+1,y+1,n,n);
   if(!img) return;
   ctx.save(); ctx.beginPath(); ctx.rect(x+1,y+1,n,n); ctx.clip();
-  const ox=sx-(n-20)/2, oy=sy-(n-20)/2, vira=(lado<0)!==(d.nat<0);
-  if(vira){ ctx.translate(x+1+n,y+1); ctx.scale(-1,1); ctx.drawImage(img,ox,oy,n,n,0,0,n,n); } else ctx.drawImage(img,ox,oy,n,n,x+1,y+1,n,n);
+  const r=d.res||1, ox=sx-(n-20)/2*r, oy=sy-(n-20)/2*r, vira=(lado<0)!==(d.nat<0);
+  if(vira){ ctx.translate(x+1+n,y+1); ctx.scale(-1,1); ctx.drawImage(img,ox,oy,n*r,n*r,0,0,n,n); } else ctx.drawImage(img,ox,oy,n*r,n*r,x+1,y+1,n,n);
   ctx.restore();
 }
 function barraVida(f,x,y,w,lado){
@@ -927,6 +933,7 @@ function telaGaleria(){
   sprite(id,spec[0],q,x,CHAO-Y0,1);
 }
 function desenhar(){
+  ctx.setTransform(RES,0,0,RES,0,0); ctx.imageSmoothingEnabled=false;
   if(estado==='menu'||estado==='escolha'||estado==='arena'){ telaFundoMenu(); return; }
   if(estado==='galeria'){ telaGaleria(); return; }
   if(estado==='selecao'){ telaSelecao(); return; }
@@ -964,9 +971,9 @@ function desenhar(){
 // ---------- tela e laço
 function redimensionar(){
   const w=innerWidth, h=innerHeight, esc=Math.max(1,h/H);
-  W=clamp(Math.round(w/esc),240,420); cv.width=W; cv.height=H;
+  W=clamp(Math.round(w/esc),240,420); cv.width=W*RES; cv.height=H*RES;
   const e2=Math.min(w/W,h/H); cv.style.width=Math.round(W*e2)+'px'; cv.style.height=Math.round(H*e2)+'px';
-  ctx.imageSmoothingEnabled=false;
+  ctx.setTransform(RES,0,0,RES,0,0); ctx.imageSmoothingEnabled=false;
   if(window.aoRedimensionar) window.aoRedimensionar();
 }
 addEventListener('resize',redimensionar);

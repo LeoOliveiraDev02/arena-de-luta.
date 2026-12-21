@@ -1,5 +1,29 @@
 # Registro de versões
 
+## v4.11.0 — 21/12/2026 — DLC: Lili HD no nível KOF 2000 (teste)
+
+**O que foi feito**
+- Novo menu **Jogar > DLC** com a **Lili HD**: luta contra a Lili gótica HD, em arena sorteada.
+- **Tela com o dobro de pixels** só no modo DLC (`RES=2` em `js/motor.js`). O jogo normal continua com `RES=1`.
+- **Sprites com `res:2`**: o lutador HD tem o dobro de pixels e aparece maior na tela (124 px de altura nos sprites, perto da proporção do KOF). Os retratos, a posição da cabeça e os textos flutuantes também respeitam o `res`.
+- **Lili HD** (`assets/sprites/lili_hd/`, 37 tiras + versão gótica, `ferramentas/montar_lili_hd.py`):
+  - parado de 12 quadros e chute forte alto de 12 quadros, das folhas de teste 6x2;
+  - o resto das folhas 6x4, refeitas no tamanho grande;
+  - o chute forte segura no impacto (pesos de tempo).
+- **Faísca HD** de 12 quadros (`assets/sprites/faisca_hd.png`), usada nos acertos do modo DLC.
+- Lutadores extras (fora da seleção) entram pela lista `EXTRAS` (`js/lutadores.js`).
+- `sw.js` com os arquivos novos e versão `arena-v4.11.0`.
+
+**Antes x Depois**
+- Antes: todos os lutadores tinham uns 48 px de altura numa tela de 160 px.
+- Depois: no DLC, a Lili aparece com o dobro de detalhe e maior na tela, como no KOF. O jogo normal não mudou.
+
+**Grau de evolução:** médio — é um modo de teste com uma personagem, mas abriu o caminho técnico para o jogo todo em HD. Medido: luta automática no DLC sem erro e sem arquivo faltando; teste de luta do modo normal sem falha (FALHAS 0).
+
+**Pendente**
+- Quando chegarem as 26 folhas de 12 quadros da Lili, trocar as tiras da Lili HD.
+- Decidir se o jogo todo passa para HD.
+
 ## v4.10.0 — 21/12/2026 — Lili refeita com 6 quadros por golpe e tempo por quadro no motor
 
 **O que foi feito**

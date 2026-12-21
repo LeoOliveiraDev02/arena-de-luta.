@@ -56,11 +56,16 @@ button{font-family:'Silkscreen',monospace;color:inherit;cursor:pointer}
   <button class="op" data-modo="arcade">Arcade <small>vença todos em sequência</small></button>
   <button class="op" data-modo="infinito">Lutas infinitas <small id="recordeTxt">recorde: 0</small></button>
   <button class="op" data-modo="treino">Treino <small>rival parado, barra cheia</small></button>
+  <button class="op" data-ir="mDLC">DLC <small>conteúdo extra em teste</small></button>
   <button class="op" disabled>História <small>em breve</small></button>
   <button class="op" disabled>Desafios <small>em breve</small></button>
 </div></section>
 
 <!-- seleção (o canvas desenha os retratos) -->
+<section class="tela" id="mDLC"><button class="voltar" data-ir="mJogar">◀ Voltar</button><div class="coluna">
+  <div class="cab">DLC</div>
+  <button class="op" id="dlcLili">Lili HD <small>teste no nível KOF 2000</small></button>
+</div></section>
 <section class="tela" id="mSelecao" style="pointer-events:none"><button class="voltar" data-ir="mJogar" style="pointer-events:auto">◀ Voltar</button><button class="op" id="selOk" style="pointer-events:auto;position:fixed;right:calc(12px + env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));min-width:130px;justify-content:center;border-color:var(--ouro);color:var(--ouro)">Escolher ▶</button></section>
 
 <style>

@@ -455,6 +455,28 @@ NOVOS.brasa.sprites={pasta:'brasa', fw:176, fh:92, ax:88, ay:88, rosto:[74,36], 
   espAnim:['jato',4,10], espAtivo:[1,2], finalAnim:['final',12,1], finalTempo:1,
   agSeq:['agOmbro','agGira','agGira2'], agJoga:'agJoga', agFim:'agFim',
   poses:['idle','walk','jab','ombrada','machado_cima','tornado','jato','final','agarra','agjoga','prov1','prov2','vitoria','derrota']};
+// ---------- DLC: Lili HD (teste nível KOF 2000). Sprites com o dobro de pixels (res 2); só aparece em Jogar > DLC.
+NOVOS.lili_hd=Object.assign({},NOVOS.lili,{nome:'LILI HD',nomeCompleto:'Lili Corvo (HD)',trocaNoMeio:false});
+NOVOS.lili_hd.sprites={pasta:'lili_hd', res:2, fw:320, fh:156, ax:160, ay:148, rosto:[127,26], arqTraje:{traje2:'gotica_'}, koGira:0,
+  anim:{idle:['idle',12,10,1],anda:['walk',6,11,1],pulo:['sobe',1,1,1],sobe:['sobe',1,1,1],desce:['desce',1,1,1],agacha:['crouch',1,1,1],
+    defesa:['guard',1,1],defesaBaixa:['guardbaixa',1,1],dano:['hurt',3,12],danoBaixo:['hurtlow',3,12],ko:['ko',6,10],caido:['caido',1,1],
+    levanta:['levanta',6,10],tonto:['tonto',6,7,1],prov:['prov1',6,5,1],provs:[['prov1',6,5,1],['prov2',6,5,1]],
+    vitoria:['vitoria',6,6,1],voa:['fall',1,1],derrota:['derrota',6,4],
+    agarra:['agarra',1,1],agLevanta:['aglevanta',1,1],agSegura:['agsegura',1,1],agBate:['agbate',1,1],agJoga:['agjoga',1,1],agFim:['agfim',1,1]},
+  espAnim:['especial',6,12,0,[1,1,1,2,1.5,1]], espAtivo:[3,4], finalAnim:['final',24,1], finalTempo:1,
+  agSeq:['agLevanta','agSegura','agBate'], agJoga:'agJoga', agFim:'agFim',
+  base:{soco:{anim:['jab',6,22,0,[1,1,1.6,2.2,1,1]],ativo:[2,4]}, soco2:{anim:['cruzado',6,17,0,[1,1,1.6,2.2,1,1]],ativo:[2,4]},
+    chute:{anim:['chute',6,17,0,[1,1,1.6,2.2,1,1]],ativo:[2,4],alc:44,pose:null}, aereo:{anim:['voadora',6,16,0,[1,1,1.6,2.2,1,1]],ativo:[2,4],alc:38}},
+  dir:{soco_frente:{anim:['cruzado',6,15,0,[1,1,1.6,2.2,1,1]],ativo:[2,4],alc:42,pose:null,nome:'CRUZADO FOFO'},
+    soco_baixo:{anim:['soco_baixo',6,18,0,[1,1,1.6,2.2,1,1]],ativo:[2,4],pose:null,nivel:'baixo'},
+    soco_cima:{anim:['uppercut',6,16,0,[1,1,1.6,2.2,1,1]],ativo:[2,4],pose:null},
+    chute2:{anim:['chute_forte',12,20,0,[1,1,1,1,1,2.2,2.2,2,1,1,1,1]],ativo:[4,8],alc:48,dano:9,pose:null,nome:'CHUTE ALTO'},
+    chute_frente:{anim:['voadora',6,15,0,[1,1,1.6,2.2,1,1]],ativo:[2,4],alc:38,salto:[140,-120],ar:1,pose:null,arranque:0,nome:'VOADORA ROSA'},
+    chute_baixo:{anim:['rasteira',6,15,0,[1,1,1.6,2.2,1,1]],ativo:[2,4],alc:46,pose:null},
+    chute_cima:{anim:['giro',6,15,0,[1,1,1.6,2.2,1,1]],ativo:[2,4],alc:42,pose:null,nome:'CHUTE GIRATORIO'},
+    aereo_soco:{anim:['aereo_soco',6,16,0,[1,1,1.6,2.2,1,1]],ativo:[2,4],alc:34,dano:7,atord:.4,emp:80,ar:1,forte:1,pose:null,arranque:0},
+    fim:{anim:['combo',6,13,0,[1,1,1.4,2.6,1.2,1]],ativo:[2,4],alc:46,dano:13,emp:200,pose:null,efeito:'derruba',arco:'giro',forte:1,arranque:120,nome:'COMBO LILI'}},
+  poses:['idle','walk','jab','chute_forte','giro','combo','especial','final','vitoria','derrota']};
 function montarSprite(id){ const n=NOVOS[id], s=n.sprites, dm=n.dano||1, alc=n.alc||0;
   const anim=Object.assign({idle:['idle',4,7,1],anda:['walk',4,9,1],pulo:['idle',4,10,1],dano:['hurt',2,9],ko:['hurt',2,8],agacha:['crouch',1,1,1],defesaBaixa:['crouch',1,1],levanta:['crouch',1,1],voa:['fall',1,1]},s.anim||{});
   const g={soco:{anim:['punch',4,16],ativo:[1,2],alc:38+alc,dano:5*dm,atord:.28,emp:45,arco:'reto'},
@@ -469,11 +491,13 @@ function montarSprite(id){ const n=NOVOS[id], s=n.sprites, dm=n.dano||1, alc=n.a
   if(e.tipo==='salto') Object.assign(g.esp,{salto:e.salto,ar:1,arranque:0,alc:40+alc});
   if(s.finalAnim) g.final={anim:s.finalAnim,ativo:[0,0],alc:0,dano:0,atord:0,emp:0};
   return {nome:n.nome,nomeCompleto:n.nomeCompleto,titulo:n.titulo,estilo:n.estilo,cores:n.cores,moldura:n.moldura,
-    pasta:s.pasta,fw:s.fw,fh:s.fh,ax:s.ax,ay:s.ay,nat:1,rosto:s.rosto,vel:n.vel,pulo:n.pulo,koGira:s.koGira===0?0:1,arqTraje:s.arqTraje,arqTrajeSo:s.arqTrajeSo,traje2:!!(s.arqTraje&&s.arqTraje.traje2),
+    pasta:s.pasta,fw:s.fw,fh:s.fh,ax:s.ax,ay:s.ay,res:s.res,nat:1,rosto:s.rosto,vel:n.vel,pulo:n.pulo,koGira:s.koGira===0?0:1,arqTraje:s.arqTraje,arqTrajeSo:s.arqTrajeSo,traje2:!!(s.arqTraje&&s.arqTraje.traje2),
     anim, golpe:g, agSeq:s.agSeq, agJoga:s.agJoga, agFim:s.agFim, finalTempo:s.finalTempo,
     poses:s.poses||['idle','walk','punch','hurt','fall','crouch'], ficha:n.ficha, historia:n.historia, frases:n.frases, final:n.final, passiva:n.passiva,
     agarrao:n.agarrao, esp:e, trocaNoMeio:n.trocaNoMeio, nomeTroca:n.nomeTroca};
 }
 for(const id of ORDEM_NOVOS){ LUTADORES[id]=NOVOS[id].sprites?montarSprite(id):montarNovo(id); ORDEM.push(id); }
 for(const id of ORDEM_NOVOS) if(NOVOS[id].sprites) golpesDirecionais(id,Object.assign({fim:{anim:['punch',4,10],ativo:[2,3],dano:13*(NOVOS[id].dano||1),emp:200,pose:'avanco',efeito:'derruba',arco:'giro',forte:1,arranque:150,nome:'COMBO '+NOVOS[id].nome}},NOVOS[id].sprites.dir||{}));
+LUTADORES.lili_hd=montarSprite('lili_hd'); EXTRAS.push('lili_hd');
+golpesDirecionais('lili_hd',Object.assign({fim:{anim:['punch',4,10],ativo:[2,3]}},NOVOS.lili_hd.sprites.dir));
 Object.assign(CONVERSAS,CONVERSAS_NOVAS);

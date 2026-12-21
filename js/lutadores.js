@@ -107,6 +107,7 @@ golpesDirecionais('tora',{chute_cima:{anim:['attack3',9,18],ativo:[5,8],efeito:'
 for(const id of ['rubi','punk','kaze','kage','tora']) LUTADORES[id].agarrao='socos';
 
 const ORDEM=['rubi','punk','kaze','kage','tora'];
+const EXTRAS=[]; // lutadores fora da seleção (DLC)
 // conversas antes da luta (quem fala primeiro, fala)
 const CONVERSAS={
   'rubi|tora':[['tora','OI GATINHA, VEM SEMPRE AQUI?'],['rubi','VENHO. PRA BATER EM VOCE.']],

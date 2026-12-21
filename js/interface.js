@@ -1,7 +1,7 @@
 // ================= INTERFACE: menus, configurações, pausa, galeria e controles de toque =================
 'use strict';
 const $=s=>document.querySelector(s);
-const SECOES={menu:'mMenu',jogar:'mJogar',selecao:'mSelecao',escolha:'mEscolha',arena:'mArena',galeria:'mGaleria',config:'mConfig',editar:'mEditar',pausa:'mPausa',comandos:'mComandos',fim:'mFim',luta:null};
+const SECOES={menu:'mMenu',jogar:'mJogar',dlc:'mDLC',selecao:'mSelecao',escolha:'mEscolha',arena:'mArena',galeria:'mGaleria',config:'mConfig',editar:'mEditar',pausa:'mPausa',comandos:'mComandos',fim:'mFim',luta:null};
 let ui='menu', modoEscolhido='arcade', configDe='menu', posBackup=null;
 const controles=$('#controles');
 
@@ -33,6 +33,7 @@ for(const b of document.querySelectorAll('[data-ir]')) b.addEventListener('click
   if(alvo==='mGaleria'){ estado='galeria'; galeriaT=0; preencherGaleria(); irPara('galeria'); return; }
   if(alvo==='mConfig'){ configDe='menu'; estado='menu'; irPara('config'); return; }
   if(alvo==='mJogar'){ estado='menu'; irPara('jogar'); return; }
+  if(alvo==='mDLC'){ estado='menu'; irPara('dlc'); return; }
   estado='menu'; irPara('menu'); });
 for(const b of document.querySelectorAll('[data-modo]')) b.addEventListener('click',()=>{ audio(); bip('escolhe'); modoEscolhido=b.dataset.modo; cursor=Math.max(0,ORDEM.indexOf(JOGO.p1)); estado='selecao'; irPara('selecao'); });
 
@@ -160,3 +161,5 @@ addEventListener('keyup',e=>{ const k=e.key.toLowerCase(); if(k==='arrowleft'||k
 window.aoRedimensionar=()=>{ $('#gire').hidden = innerWidth>=innerHeight; };
 window.aoIniciar=()=>{ carregarConfig(); aplicarConfig(); estado='menu'; irPara('menu'); };
 document.addEventListener('visibilitychange',()=>{ if(document.hidden && ui==='luta') pausar(); });
+// DLC: Lili HD contra a Lili gótica HD, arena sorteada
+$('#dlcLili').addEventListener('click',()=>{ audio(); bip('escolhe'); JOGO.arenaEscolhida='aleatoria'; comecarSessao('dlc','lili_hd','final'); irPara('luta'); });
