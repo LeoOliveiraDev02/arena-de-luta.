@@ -1,5 +1,22 @@
 # Registro de versões
 
+## v4.3.0 (2026-12-20): Bongo com sprites desenhados
+**O que foi feito**
+- Folha de 16 quadros do Bongo gerada no Figma (gerador de imagem, plano Starter gratuito do Leonardo, 1 imagem) e convertida em sprites, como a Lili
+- O gerador ignorou o fundo transparente e fez um fundo marrom com brilho: novo `ferramentas/recortar_fundo.py` recorta crescendo só pelo fundo liso e parando no contorno do desenho
+- `ferramentas/fatiar_folha.py` agora recebe entrada, saída e altura por argumento; Bongo com ~54 px (maior que a Rubi)
+- Folhas em `assets/sprites/bongo/` (idle, walk, punch, hurt, fall, crouch); `NOVOS.bongo.sprites` em `novos.js`
+- `montarSprite()` passou a usar o alcance extra de cada lutador e o combo final vale para todo lutador com sprites
+- sw.js arena-v4.3.0; APK 4.3.0 (versionCode 10)
+
+**Antes x Depois**
+- Antes: Bongo montado por código. Depois: Bongo desenhado (óculos, gravata-borboleta, músculos, gancho com rastro).
+
+**Grau de evolução: médio.** Segundo lutador novo com arte desenhada. Teste automático com todos os golpes: sem erro.
+
+**Pendente**
+- Mesmas poses que faltam na Lili (chute, pulo, defesa, especial, KO, vitória, provocação) e a 2ª roupa (sem óculos, modo selvagem)
+
 ## v4.2.0 (2026-12-20): Lili com sprites desenhados (arte do Leonardo)
 **O que foi feito**
 - A Lili deixou de ser gerada por código: a folha de 16 quadros enviada pelo Leonardo virou sprites do jogo, como os 5 originais

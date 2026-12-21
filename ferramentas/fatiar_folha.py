@@ -1,10 +1,10 @@
 # Converte uma folha desenhada (4x4 quadros de 384x256, fundo transparente) em sprites do tamanho do jogo.
-# Uso: python3 fatiar_folha.py 47   (47 = altura do personagem em pixels). Entrada: folha_original.png; saída: todos_quadros.png
+# Uso: python3 fatiar_folha.py <altura_em_px> <entrada.png> <saida.png> [altura_do_personagem_na_arte=240]
 import numpy as np, sys
 from PIL import Image, ImageFilter
-ALT=float(sys.argv[1]) if len(sys.argv)>1 else 47  # altura alvo do personagem em pixels
-src=Image.open('folha_original.png').convert('RGBA'); A=np.array(src)
-CW,CH=384,256; ESC=240/ALT
+ALT=float(sys.argv[1]); ENTRADA=sys.argv[2]; SAIDA=sys.argv[3]; ALTURA_ARTE=float(sys.argv[4]) if len(sys.argv)>4 else 240  # altura alvo do personagem em pixels
+src=Image.open(ENTRADA).convert('RGBA'); A=np.array(src)
+CW,CH=384,256; ESC=ALTURA_ARTE/ALT
 FW,FH,AX,AY=96,60,48,58   # quadro final: pés em (48,58)
 quadros=[]
 for r in range(4):
@@ -42,5 +42,5 @@ for y in range(H):
     if al[y,x]:
       n=sum(1 for dx,dy in((1,0),(-1,0),(0,1),(0,-1)) if not(0<=x+dx<W and 0<=y+dy<H and al[y+dy,x+dx]))
       if n>=3: todos[y,x,3]=0
-Image.fromarray(todos).save('todos_quadros.png')
+Image.fromarray(todos).save(SAIDA)
 cores=len(set(map(tuple,todos[todos[:,:,3]>0][:,:3]))); print('cores',cores,'tamanho',todos.shape)

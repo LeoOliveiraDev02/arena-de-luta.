@@ -1,6 +1,6 @@
 // Service worker: guarda todos os arquivos para o app abrir sem internet.
 // Ao mudar qualquer arquivo do jogo, aumente a VERSAO para os celulares baixarem a nova.
-const VERSAO = 'arena-v4.2.0';
+const VERSAO = 'arena-v4.3.0';
 const ARQUIVOS = [
   './',
   './index.html',
@@ -21,6 +21,12 @@ const ARQUIVOS = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
+  './assets/sprites/bongo/idle.png',
+  './assets/sprites/bongo/walk.png',
+  './assets/sprites/bongo/punch.png',
+  './assets/sprites/bongo/hurt.png',
+  './assets/sprites/bongo/fall.png',
+  './assets/sprites/bongo/crouch.png',
   './assets/sprites/lili/idle.png',
   './assets/sprites/lili/walk.png',
   './assets/sprites/lili/punch.png',
