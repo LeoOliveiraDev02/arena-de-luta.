@@ -1,5 +1,27 @@
 # Registro de versões
 
+## v4.12.0 — 21/12/2026 — Lili HD com as folhas KOF 01-10 (12 quadros)
+
+**O que foi feito**
+- Lili HD (DLC) com as 10 primeiras folhas de 12 quadros (`ferramentas/montar_lili_hd.py`):
+  - parado e andar para frente com 12 quadros;
+  - andar para trás com o andar para frente tocado ao contrário, porque a folha 3 veio igual à 2;
+  - pulo de 5+3 quadros, agachar, defesa em pé e agachada entrando na guarda;
+  - jab e chute fraco de 6 quadros, soco agachado de 6 e soco forte cruzado de 12;
+  - chute forte alto de 12 quadros: a folha 10 veio fora da grade (7+5) e foi separada pelas peças do desenho.
+- Pesos de tempo nos golpes de 12 quadros: o impacto segura mais tempo.
+- **Motor**: animação `andaTras`, usada quando o lutador anda de costas para o rival.
+- `sw.js` com os arquivos novos e versão `arena-v4.12.0`.
+
+**Antes x Depois**
+- Antes: a Lili HD tinha 12 quadros só no parado e no chute forte.
+- Depois: a movimentação básica e os golpes fracos e fortes têm 12 quadros (ou 6 nos fracos), e ela recua andando para trás.
+
+**Grau de evolução:** pequeno — é um passo da Lili HD dentro da DLC. Medido: luta automática no DLC sem erro e sem arquivo faltando; 10 capturas conferidas.
+
+**Pendente**
+- Folhas KOF 11-26 (uppercut, rasteira, no ar, giratório, especiais, dano, queda, agarrão, vitória, derrota e efeitos).
+
 ## v4.11.0 — 21/12/2026 — DLC: Lili HD no nível KOF 2000 (teste)
 
 **O que foi feito**

@@ -1,6 +1,6 @@
 // Service worker: guarda todos os arquivos para o app abrir sem internet.
 // Ao mudar qualquer arquivo do jogo, aumente a VERSAO para os celulares baixarem a nova.
-const VERSAO = 'arena-v4.11.0';
+const VERSAO = 'arena-v4.12.0';
 const ARQUIVOS = [
   './',
   './index.html',
@@ -396,7 +396,9 @@ const ARQUIVOS = [
   './assets/sprites/lili_hd/agsegura.png',
   './assets/sprites/lili_hd/caido.png',
   './assets/sprites/lili_hd/chute.png',
+  './assets/sprites/lili_hd/chute_baixo_fraco.png',
   './assets/sprites/lili_hd/chute_forte.png',
+  './assets/sprites/lili_hd/chute_fraco.png',
   './assets/sprites/lili_hd/combo.png',
   './assets/sprites/lili_hd/crouch.png',
   './assets/sprites/lili_hd/cruzado.png',
@@ -415,7 +417,9 @@ const ARQUIVOS = [
   './assets/sprites/lili_hd/gotica_agsegura.png',
   './assets/sprites/lili_hd/gotica_caido.png',
   './assets/sprites/lili_hd/gotica_chute.png',
+  './assets/sprites/lili_hd/gotica_chute_baixo_fraco.png',
   './assets/sprites/lili_hd/gotica_chute_forte.png',
+  './assets/sprites/lili_hd/gotica_chute_fraco.png',
   './assets/sprites/lili_hd/gotica_combo.png',
   './assets/sprites/lili_hd/gotica_crouch.png',
   './assets/sprites/lili_hd/gotica_cruzado.png',
@@ -443,6 +447,7 @@ const ARQUIVOS = [
   './assets/sprites/lili_hd/gotica_vitoria.png',
   './assets/sprites/lili_hd/gotica_voadora.png',
   './assets/sprites/lili_hd/gotica_walk.png',
+  './assets/sprites/lili_hd/gotica_walk_tras.png',
   './assets/sprites/lili_hd/guard.png',
   './assets/sprites/lili_hd/guardbaixa.png',
   './assets/sprites/lili_hd/hurt.png',
@@ -461,6 +466,7 @@ const ARQUIVOS = [
   './assets/sprites/lili_hd/vitoria.png',
   './assets/sprites/lili_hd/voadora.png',
   './assets/sprites/lili_hd/walk.png',
+  './assets/sprites/lili_hd/walk_tras.png',
   './assets/sprites/faisca_hd.png',
   './assets/sprites/bongo/aereo.png',
   './assets/sprites/bongo/aereo_soco.png',

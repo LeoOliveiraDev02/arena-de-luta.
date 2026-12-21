@@ -1,7 +1,7 @@
 ONDE PARAMOS — Arena de Luta
 Atualizado em 2026-12-20
 
-Estado: v4.11.0 — DLC (Jogar > DLC) com Lili HD em tela de resolução dobrada (RES=2, sprites res:2), nível KOF 2000 de teste. Esperando as 26 folhas 6x2 da Lili.
+Estado: v4.12.0 — Lili HD (DLC) com folhas KOF 01-10 de 12 quadros. Faltam as folhas 11-26.
 Decisão do Leonardo: o visual é este (sprites 16 bits). A versão 3D antiga está em legado/arena-3d/.
 
 Feito na v3.0.0 (fase 1 — menus e controles):

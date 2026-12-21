@@ -160,7 +160,7 @@ function specDe(f){
     case 'vitoria': return A.vitoria || A.idle;
     case 'derrota': return A.derrota || A.caido || A.ko;
     case 'ar': return A.sobe ? (f.vy<0?A.sobe:A.desce) : A.pulo;
-    case 'anda': return A.anda;
+    case 'anda': return (A.andaTras && f.vx*f.face<0) ? A.andaTras : A.anda;
   }
   return A.idle;
 }
