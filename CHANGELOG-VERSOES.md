@@ -1,5 +1,23 @@
 # Registro de versões
 
+## v4.7.1 (2026-12-20): Bongo refeito com as folhas novas
+**O que foi feito**
+- Bongo trocado pelas 8 folhas novas do Leonardo: 73 quadros em 35 tiras (`assets/sprites/bongo/`, quadro 128x84, ~54 px); as 6 tiras antigas (geradas no Figma) saíram
+  - Parado de professor (ajeita os óculos), andar de 4, pulo, agachar, defesa, parry, dano, queda, levantar, tonto e vitória em 4 poses
+  - Socos (jab, soco duplo, "DIRETO DE GORILA", soco baixo, uppercut e o fim "MARTELO DA SELVA") e chutes de verdade (frontal, lateral, alto, rasteira, voadora); soco e chute no ar separados
+  - Especial "Bate no Peito" com a folha nova (bate, ruge e soca o chão soltando a onda)
+  - Final "REI DA SELVA" em 12 quadros: pega fogo, pula, soca o chão, cipós e bananas e o trono de banana
+  - 3 provocações sorteadas (come a banana e joga a casca, ajeita os óculos de braços cruzados, bíceps)
+- `ferramentas/montar_bongo.py`; sw.js arena-v4.7.1; APK 4.7.1 (versionCode 15)
+
+**Antes x Depois**
+- Antes: Bongo com 16 quadros e chute usando o soco. Depois: lutador completo como os outros desenhados.
+
+**Grau de evolução: médio.** Troca de arte de um lutador que já existia, agora completo. Teste automático com todos os golpes (Bongo e Barto): 0 falhas.
+
+**Pendente**
+- Agarrão do Bongo (não veio folha; usa os golpes) e 2ª roupa
+
 ## v4.7.0 (2026-12-20): Bella desenhada, soco no ar e retratos corrigidos
 **O que foi feito**
 - Bella com sprites desenhados a partir das 11 folhas do Leonardo: 77 quadros em 36 tiras (`assets/sprites/bella/`, quadro 128x64, ~47 px)

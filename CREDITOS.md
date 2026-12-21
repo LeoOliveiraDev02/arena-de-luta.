@@ -20,7 +20,7 @@ Os 20 lutadores novos (Lili, Bartô, Durango, Valentina, Muralha, Padre, Bongo, 
 Os sprites da Lili (`assets/sprites/lili/`) foram feitos a partir da folha de arte enviada pelo Leonardo (dono do projeto).
 
 ## Bongo (v4.3.0)
-A folha do Bongo foi gerada com o gerador de imagem do Figma (conta do Leonardo) e convertida em sprites (`assets/sprites/bongo/`).
+Desde a v4.7.1 o Bongo usa as folhas enviadas pelo Leonardo (a folha gerada no Figma na v4.3.0 saiu).
 
 ## Barto (v4.4.0)
 As folhas do Barto e os chutes da Lili são arte enviada pelo Leonardo, convertida em sprites (`assets/sprites/barto/`, `assets/sprites/lili/`).

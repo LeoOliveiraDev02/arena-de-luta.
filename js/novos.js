@@ -300,7 +300,24 @@ function montarNovo(id){
 }
 // lutadores com folha de sprites desenhada (em vez do gerador): mesmo formato dos 5 originais
 NOVOS.lili.sprites={pasta:'lili', fw:96, fh:60, ax:48, ay:58, rosto:[43,14], arqTraje:{traje2:'gotica_'}};
-NOVOS.bongo.sprites={pasta:'bongo', fw:112, fh:60, ax:48, ay:58, rosto:[52,7]};
+// Bongo refeito: 8 folhas novas (básico, socos, chutes, aéreos, defesa/dano, vitória/provocação, Bate no Peito, Rei da Selva)
+NOVOS.bongo.sprites={pasta:'bongo', fw:128, fh:84, ax:64, ay:80, rosto:[68,27], koGira:0,
+  anim:{idle:['idle',4,4,1],anda:['walk',4,7,1],pulo:['sobe',1,1,1],sobe:['sobe',1,1,1],desce:['desce',1,1,1],agacha:['crouch',1,1,1],
+    defesa:['guard',1,1],defesaBaixa:['guardbaixa',1,1],parry:['parry',1,1],dano:['hurt',1,9],danoBaixo:['hurtlow',1,9],ko:['ko',3,7],caido:['caido',1,1],
+    levanta:['levanta',3,5],tonto:['tonto',2,3,1],prov:['prov1',2,3,1],provs:[['prov1',2,3,1],['prov2',2,3,1],['prov3',2,3,1]],
+    vitoria:['vitoria',4,3,1],voa:['fall',1,1]},
+  base:{soco:{anim:['jab',3,14],ativo:[1,3]}, soco2:{anim:['soco2',3,12],ativo:[1,3]},
+    chute:{anim:['chute',3,12],ativo:[1,3],pose:null}, aereo:{anim:['aereo',3,12],ativo:[1,3]}},
+  dir:{soco_frente:{anim:['gancho',3,11],ativo:[1,3],alc:50,pose:null,nome:'DIRETO DE GORILA'},
+    soco_baixo:{anim:['soco_baixo',3,12],ativo:[1,3],pose:null,nivel:'baixo'},
+    soco_cima:{anim:['uppercut',3,12],ativo:[1,3],pose:null},
+    chute2:{anim:['chute2',3,12],ativo:[1,3],pose:null}, chute_cima:{anim:['chute_alto',3,12],ativo:[1,3],pose:null},
+    chute_frente:{anim:['voadora',3,11],ativo:[1,3],salto:[140,-120],ar:1,pose:null,arranque:0},
+    chute_baixo:{anim:['rasteira',3,11],ativo:[1,3],pose:null},
+    aereo_soco:{anim:['aereo_soco',3,12],ativo:[1,3],alc:36,dano:8,atord:.4,emp:90,ar:1,forte:1,pose:null,arranque:0},
+    fim:{anim:['martelo',3,10],ativo:[1,3],alc:46,dano:15,emp:220,pose:null,efeito:'derruba',arco:'giro',forte:1,arranque:100,nome:'MARTELO DA SELVA'}},
+  espAnim:['peito',4,8], espAtivo:[3,4], finalAnim:['final',12,1], finalTempo:1,
+  poses:['idle','walk','jab','gancho','martelo','chute_alto','voadora','aereo_soco','peito','final','prov1','prov2','prov3','vitoria']};
 // Lili: chutes desenhados (folha do Leonardo)
 Object.assign(NOVOS.lili.sprites,{
   base:{chute:{anim:['chute',4,14],ativo:[1,3],alc:44,pose:null}, aereo:{anim:['voadora',4,12],ativo:[1,3],alc:38}},
