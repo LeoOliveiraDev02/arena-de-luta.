@@ -62,7 +62,8 @@ const IMG={comum:{}}; let faltam=0, aoCarregar=null;
 function carrega(alvo,nome,src){ src=(window.EMBUTIDO&&window.EMBUTIDO[src])||src; const im=new Image(); faltam++; im.onload=im.onerror=()=>{ if(--faltam===0&&aoCarregar) aoCarregar(); }; im.src=src; alvo[nome]=im; }
 for(const id of ORDEM){ const d=LUTADORES[id]; if(d.gerado) continue; IMG[id]={}; const arqs=new Set();
   for(const a of Object.values(d.anim)) arqs.add(a[0]); for(const g of Object.values(d.golpe)) arqs.add(g.anim[0]);
-  for(const a of arqs) carrega(IMG[id],a,'assets/sprites/'+d.pasta+'/'+a+'.png'); }
+  for(const a of arqs) carrega(IMG[id],a,'assets/sprites/'+d.pasta+'/'+a+'.png');
+  if(d.arqTraje) for(const t in d.arqTraje){ IMG[id+'#'+t]={}; for(const a of arqs) carrega(IMG[id+'#'+t],a,'assets/sprites/'+d.pasta+'/'+d.arqTraje[t]+a+'.png'); } }
 carrega(IMG.comum,'rua','assets/cenarios/rua.png'); carrega(IMG.comum,'sombra','assets/sprites/sombra.png');
 function specPorArquivo(d,arq){ for(const a of Object.values(d.anim)) if(a[0]===arq) return a; for(const g of Object.values(d.golpe)) if(g.anim[0]===arq) return g.anim; return d.anim.idle; }
 // folhas dos lutadores gerados (traje: 0, 'traje2', 'intro', 'sucubo')
@@ -97,7 +98,7 @@ function lutador(id,x,face,escolha){
 function fala(f,s,dur=1.6){ baloes=baloes.filter(b=>b.f!==f); baloes.push({f,s,t:0,dur:Math.max(dur,0.9+s.length*0.035)}); bip('fala'); }
 function flut(x,y,s,cor,esc=1,dur=0.9){ flutuantes.push({x,y,s,cor,esc,t:0,dur}); }
 function flutSobre(f,s,cor,esc=1){ flut(f.x,CHAO-f.y-(f.def.gerado?62:(f.def.ay-(f.def.topo||0))+6),s,cor,esc); }
-function trocarTraje(f,traje,efeito){ if(!f.def.gerado) return; f.traje=traje; f.img=imgsDe(f.id,traje);
+function trocarTraje(f,traje,efeito){ if(!f.def.gerado&&!f.def.arqTraje) return; f.traje=traje; f.img=f.def.gerado?imgsDe(f.id,traje):(traje&&f.def.arqTraje[traje]?f.id+'#'+traje:f.id);
   if(efeito){ for(let i=0;i<10;i++) poeira.push({x:f.x+(Math.random()-0.5)*28,y:CHAO-f.y-Math.random()*50,vx:(Math.random()-0.5)*40,vy:-20-Math.random()*30,t:0,dur:0.6,cor:'#e8e0f0'}); bip('fumaca'); flash=Math.max(flash,0.1); } }
 
 // ---------- sessão (modos de jogo)
@@ -122,7 +123,7 @@ function novoRound(){
   const v1=P1?P1.vitorias:0, v2=P2?P2.vitorias:0;
   P1=lutador(JOGO.p1,560,1,JOGO.escolha); P2=lutador(escolhaCPU,640,-1,Math.random()<0.5?'final':'passiva');
   P1.vitorias=v1; P2.vitorias=v2;
-  for(const f of [P1,P2]){ const d=f.def; if(!d.gerado) continue;
+  for(const f of [P1,P2]){ const d=f.def; if(!d.gerado&&!d.arqTraje) continue;
     const t = d.intro&&round===1 ? 'intro' : (round>=2&&d.traje2 ? 'traje2' : 0); trocarTraje(f,t,false); iniciarPassiva(f); }
   for(const f of [P1,P2]) if(!f.def.gerado) iniciarPassiva(f);
   if(JOGO.modo==='teste'){ P2.oculto=true; P2.x=2000; }

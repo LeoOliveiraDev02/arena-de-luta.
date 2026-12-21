@@ -1,5 +1,25 @@
 # Registro de versões
 
+## v4.2.0 (2026-12-20): Lili com sprites desenhados (arte do Leonardo)
+**O que foi feito**
+- A Lili deixou de ser gerada por código: a folha de 16 quadros enviada pelo Leonardo virou sprites do jogo, como os 5 originais
+  - recorte dos 16 quadros (384x256), redução para ~47 px de altura, paleta única de 28 cores, limpeza de pixel solto e alinhamento pelos pés (`ferramentas/fatiar_folha.py`)
+  - folhas em `assets/sprites/lili/`: idle (4), walk (4), punch (4), hurt (2), fall (1), crouch (1)
+  - versão gótica (troca no meio da vida) recolorindo só os tons de rosa para preto, roxo e vinho: `gotica_*.png`
+- O motor passou a aceitar troca de roupa para lutadores com sprites (`arqTraje` em `motor.js`: carga, `trocarTraje`, `novoRound`)
+- `montarSprite()` em `novos.js` monta a ficha de luta da Lili no formato dos originais; golpes por direção via `golpesDirecionais('lili')`. Ficha, especial, passiva Modo Rock, final e agarrão mantidos
+- O código do protótipo 4.1.1 continua no `boneco.js` (não é mais usado pela Lili)
+- sw.js arena-v4.2.0; APK 4.2.0 (versionCode 9)
+
+**Antes x Depois**
+- Antes: Lili montada por código (cápsulas + cabeça pixel a pixel).
+- Depois: Lili com a arte desenhada, no mesmo nível da Rubi e do Punk.
+
+**Grau de evolução: médio.** Primeiro lutador novo com arte desenhada. Teste automático com todos os golpes, especial, agarrão, parry e final: sem erro.
+
+**Pendente**
+- A folha tem só parado, andando, soco e dano: chute, pulo, defesa, especial, KO deitada, vitória e provocação ainda reaproveitam esses quadros. Faltam quadros desenhados para esses movimentos
+
 ## v4.1.1 (2026-12-20): protótipo artístico da Lili (recebido do Leonardo)
 **O que foi feito** (código recebido no pacote "Arena de Luta v4.1.1 teste Lili", aplicado sem mudanças em `js/boneco.js` e `js/novos.js`)
 - Poses exclusivas da Lili (`ANIM_LILI` + `BONECO.animacoes(ap)`): idle com 6 quadros, caminhada, soco, soco2, gancho, chute, especial com 5 quadros e brilho, vitória e provocação

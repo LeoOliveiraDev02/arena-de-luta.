@@ -15,3 +15,6 @@ Os nomes "Rubi", "Punk", "Kaze", "Kage" e "Tora" foram dados por nós. Os arquiv
 
 ## Lutadores novos e arenas temáticas (v4.0.0)
 Os 20 lutadores novos (Lili, Bartô, Durango, Valentina, Muralha, Padre, Bongo, K-1NA, Otávio, Zorginho, Dona Dita, Jaguar, MC Paredão, Dino, Madame Lua, Brasa, Maré, Bella, Vlad e Dra. Faísca) e as arenas Show de Rock, Cantina do Bartô, Quermesse da Paróquia, Pelourinho ao Entardecer e Laboratório da Dra. Faísca são desenhados por código dentro do próprio jogo (`js/boneco.js` e `js/arenas.js`), sem arte de terceiros.
+
+## Lili (v4.2.0)
+Os sprites da Lili (`assets/sprites/lili/`) foram feitos a partir da folha de arte enviada pelo Leonardo (dono do projeto).

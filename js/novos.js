@@ -298,5 +298,20 @@ function montarNovo(id){
     golpe:g, poses:['idle','soco','chute','gancho','rasteira',prov,'vitoria'], ficha:n.ficha, historia:n.historia, frases:n.frases, final:n.final, passiva:n.passiva,
     agarrao:n.agarrao, esp:e, traje2:!!n.traje2, intro:!!n.intro, sucubo:!!n.sucubo, trocaNoMeio:n.trocaNoMeio, nomeTroca:n.nomeTroca};
 }
-for(const id of ORDEM_NOVOS){ LUTADORES[id]=montarNovo(id); ORDEM.push(id); }
+// lutadores com folha de sprites desenhada (em vez do gerador): mesmo formato dos 5 originais
+NOVOS.lili.sprites={pasta:'lili', fw:96, fh:60, ax:48, ay:58, rosto:[43,14], arqTraje:{traje2:'gotica_'}};
+function montarSprite(id){ const n=NOVOS[id], s=n.sprites, dm=n.dano||1;
+  return {nome:n.nome,nomeCompleto:n.nomeCompleto,titulo:n.titulo,estilo:n.estilo,cores:n.cores,moldura:n.moldura,
+    pasta:s.pasta,fw:s.fw,fh:s.fh,ax:s.ax,ay:s.ay,nat:1,rosto:s.rosto,vel:n.vel,pulo:n.pulo,koGira:1,arqTraje:s.arqTraje,traje2:!!s.arqTraje,
+    anim:{idle:['idle',4,7,1],anda:['walk',4,9,1],pulo:['idle',4,10,1],dano:['hurt',2,9],ko:['hurt',2,8],agacha:['crouch',1,1,1],defesaBaixa:['crouch',1,1],levanta:['crouch',1,1],voa:['fall',1,1]},
+    golpe:{soco:{anim:['punch',4,16],ativo:[1,2],alc:38,dano:5*dm,atord:.28,emp:45,arco:'reto'},
+      soco2:{anim:['punch',4,13],ativo:[2,3],alc:42,dano:7*dm,atord:.34,emp:80,forte:1,arco:'reto'},
+      chute:{anim:['punch',4,12],ativo:[2,3],alc:42,dano:8*dm,atord:.4,emp:95,forte:1,pose:'avanco',arco:'reto'},
+      aereo:{anim:['punch',4,14],ativo:[1,3],alc:34,dano:7*dm,atord:.4,emp:80,ar:1,forte:1},
+      esp:{anim:['punch',4,12],ativo:[2,3],alc:0,dano:0,atord:0,emp:0,esp:1,proj:n.esp}},
+    poses:['idle','walk','punch','hurt','fall','crouch'], ficha:n.ficha, historia:n.historia, frases:n.frases, final:n.final, passiva:n.passiva,
+    agarrao:n.agarrao, esp:n.esp, trocaNoMeio:n.trocaNoMeio, nomeTroca:n.nomeTroca};
+}
+for(const id of ORDEM_NOVOS){ LUTADORES[id]=NOVOS[id].sprites?montarSprite(id):montarNovo(id); ORDEM.push(id); }
+golpesDirecionais('lili',{fim:{anim:['punch',4,10],ativo:[2,3],dano:13,emp:200,pose:'avanco',efeito:'derruba',arco:'giro',forte:1,arranque:150,nome:'COMBO LILI'}});
 Object.assign(CONVERSAS,CONVERSAS_NOVAS);
