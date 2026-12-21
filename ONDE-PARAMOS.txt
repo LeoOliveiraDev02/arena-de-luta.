@@ -39,3 +39,5 @@ Regras do projeto:
 - HTML único para artefato: python3 ferramentas/empacotar.py
 
 Como adicionar lutador: sprites em assets/sprites/<id>/, entrada em LUTADORES e ORDEM (js/lutadores.js), conversas em CONVERSAS, PNGs no sw.js, CREDITOS.md.
+
+PEDIDO PARA O FINAL (Leonardo, 20/12/2026): quando todos os personagens estiverem prontos, montar um PDF com todas as folhas de sprites que ele mandou, de todos os personagens. Não fazer antes disso.
