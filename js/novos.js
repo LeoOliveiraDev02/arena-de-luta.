@@ -512,6 +512,17 @@ NOVOS.faisca.sprites=padrao6('faisca',[72,48],'UPPERCUT EXPLOSIVO','CURTO-CIRCUI
 NOVOS.vlad.sprites=padrao6('vlad',[70,39],'GARRA ASCENDENTE','VALSA DO CALICE ESCARLATE');
 NOVOS.mare.sprites=padrao6('mare',[87,44],'CORTE DE SABRE','BARRIL DO PAPAGAIO BEBADO');
 NOVOS.lua.sprites=padrao6('lua',[70,46],'TAPA ESTRELADO','MERCURIO RETROGRADO');
+// ---------- os Arautos (vilões da história): ficam fora da seleção normal (EXTRAS) até a troca do elenco
+NOVOS.vesper={nome:'VESPER', nomeCompleto:'Vesper, a Tecelã', titulo:'O Primeiro Arauto', estilo:'MARIONETISTA', cores:['#ff2838','#5a0a14'], moldura:'#8a0a1e', vel:50, pulo:200, dano:1.05, alc:6,
+  ap:apar({altura:66,largura:0.85,corpo:'f',pele:'#b8b8c4',cabelo:'longo',cabeloCor:'#141018',cabeloLongo:1,cores:{camisa:'#8a0a1e',manga:'#8a0a1e',calca:'#6a0a16',saia:'#6a0a16',sapato:'#b8b8c4'},calca:'vestido',mangas:'longa'}),
+  esp:{nome:'Chuva de Agulhas', tipo:'projetil', forma:'agulhas', cor:'#e2e4f0', vel:300, dano:10, atord:.5},
+  final:{nome:'TEIA ESCARLATE', cor:'#ff2838'},
+  passiva:{id:'fios', nome:'Fios Presos', desc:'Quem leva golpe dela fica preso nos fios: anda 30% mais devagar por 2 segundos.'},
+  agarrao:'ombro',
+  ficha:{Idade:'Ninguém sabe', Altura:'2,05 m', Origem:'Uma Colheita antiga, num universo que já secou', Gosta:'Silêncio e fios bem esticados', Odeia:'Gente que não se deixa costurar', Segredo:'Ganhou a Colheita dela para salvar a família. Hoje não lembra o nome de ninguém.'},
+  historia:'Vesper é o primeiro dos quatro Arautos da Ordem dos Cinco. Explora quem tem medo de ficar sozinho: promete ser a única que entende, enquanto amarra cada lutador num fio vermelho. Não grita, não ri e não perde a calma. Só puxa.',
+  frases:{intro:['VOCE NAO ESTA SOZINHO. TEM UM FIO EM VOCE.','EU SOU A UNICA QUE TE ENTENDE.'], prov:['FIQUE.','TODO FIO TEM UMA PONTA.','NINGUEM VEM TE BUSCAR.'], vitoria:['MAIS UM PONTO NA TAPECARIA.','AGORA VOCE PERTENCE.'], agarrao:'SHHH.'}};
+NOVOS.vesper.sprites=Object.assign(padrao6('vesper',[80,23],'GIRO DO TEAR','FIOS DO DESTINO'),{espAtivo:[2,3]});
 function montarSprite(id){ const n=NOVOS[id], s=n.sprites, dm=n.dano||1, alc=n.alc||0;
   const anim=Object.assign({idle:['idle',4,7,1],anda:['walk',4,9,1],pulo:['idle',4,10,1],dano:['hurt',2,9],ko:['hurt',2,8],agacha:['crouch',1,1,1],defesaBaixa:['crouch',1,1],levanta:['crouch',1,1],voa:['fall',1,1]},s.anim||{});
   const g={soco:{anim:['punch',4,16],ativo:[1,2],alc:38+alc,dano:5*dm,atord:.28,emp:45,arco:'reto'},
@@ -535,5 +546,7 @@ function montarSprite(id){ const n=NOVOS[id], s=n.sprites, dm=n.dano||1, alc=n.a
 for(const id of ORDEM_NOVOS){ LUTADORES[id]=NOVOS[id].sprites?montarSprite(id):montarNovo(id); ORDEM.push(id); }
 for(const id of ORDEM_NOVOS) if(NOVOS[id].sprites) golpesDirecionais(id,Object.assign({fim:{anim:['punch',4,10],ativo:[2,3],dano:13*(NOVOS[id].dano||1),emp:200,pose:'avanco',efeito:'derruba',arco:'giro',forte:1,arranque:150,nome:'COMBO '+NOVOS[id].nome}},NOVOS[id].sprites.dir||{}));
 LUTADORES.lili_hd=montarSprite('lili_hd'); EXTRAS.push('lili_hd');
+NOVOS.vesper.ap.id='vesper'; LUTADORES.vesper=montarSprite('vesper'); EXTRAS.push('vesper');
+golpesDirecionais('vesper',Object.assign({fim:{anim:['punch',4,10],ativo:[2,3],dano:13*1.05,emp:200,pose:'avanco',efeito:'derruba',arco:'giro',forte:1,arranque:150,nome:'GIRO DO TEAR'}},NOVOS.vesper.sprites.dir||{}));
 golpesDirecionais('lili_hd',Object.assign({fim:{anim:['punch',4,10],ativo:[2,3]}},NOVOS.lili_hd.sprites.dir));
 Object.assign(CONVERSAS,CONVERSAS_NOVAS);

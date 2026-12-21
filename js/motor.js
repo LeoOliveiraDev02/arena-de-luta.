@@ -140,6 +140,7 @@ function proximaLuta(primeira){
   if(JOGO.modo==='arcade') escolhaCPU=JOGO.fila[JOGO.luta];
   else if(JOGO.modo==='infinito'){ const outros=ORDEM.filter(k=>k!==JOGO.p1&&k!==escolhaCPU); escolhaCPU=sorteia(outros.length?outros:ORDEM.filter(k=>k!==JOGO.p1)); }
   else if(JOGO.modo==='dlc') escolhaCPU=JOGO.p1;
+  else if(JOGO.modo==='arauto') escolhaCPU = JOGO.rival || sorteia(ORDEM.filter(k=>k!==JOGO.p1));
   else escolhaCPU=ORDEM[(ORDEM.indexOf(JOGO.p1)+1)%ORDEM.length];
   sortearArena();
   P1=null; P2=null; round=1;
@@ -231,7 +232,7 @@ function mult(f){ let m=1, P=f.p;
     if(id==='furia'&&f.vida<35) m*=1.3; if(id==='sangue') m*=1+0.06*f.pilhas;
     if(id==='rock'&&P.rockT>0) m*=1.35; if(id==='coracoes'&&P.sucubo) m*=1.1; }
   return m; }
-function velocidade(f){ let v=f.def.vel, P=f.p;
+function velocidade(f){ let v=f.def.vel, P=f.p; if(f.fiosT>0) v*=0.7;
   if(f.escolha==='passiva'){ const id=f.def.passiva.id;
     if(id==='furia'&&f.vida<35) v*=1.15; if(id==='coracoes'&&P.sucubo) v*=1.22; if(id==='fantasia'&&P.fantasia<=0) v*=1.15;
     if(id==='engajamento'&&P.buffT>0) v*=1.25; if(id==='invencao'&&P.molaT>0) v*=1.2; if(id==='axe') v*=1+0.02*(P.axe||0); }
@@ -454,6 +455,7 @@ function aplicarDano(a,d,dano,atord,emp,tipoFaisca,px,py,forte,g){
   }
   if((d.est==='golpe'||d.est==='final')&&!d.golpe) d.golpe=golpeAntes||'soco'; // não foi atordoado: continua o golpe
   a.poder=Math.min(PODER_MAX,a.poder+18); d.poder=Math.min(PODER_MAX,d.poder+8);
+  if(a.escolha==='passiva' && a.def.passiva.id==='fios'){ if(!(d.fiosT>0)) flutSobre(d,'PRESO NOS FIOS','#ff2838'); d.fiosT=2; }
   faiscas.push({x:px,y:py,t:0,tipo:tipoFaisca,dir:a.face});
   pausa=forte?0.1:0.06; tremor=forte?0.22:0.12; bip(tipoFaisca==='corte'?'corte':(forte?'forte':'acerto'));
   if(a.escolha==='passiva' && a.def.passiva.id==='vento' && tipoFaisca==='corte'){ a.cortes++; if(a.cortes>=3){ a.cortes=0; a.ventoPronto=true; } }
@@ -515,6 +517,7 @@ function fisica(f,o,dt){
   if(f.recuo>0) f.recuo=Math.max(0,f.recuo-dt*30);
   if(f.reacao){ f.reacao.t+=dt; if(f.reacao.t>3) f.reacao=null; }
   // danos contínuos
+  if(f.fiosT>0) f.fiosT-=dt;
   if(f.sangraT>0){ f.sangraT-=dt; f.vida=Math.max(1,f.vida-dt*1.5); if(Math.random()<dt*8) poeira.push({x:f.x+(Math.random()-0.5)*10,y:CHAO-f.y-30,vx:(Math.random()-0.5)*20,vy:20,t:0,dur:0.5,cor:'#d81020'}); }
   if(f.queimaT>0){ f.queimaT-=dt; f.vida=Math.max(1,f.vida-dt*2); if(Math.random()<dt*10) poeira.push({x:f.x+(Math.random()-0.5)*14,y:CHAO-f.y-Math.random()*40,vx:0,vy:-30,t:0,dur:0.4,cor:Math.random()<0.5?'#ff6a1e':'#ffd21a'}); }
   passoPassivas(f,o,dt);
@@ -866,6 +869,7 @@ function desenhaProjeteis(){
       case 'onda': for(let i=0;i<3;i++){ const r=6+i*4+Math.sin(t*20)*1; ctx.strokeStyle=p.cor; ctx.globalAlpha=0.9-i*0.25; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(x-dir*i*4,y,r,dir>0?-0.9:Math.PI-0.9,dir>0?0.9:Math.PI+0.9); ctx.stroke(); } ctx.globalAlpha=1; break;
       case 'coracao': coracaoPx(x,y,p.cor,p.pequeno?1:2); ctx.fillStyle='#ffd0e0'; ctx.fillRect(x-dir*6,y,2,1); break;
       case 'laser': ctx.fillStyle=p.cor; ctx.fillRect(Math.min(x,x-dir*30),y-1,30,3); ctx.fillStyle='#ffffff'; ctx.fillRect(Math.min(x,x-dir*30),y,30,1); break;
+      case 'agulhas': for(let i=0;i<7;i++){ const yy=y+((i*5)%13)-6+Math.round(Math.sin(t*30+i)*1), xx=x-dir*((i*7)%17); ctx.fillStyle='#e2e4f0'; ctx.fillRect(Math.min(xx,xx-dir*6),yy,6,1); ctx.fillStyle='#ff2838'; ctx.fillRect(xx-dir*6,yy,1,1); } break;
       case 'bala': ctx.fillStyle='#ffd21a'; ctx.fillRect(x-1,y-1,3,2); ctx.fillStyle='rgba(255,255,255,.6)'; ctx.fillRect(Math.min(x,x-dir*10),y,10,1); break;
       case 'laco': ctx.strokeStyle=p.cor; ctx.lineWidth=1; ctx.beginPath(); ctx.ellipse(x,y,6,4,t*8,0,Math.PI*2); ctx.stroke(); { const d=p.dono; ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(Math.round(telaX(d.x)+d.face*10),Math.round(CHAO-Y0-d.y-28)); ctx.stroke(); } break;
       case 'granada': ctx.fillStyle='#3a5a2a'; ctx.fillRect(x-2,y-2,5,5); ctx.fillStyle=p.cor; ctx.fillRect(x-1,y-3,2,1); break;

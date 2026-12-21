@@ -40,7 +40,7 @@ for(const b of document.querySelectorAll('[data-ir]')) b.addEventListener('click
   if(alvo==='mJogar'){ estado='menu'; irPara('jogar'); return; }
   if(alvo==='mDLC'){ estado='menu'; irPara('dlc'); return; }
   estado='menu'; irPara('menu'); });
-for(const b of document.querySelectorAll('[data-modo]')) b.addEventListener('click',()=>{ audio(); bip('escolhe'); modoEscolhido=b.dataset.modo; cursor=Math.max(0,ORDEM.indexOf(JOGO.p1)); estado='selecao'; irPara('selecao'); });
+for(const b of document.querySelectorAll('[data-modo]')) b.addEventListener('click',()=>{ audio(); bip('escolhe'); modoEscolhido=b.dataset.modo; JOGO.rival=null; cursor=Math.max(0,ORDEM.indexOf(JOGO.p1)); estado='selecao'; irPara('selecao'); });
 
 // ---------- seleção e escolha final/passiva
 function confirmarSelecao(){ const d=LUTADORES[ORDEM[cursor]]; bip('escolhe'); estado='escolha';
@@ -167,4 +167,6 @@ window.aoRedimensionar=()=>{ $('#gire').hidden = innerWidth>=innerHeight; };
 window.aoIniciar=()=>{ carregarConfig(); aplicarConfig(); estado='menu'; irPara('menu'); };
 document.addEventListener('visibilitychange',()=>{ if(document.hidden && ui==='luta') pausar(); });
 // DLC: Lili HD contra a Lili gótica HD, arena sorteada
+$('#dlcVesperJoga').addEventListener('click',()=>{ audio(); bip('escolhe'); JOGO.rival=null; JOGO.arenaEscolhida='aleatoria'; comecarSessao('arauto','vesper','final'); irPara('luta'); });
+$('#dlcVesperEnfrenta').addEventListener('click',()=>{ audio(); bip('escolhe'); JOGO.rival='vesper'; modoEscolhido='arauto'; cursor=Math.max(0,ORDEM.indexOf(JOGO.p1)); estado='selecao'; irPara('selecao'); });
 $('#dlcLili').addEventListener('click',()=>{ audio(); bip('escolhe'); JOGO.arenaEscolhida='aleatoria'; comecarSessao('dlc','lili_hd','final'); irPara('luta'); });

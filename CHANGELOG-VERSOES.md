@@ -1,5 +1,27 @@
 # Registro de versões
 
+## v4.17.0 — 21/12/2026 — Vesper, a Tecelã: primeiro Arauto jogável
+
+**O que foi feito**
+- Ficha de referência e 6 folhas 6x4 da Vesper geradas pelo Leonardo no Meta AI, montadas com `ferramentas/montar_vesper.py` (39 tiras em `assets/sprites/vesper/`).
+- Ela é a mais alta do elenco (66 px contra uns 50 dos outros), como pede a história.
+- Os fios vermelhos têm 1 a 2 px no desenho e sumiam ao encolher o quadro ~5 vezes: o script acha as partes finas e engrossa só elas, com vermelho vivo.
+- Especial (ESP): Chuva de Agulhas, projétil novo `agulhas` desenhado por código, porque as agulhas da folha saíam do quadro e eram cortadas.
+- Segundo especial (baixo + ESP): Fios do Destino. Especial final: Teia Escarlate. Final do combo: Giro do Tear.
+- Passiva nova, Fios Presos: quem leva golpe dela anda 30% mais devagar por 2 segundos.
+- Andar para trás usa o andar para frente de trás para frente (a linha da folha veio virada para o outro lado).
+- Modo novo `arauto` e dois botões na DLC: "Jogar com a Vesper" (rivais sorteados) e "Enfrentar a Vesper" (você escolhe o lutador).
+- Ficha, história e frases dela em `js/novos.js`; ela fica fora da seleção normal (EXTRAS) até a troca do elenco.
+
+**Antes x Depois**
+- Antes: nenhum vilão da história no jogo.
+- Depois: a Vesper luta com 24 animações tiradas das folhas, 2 especiais, final e passiva própria.
+
+**Grau de evolução:** médio — primeiro personagem da história e teste do método para os outros Arautos. Medido: duas lutas automáticas (jogando com ela e contra ela) passando por todos os golpes, especiais, agarrão e final, sem erro e sem arquivo faltando.
+
+**Pendente**
+- Cutscene de apresentação da Vesper (prompt enviado); os outros 3 Arautos, mapas, Árbitro, modo História e troca do elenco.
+
 ## v4.16.0 — 21/12/2026 — Quatro níveis de dificuldade, CPU que aprende e vida em dobro
 
 **O que foi feito**

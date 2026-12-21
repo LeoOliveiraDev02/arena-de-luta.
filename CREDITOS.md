@@ -39,3 +39,4 @@ As folhas da Bella são arte enviada pelo Leonardo, convertida em sprites (`asse
 - Lili HD (DLC): folhas de teste 6x2 (parado, chute forte e faísca) enviadas por Leonardo em 21/12/2026.
 - Dino, MC Paredão, Mestre Jaguar, Dona Dita, Dr. Otávio, K-1NA, Sargento Muralha e Durango Reis: PDF único com 72 folhas enviado por Leonardo em 21/12/2026.
 - Dra. Faísca, Conde Vlad, Capitã Maré e Madame Lua: PDF com 36 folhas enviado por Leonardo em 21/12/2026.
+- Vesper, a Tecelã (Arauto): ficha e 6 folhas 6x4 geradas pelo Leonardo no Meta AI e enviadas em 21/12/2026 (`assets/sprites/vesper/`).
